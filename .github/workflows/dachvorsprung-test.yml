@@ -16,7 +16,7 @@ jobs:
           mkdir -p bilder
           git fetch -q --depth=1 origin "+refs/heads/daten:refs/remotes/origin/daten"
           git show refs/remotes/origin/daten:pakete/paket-050.zip > p.zip; unzip -q -j p.zip 'images/*' -d m
-          ls m/*.jpg | head -14 | xargs -I{} cp {} bilder/
+          ls m/*.jpg | head -24 | xargs -I{} cp {} bilder/
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/emanhamed/Houses-dataset.git h
           (cd h && git sparse-checkout set --no-cone '/Houses Dataset/1_frontal.jpg' '/Houses Dataset/5_frontal.jpg' '/Houses Dataset/12_frontal.jpg' '/Houses Dataset/30_frontal.jpg' '/Houses Dataset/150_frontal.jpg' '/Houses Dataset/77_frontal.jpg')
           for f in h/"Houses Dataset"/*.jpg; do cp "$f" "bilder/haus_$(basename "$f")"; done
