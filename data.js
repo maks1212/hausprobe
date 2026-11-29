@@ -52,7 +52,10 @@ var products=[
   {id:"wandraute20",kind:"fassade",name:"Wandraute 20 × 20",pat:"raute",w:200,cell:283,pal:"fassadeKlein",info:"200 × 200 mm"},
   {id:"wandraute29",kind:"fassade",name:"Wandraute 29 × 29",pat:"raute",w:290,cell:410,pal:"fassadeKlein",info:"290 × 290 mm"},
   {id:"wandraute44",kind:"fassade",name:"Wandraute 44 × 44",pat:"raute",w:437,cell:618,pal:"fassadeKlein",info:"437 × 437 mm"},
-  {id:"prefalzf",kind:"fassade",name:"PREFALZ Fassade",pat:"seam",w:430,cell:430,pal:"prefalz",info:"Band 500 mm, Falzabstand 430 mm"}
+  {id:"prefalzf",kind:"fassade",name:"PREFALZ Fassade",pat:"seam",w:430,cell:430,pal:"prefalz",info:"Band 500 mm, Falzabstand 430 mm"},
+  {id:"glatt",smooth:true,kind:"vorsprung",name:"Glattblech",pat:"plain",w:1000,cell:1000,pal:"prefalz",info:"Stirnbrett und Untersicht glatt verkleidet"},
+  {id:"sidingu",smooth:true,kind:"vorsprung",name:"Siding Untersicht",pat:"hline",w:200,cell:200,pal:"siding",info:"Baubreite 200 mm"},
+  {id:"rinne",smooth:true,kind:"rohr",name:"Dachrinne und Fallrohr",pat:"plain",w:1000,cell:1000,pal:"prefalz",info:"Rinne und Fallrohr aus Blech"}
 ];
 var byId={};products.forEach(function(p){byId[p.id]=p;});
 var api={colors:colors,palettes:palettes,products:products,byId:byId};

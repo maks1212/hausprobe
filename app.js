@@ -1,7 +1,9 @@
 (function(){
 "use strict";
 var DATA=window.HausData,SEG=window.HausSeg,REF=window.HausRefine;
-var KIND={dach:"Dach",fassade:"Fassade",cut:"Aussparung",fenster:"Fenster"};
+var KIND={dach:"Dach",fassade:"Fassade",vorsprung:"Dachvorsprung",rohr:"Rinne/Fallrohr",cut:"Aussparung",fenster:"Fenster"};
+/* Dachvorsprung und Rinne/Fallrohr sind schmale Bauteile: sie werden angetippt und glatt in Blechfarbe belegt. */
+var THIN={vorsprung:1,rohr:1},MAT0={dach:"prefalz",fassade:"siding",vorsprung:"glatt",rohr:"rinne"};
 var $=function(id){return document.getElementById(id);};
 var cv=$("cv"),ctx=cv.getContext("2d");
 var W=1200,H=800,src=null,after=document.createElement("canvas");
@@ -333,7 +335,7 @@ function current(){return surfaces.filter(function(s){return s.id===sel;})[0]||n
 function addSurface(kind,pts,o){
   var n=surfaces.filter(function(s){return s.kind===kind;}).length+1;
   var s={id:nextId++,kind:kind,name:KIND[kind]+" "+n,pts:pts,rot:0,shade:.9,
-    mat:kind==="dach"?"prefalz":"siding",color:"02",wm:kind==="dach"?10:9,hm:null,est:true};
+    mat:MAT0[kind]||"siding",color:"02",wm:kind==="dach"?10:9,hm:null,est:!THIN[kind]};
   if(kind==="fassade"){s.trim={style:"rahmen",sill:true,color:null};s.wins=[];}
   if(kind==="dach")s.rand={style:"traufe",rinne:true,color:null};
   if(o)for(var key in o)s[key]=o[key];
@@ -374,7 +376,10 @@ function runDetect(){
     if(!d.picked||d.pick>=c.length){
       /* Standard: die kleinste Fläche, die kein Detail ist (also das Bauteil, nicht das ganze Haus). */
       d.pick=0;
-      if(d.kind==="fenster"){
+      if(THIN[d.kind]){
+        /* Schmale Bauteile: die kleinste Fläche, die nicht nur ein Fleck ist. */
+        for(var i3=c.length-1;i3>=0;i3--)if(c[i3].share>=.0015&&c[i3].whole<=.62)d.pick=i3;
+      }else if(d.kind==="fenster"){
         /* Fenster: die größte Fläche, die noch Fenstergröße hat (Glas samt Rahmen, nicht die ganze Wand). */
         for(var i=0;i<c.length;i++)if(winFits(d,c[i].mb))d.pick=i;
       }else{
@@ -560,6 +565,8 @@ function drawHint(){
     if(cc&&!winFits(d,cc.mb))return "Diese Fläche hat keine Fenstergröße. Tippe auf „Kleiner“ oder „Größer“.";
     return "Die gelbe Fläche sollte das ganze Fenster samt Rahmen umfassen. Ist sie zu klein, tippe auf „Größer“.";
   }
+  if(d.kind==="vorsprung")return !d.auto?"Tippe die Ecken des Dachvorsprungs an (Stirnbrett und Untersicht).":!d.taps.length?"Tippe auf den Dachvorsprung: Stirnbrett oder Untersicht unter dem Dachrand.":d.busy?"Der Dachvorsprung wird gesucht.":d.miss?"Hier wurde nichts gefunden. Tippe auf eine andere Stelle.":"Passt die gelbe Fläche? Fehlt ein Stück, tippe darauf. Ist zu viel markiert, hilft „Kleiner“ oder „Wegnehmen“.";
+  if(d.kind==="rohr")return !d.auto?"Tippe die Ecken von Rinne oder Fallrohr an.":!d.taps.length?"Tippe auf die Dachrinne oder das Fallrohr an der Fassade.":d.busy?"Rinne und Fallrohr werden gesucht.":d.miss?"Hier wurde nichts gefunden. Tippe auf eine andere Stelle.":"Passt die gelbe Fläche? Rinne und Fallrohr gehören zusammen: fehlt ein Stück, tippe es zusätzlich an.";
   if(!d.auto)return d.kind==="dach"?"Tippe die Ecken der Dachfläche der Reihe nach an: zuerst entlang der Traufe, dann am First. Vier Ecken ergeben die beste Perspektive."
     :"Tippe die Ecken der Wandfläche der Reihe nach an. Fenster und Türen sparst du danach aus.";
   var wait=st.phase==="laden"||st.phase==="analyse"?"Die Erkennung startet gerade. ":"";
@@ -576,6 +583,7 @@ function exportBlob(cb){renderAfter();after.toBlob(cb,"image/jpeg",.92);}
 function sizeInfo(s){
   var pr=prod(s),r=realSize(s),k=counts(pr,r.W*1000,r.H*1000),f=function(v){return v.toFixed(1).replace(".",",");},t;
   var size=f(r.W)+" × "+f(r.H)+" m";
+  if(pr.pat==="plain"){$("size-info").textContent="Glatt verkleidet, ohne Fugen.";return;}
   if(pr.pat==="seam")t=size+" ergibt "+Math.round(k.n)+" Bahnen nebeneinander.";
   else if(pr.pat==="hline")t=size+" ergibt rund "+Math.round(r.H*1000/((pr.mix?pr.mix.reduce(function(a,b){return a+b;},0)/pr.mix.length:pr.w)))+" Bahnen übereinander.";
   else if(pr.pat==="offset")t=size+" ergibt rund "+Math.round(k.n)+" × "+Math.round(k.m)+" Elemente.";
@@ -811,6 +819,8 @@ $("split").oninput=function(){split=this.value/100;draw();};
 $("add-dach").onclick=function(){startDraw("dach");};
 $("add-fassade").onclick=function(){startDraw("fassade");};
 $("add-cut").onclick=function(){startDraw("cut");};
+$("add-vorsprung").onclick=function(){startDraw("vorsprung");};
+$("add-rohr").onclick=function(){startDraw("rohr");};
 $("d-done").onclick=finishDraw;
 $("d-undo").onclick=function(){
   if(!drawing)return;
