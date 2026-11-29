@@ -1,15 +1,18 @@
 /* Trainingsdaten: gleiche Grundlage wie die App, dazu Legende, Kästen und das Commons-Fenster. */
-:root{--c1:#e0483a;--c2:#3c7fd6;--c3:#f2c230;--c4:#36b37e}
+:root{--c1:#e0483a;--c2:#3c7fd6;--c3:#f2c230;--c4:#36b37e;--c5:#d640d6;--c6:#28d7e6}
+#cls{flex-wrap:wrap}
 .countpill{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:var(--accent-soft);font-weight:600;font-variant-numeric:tabular-nums}
 .muted,.small{color:var(--muted)}
 .small{font-size:13px;margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
 .legend .k::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.k1::before{background:var(--c1)}.k2::before{background:var(--c2)}.k3::before{background:var(--c3)}.k4::before{background:var(--c4)}
+.k1::before{background:var(--c1)}.k2::before{background:var(--c2)}.k3::before{background:var(--c3)}.k4::before{background:var(--c4)}.k5::before{background:var(--c5)}.k6::before{background:var(--c6)}
 #cls button[data-c="1"][aria-pressed="true"]{background:var(--c1);color:#fff}
 #cls button[data-c="2"][aria-pressed="true"]{background:var(--c2);color:#fff}
 #cls button[data-c="3"][aria-pressed="true"]{background:var(--c3);color:#1b2327}
 #cls button[data-c="4"][aria-pressed="true"]{background:var(--c4);color:#fff}
+#cls button[data-c="5"][aria-pressed="true"]{background:var(--c5);color:#fff}
+#cls button[data-c="6"][aria-pressed="true"]{background:var(--c6);color:#1b2327}
 #cls button[data-c="0"][aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .box{border-top:1px solid var(--line);padding-top:12px}
 .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
@@ -29,3 +32,4 @@ h2{font-family:var(--font-display);font-weight:600;font-size:22px;margin:0}
 .cgrid small{display:block;line-height:1.3;font-size:11px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip{min-height:36px;font-size:14px}
 canvas.edit{touch-action:none;cursor:crosshair}
+#cls button{flex:1 1 30%}

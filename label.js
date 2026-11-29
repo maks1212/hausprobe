@@ -1,10 +1,12 @@
-/* Trainingsdaten sammeln: Fotos markieren (Dach, Wand, Fenster, Tür), im Browser speichern, als ZIP exportieren.
+/* Trainingsdaten sammeln: Fotos markieren (Dach, Wand, Fenster, Tür, Dachvorsprung, Rinne/Fallrohr), im Browser speichern, als ZIP exportieren.
    Markiert wird mit derselben Erkennung wie in der App: Tipp, Vorschlag prüfen, übernehmen. */
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var SEG=window.HausSeg,cv=$("cv"),ctx=cv.getContext("2d");
-var NAMES=["Hintergrund","Dach","Wand","Fenster","Tür"],COLORS=[[0,0,0],[224,72,58],[60,127,214],[242,194,48],[54,179,126]];
+var NAMES=["Hintergrund","Dach","Wand","Fenster","Tür","Dachvorsprung","Rinne/Fallrohr"],COLORS=[[0,0,0],[224,72,58],[60,127,214],[242,194,48],[54,179,126],[214,64,214],[40,215,230]];
+/* Schmale Bauteile (Dachvorsprung, Rinne/Fallrohr) liegen wie Fenster und Türen über Dach und Wand. */
+function onTop(c){return c>=3;}
 var MAXSIDE=1600;
 var queue=[],cur=null,cls=1,sub=false,taps=[],cands=[],pick=0,busy=false,undo=[],items=[];
 var overlay=document.createElement("canvas");
@@ -45,7 +47,7 @@ function paintOverlay(){
   var L=cur.label,lw=cur.lw,lh=cur.lh;
   if(overlay.width!==lw||overlay.height!==lh){overlay.width=lw;overlay.height=lh;}
   var g=overlay.getContext("2d"),im=g.createImageData(lw,lh),d=im.data,i,c;
-  for(i=0;i<L.length;i++){c=L[i];if(!c)continue;d[i*4]=COLORS[c][0];d[i*4+1]=COLORS[c][1];d[i*4+2]=COLORS[c][2];d[i*4+3]=255;}
+  for(i=0;i<L.length;i++){c=L[i];if(!c||(cur.thin&&c<5))continue;d[i*4]=COLORS[c][0];d[i*4+1]=COLORS[c][1];d[i*4+2]=COLORS[c][2];d[i*4+3]=255;}
   g.putImageData(im,0,0);
 }
 function ui(){
@@ -75,21 +77,22 @@ function next(){
   setBusy("Foto wird geladen");
   q.load().then(function(img){
     var c=toCanvas(img),ls=Math.min(1,1024/Math.max(c.width,c.height));
-    cur={canvas:c,w:c.width,h:c.height,lw:Math.max(8,Math.round(c.width*ls)),lh:Math.max(8,Math.round(c.height*ls)),meta:q.meta,name:q.name};
+    cur={thin:!!q.thin,canvas:c,w:c.width,h:c.height,lw:Math.max(8,Math.round(c.width*ls)),lh:Math.max(8,Math.round(c.height*ls)),meta:q.meta,name:q.name};
     cur.label=new Uint8Array(cur.lw*cur.lh);
     cv.width=cur.w;cv.height=cur.h;
     return (q.prelabel?q.prelabel().then(createImageBitmap).then(function(pb){
       /* Vormarkierung übernehmen: Graustufenbild mit den Klassen 0 bis 4, ohne Glätten auf die Markierungsgröße. */
       var t=document.createElement("canvas");t.width=cur.lw;t.height=cur.lh;var tg=t.getContext("2d");tg.imageSmoothingEnabled=false;
       tg.drawImage(pb,0,0,cur.lw,cur.lh);var d=tg.getImageData(0,0,cur.lw,cur.lh).data;
-      for(var i=0;i<cur.label.length;i++){var v=d[i*4];cur.label[i]=v<=4?v:0;}
+      for(var i=0;i<cur.label.length;i++){var v=d[i*4];cur.label[i]=v<=6?v:0;}
       cur.pre=true;
     }).catch(function(){}):Promise.resolve()).then(function(){
     paintOverlay();
     $("lic").value=q.meta.license||"own";$("author").value=q.meta.author||"";$("srcurl").value=q.meta.url||"";
-    ["c1","c2","c3","c4"].forEach(function(id){$(id).checked=false;});
+    ["c1","c2","c3","c4","c5","c6"].forEach(function(id){$(id).checked=false;});
     SEG.prepare(c);setBusy("");ui();draw();
-    if(cur.pre)hint("Vormarkiert. Prüfe Dach (rot), Wand (blau), Fenster (gelb) und Tür (grün), korrigiere mit Tipps und setze unten die Häkchen für alles, was vollständig stimmt.");
+    if(cur.pre&&q.thin)hint("Markiere Dachvorsprung (lila) und Rinne/Fallrohr (türkis). Dach, Wand und Fenster sind schon vormarkiert und ausgeblendet. Sieht man keinen Vorsprung, tippe auf „Überspringen“.");
+    else if(cur.pre)hint("Vormarkiert. Prüfe Dach (rot), Wand (blau), Fenster (gelb) und Tür (grün), korrigiere mit Tipps und setze unten die Häkchen für alles, was vollständig stimmt.");
     });
   }).catch(function(){setBusy("");hint("Dieses Foto ließ sich nicht laden. Es wird übersprungen.");setTimeout(next,1200);});
 }
@@ -120,17 +123,18 @@ function entryBlob(en,type){
   if(en.method===8&&window.DecompressionStream)return new Response(new Blob([en.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob().then(function(b){return new Blob([b],{type:type});});
   return Promise.reject(new Error("Komprimierung nicht unterstützt"));
 }
-function importZip(f){
+function importZip(f,opt){opt=opt||{};
   setBusy("Paket wird gelesen");
   f.arrayBuffer().then(function(buf){
     var z=readZip(buf),man=z["manifest.json"];if(!man)throw new Error("manifest.json fehlt");
     return entryBlob(man,"application/json").then(function(b){return b.text();}).then(function(t){
-      var m=JSON.parse(t),list=(m.items||[]).filter(function(it){return z["images/"+it.id+".jpg"];}).map(function(it){
-        return {name:it.name||it.id,meta:{license:it.license,author:it.author,url:it.url},
+      var m=JSON.parse(t),list=(m.items||[]).filter(function(it){return z["images/"+it.id+".jpg"]&&(!opt.minRoof||(it.anteile&&it.anteile.roof||0)>=opt.minRoof);}).map(function(it){
+        return {name:it.name||it.id,thin:!!opt.thin,meta:{license:it.license,author:it.author,url:it.url},
           load:function(){return entryBlob(z["images/"+it.id+".jpg"],"image/jpeg").then(createImageBitmap);},
           prelabel:z["labels/"+it.id+".png"]?function(){return entryBlob(z["labels/"+it.id+".png"],"image/png");}:null};
       });
-      setBusy("");enqueue(list);if(!list.length)hint("Im Paket waren keine Fotos.");
+      if(opt.thin)cls=5;
+      setBusy("");enqueue(list);if(!list.length)hint(opt.thin?"In diesem Paket war kein Dach gut zu sehen. Tippe noch einmal auf „Mapillary-Fotos laden“.":"Im Paket waren keine Fotos.");
     });
   }).catch(function(e){setBusy("");hint("Das Paket ließ sich nicht lesen: "+e.message);});
 }
@@ -142,10 +146,13 @@ function detect(){
   var t=++ticket;
   if(!taps.length){cands=[];pick=0;busy=false;ui();draw();return;}
   busy=true;ui();
-  SEG.masks(taps.slice(),{raw:cls>=3||cls===0}).then(function(c){
+  SEG.masks(taps.slice(),{raw:cls===3||cls===4||cls===0}).then(function(c){
     if(t!==ticket)return;busy=false;cands=c;
-    /* Dach und Wand: die größte farblich passende Fläche; Fenster und Tür: die größte, die nicht fast das ganze Bild ist. */
-    pick=0;for(var i=0;i<c.length;i++){if(cls>=3?c[i].share<.12:(c[i].whole<=.62&&c[i].sim>=.1))pick=i;}
+    /* Dach und Wand: die größte farblich passende Fläche; Fenster und Tür: die größte, die nicht fast das ganze Bild ist;
+       Dachvorsprung und Rinne: die kleinste, die nicht nur ein Fleck ist. */
+    pick=0;
+    if(cls>=5){for(var j=c.length-1;j>=0;j--)if(c[j].share>=.0015&&c[j].whole<=.62)pick=j;}
+    else for(var i=0;i<c.length;i++){if(cls>=3?c[i].share<.12:(c[i].whole<=.62&&c[i].sim>=.1))pick=i;}
     ui();draw();
   }).catch(function(){busy=false;cands=[];ui();hint("Die Erkennung läuft auf diesem Gerät gerade nicht.");});
 }
@@ -166,7 +173,7 @@ function pushUndo(){undo.push(cur.label.slice());if(undo.length>15)undo.shift();
 function paintMask(mask,c){
   var lw=cur.lw,lh=cur.lh,t=document.createElement("canvas");t.width=lw;t.height=lh;
   var g=t.getContext("2d");g.drawImage(mask,0,0,lw,lh);var d=g.getImageData(0,0,lw,lh).data,L=cur.label,i;
-  for(i=0;i<L.length;i++){if(d[i*4+3]<128)continue;if((c===1||c===2)&&L[i]>=3)continue;L[i]=c;}
+  for(i=0;i<L.length;i++){if(d[i*4+3]<128)continue;if(!onTop(c)&&c!==0&&onTop(L[i]))continue;L[i]=c;}
 }
 $("apply").onclick=function(){
   var c=cands[pick];if(!c||!cur)return;
@@ -192,7 +199,7 @@ document.addEventListener("keydown",function(e){
   if(/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName))return;
   if(e.key==="Enter"&&!$("apply").disabled){e.preventDefault();$("apply").click();}
   else if(e.key==="Escape")$("cand-clear").click();
-  else if(e.key>="0"&&e.key<="4"){var b=document.querySelector('#cls button[data-c="'+(e.key==="0"?0:e.key)+'"]');if(b)b.click();}
+  else if(e.key>="0"&&e.key<="6"){var b=document.querySelector('#cls button[data-c="'+(e.key==="0"?0:e.key)+'"]');if(b)b.click();}
 });
 
 /* ---------- Speichern ---------- */
@@ -205,11 +212,11 @@ function labelPng(){
 function photoJpg(){return new Promise(function(res){cur.canvas.toBlob(res,"image/jpeg",.92);});}
 $("save").onclick=function(){
   if(!cur)return;
-  var counts=[0,0,0,0,0];cur.label.forEach(function(v){counts[v]++;});
-  if(counts[1]+counts[2]+counts[3]+counts[4]===0){hint("Es ist noch nichts markiert. Markiere zuerst Dach oder Wand, oder überspringe das Foto.");return;}
+  var counts=[0,0,0,0,0,0,0];cur.label.forEach(function(v){counts[v]++;});
+  if(counts[1]+counts[2]+counts[3]+counts[4]+counts[5]+counts[6]===0){hint("Es ist noch nichts markiert. Markiere zuerst Dach oder Wand, oder überspringe das Foto.");return;}
   var meta={name:cur.name,license:$("lic").value,author:$("author").value.trim(),url:$("srcurl").value.trim(),
-    complete:{roof:$("c1").checked,wall:$("c2").checked,window:$("c3").checked,door:$("c4").checked},
-    width:cur.w,height:cur.h,labelWidth:cur.lw,labelHeight:cur.lh,pixels:{roof:counts[1],wall:counts[2],window:counts[3],door:counts[4]},
+    complete:{roof:$("c1").checked,wall:$("c2").checked,window:$("c3").checked,door:$("c4").checked,eave:$("c5").checked,gutter:$("c6").checked},
+    width:cur.w,height:cur.h,labelWidth:cur.lw,labelHeight:cur.lh,pixels:{roof:counts[1],wall:counts[2],window:counts[3],door:counts[4],eave:counts[5],gutter:counts[6]},
     saved:new Date().toISOString()};
   Promise.all([photoJpg(),labelPng()]).then(function(b){
     var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -252,7 +259,7 @@ function zip(files){
 $("export").onclick=function(){
   if(!items.length)return;
   setBusy("Export wird erstellt");
-  var files=[],manifest={format:"hausprobe-label-1",classes:NAMES,items:[]};
+  var files=[],manifest={format:"hausprobe-label-2",classes:NAMES,items:[]};
   Promise.all(items.map(function(it){
     return Promise.all([it.img.arrayBuffer(),it.label.arrayBuffer()]).then(function(b){
       files.push({name:"images/"+it.id+".jpg",data:new Uint8Array(b[0])},{name:"labels/"+it.id+".png",data:new Uint8Array(b[1])});
@@ -264,6 +271,25 @@ $("export").onclick=function(){
     a.href=u;a.download="hausprobe-trainingsdaten-"+new Date().toISOString().slice(0,10)+".zip";document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(u);},20000);setBusy("");
   }).catch(function(){setBusy("");hint("Der Export ist fehlgeschlagen.");});
+};
+
+/* ---------- Gesammelte Mapillary-Fotos (Branch "daten" des öffentlichen Repos) ---------- */
+/* Lädt ein zufälliges, noch nicht geöffnetes Paket und nimmt nur Fotos, auf denen ein Dach gut zu sehen ist.
+   Die Vormarkierung stammt vom App-Modell; markiert werden nur Dachvorsprung und Rinne/Fallrohr. */
+var REPO="maks1212/hausprobe";
+function seen(){try{return JSON.parse(localStorage.getItem("hausprobe.label.pakete")||"[]");}catch(e){return [];}}
+function markSeen(n){try{var s=seen();s.push(n);localStorage.setItem("hausprobe.label.pakete",JSON.stringify(s));}catch(e){}}
+$("open-mly").onclick=function(){
+  setBusy("Paket wird gesucht");
+  fetch("https://api.github.com/repos/"+REPO+"/contents/pakete?ref=daten").then(function(r){if(!r.ok)throw new Error("Liste nicht erreichbar");return r.json();}).then(function(list){
+    var s=seen(),all=list.filter(function(f){return /\.zip$/.test(f.name);}),open=all.filter(function(f){return s.indexOf(f.name)<0;});
+    if(!open.length)open=all;
+    var f=open[Math.floor(Math.random()*open.length)];setBusy("Paket wird geladen ("+f.name+")");
+    return fetch(f.download_url).then(function(r){if(!r.ok)throw new Error("Paket nicht erreichbar");return r.blob();}).then(function(b){
+      markSeen(f.name);setBusy("");
+      importZip(new File([b],f.name,{type:"application/zip"}),{thin:true,minRoof:.03});
+    });
+  }).catch(function(e){setBusy("");hint("Mapillary-Fotos ließen sich nicht laden: "+e.message);});
 };
 
 /* ---------- Wikimedia Commons: frei lizenzierte Fotos suchen ---------- */

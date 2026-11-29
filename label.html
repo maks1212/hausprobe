@@ -15,7 +15,7 @@
   <header class="top">
     <div>
       <h1>Trainingsdaten</h1>
-      <p class="tag">Dach, Wand, Fenster und Türen markieren, damit Hausprobe sie künftig von selbst erkennt.</p>
+      <p class="tag">Dach, Wand, Fenster, Türen, Dachvorsprung und Rinne markieren, damit Hausprobe sie künftig von selbst erkennt.</p>
     </div>
     <div class="row">
       <span id="count" class="countpill">0 gespeichert</span>
@@ -30,12 +30,13 @@
         <div id="busy" class="busy" role="status" hidden><span id="busy-text"></span><div class="bar"><i id="busy-bar" class="run"></i></div></div>
       </div>
       <p id="hint" class="hint" aria-live="polite"></p>
-      <div class="legend" aria-hidden="true"><span class="k k1">Dach</span><span class="k k2">Wand</span><span class="k k3">Fenster</span><span class="k k4">Tür</span></div>
+      <div class="legend" aria-hidden="true"><span class="k k1">Dach</span><span class="k k2">Wand</span><span class="k k3">Fenster</span><span class="k k4">Tür</span><span class="k k5">Dachvorsprung</span><span class="k k6">Rinne/Fallrohr</span></div>
     </section>
 
     <section class="panel stack" aria-label="Bedienung">
       <div class="row">
         <input id="files" class="sr" type="file" accept="image/*,.zip,application/zip" multiple>
+        <button id="open-mly" class="btn primary" type="button">Mapillary-Fotos laden</button>
         <label class="btn" for="files">Fotos oder Paket wählen</label>
         <button id="open-commons" class="btn" type="button">Wikimedia Commons</button>
         <span id="queue" class="muted"></span>
@@ -49,6 +50,8 @@
             <button type="button" data-c="2" aria-pressed="false">Wand</button>
             <button type="button" data-c="3" aria-pressed="false">Fenster</button>
             <button type="button" data-c="4" aria-pressed="false">Tür</button>
+            <button type="button" data-c="5" aria-pressed="false">Dachvorsprung</button>
+            <button type="button" data-c="6" aria-pressed="false">Rinne/Fallrohr</button>
             <button type="button" data-c="0" aria-pressed="false">Löschen</button>
           </div>
           <div class="row">
@@ -75,6 +78,8 @@
             <label class="check"><input id="c2" type="checkbox"> Wand</label>
             <label class="check"><input id="c3" type="checkbox"> Fenster</label>
             <label class="check"><input id="c4" type="checkbox"> Tür</label>
+            <label class="check"><input id="c5" type="checkbox"> Dachvorsprung</label>
+            <label class="check"><input id="c6" type="checkbox"> Rinne/Fallrohr</label>
           </div>
         </div>
 
