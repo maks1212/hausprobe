@@ -1,10 +1,3 @@
-  geprüft 0 von 32115 Treffer 0
-  geprüft 5000 von 32115 Treffer 161
-  geprüft 10000 von 32115 Treffer 341
-  geprüft 15000 von 32115 Treffer 536
-  geprüft 20000 von 32115 Treffer 702
-  geprüft 25000 von 32115 Treffer 869
-  geprüft 30000 von 32115 Treffer 1024
 Fotos mit Dach oder Haus: 1081
 fertig: 1081 Fotos, davon mit Dach 564
 fertig: 192 Mapillary-Fotos, davon korrigiert 0
@@ -398,3 +391,10 @@ Sammlung angehalten
 CPU-Kerne: 2   Arbeitsspeicher: 1 GB   frei auf Platte: 53 GB
 Auslagerung: 4095 MB
 == 2026-11-28 01:23:03 Python-Pakete
+== 2026-11-29 01:23:01 Autopilot
+Lehrer-Pakete: 133 (beim letzten Training 108)
+Sammlung angehalten
+== 2026-11-29 01:23:02 Start, Arbeitsordner /root/hausprobe-training
+CPU-Kerne: 2   Arbeitsspeicher: 1 GB   frei auf Platte: 45 GB
+Auslagerung: 4095 MB
+== 2026-11-29 01:23:03 Python-Pakete
