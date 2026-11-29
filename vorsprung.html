@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Hausprobe Markieren</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Handy zuerst: Foto füllt den Bildschirm, alle Knöpfe liegen unten im Daumenbereich. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.m{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.mtop{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.mtop h1{font-size:20px;flex:1}
+.cnt{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:8px;background:var(--accent-soft);font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}
+.mtop .btn{min-height:36px;font-size:14px;padding:0 10px}
+.stage{position:relative;flex:1;width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:auto;line-height:normal;min-height:0;overflow:hidden;background:#0b0f10;touch-action:none}
+.stage canvas{position:absolute;left:0;top:0;max-width:none;max-height:none;border-radius:0;transform-origin:0 0;touch-action:none}
+.msg{position:absolute;left:10px;right:10px;top:10px;padding:8px 12px;border-radius:8px;background:rgba(10,14,16,.72);color:#fff;font-size:14px;line-height:1.35;pointer-events:none}
+.load{position:absolute;inset:auto 10px 10px;padding:8px 12px;border-radius:8px;background:rgba(10,14,16,.8);color:#fff;font-size:14px}
+.load i{display:block;height:4px;margin-top:6px;border-radius:2px;background:#62bbac;width:0;transition:width .2s}
+.bar{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;background:var(--surface);border-top:1px solid var(--line)}
+.bar .row{flex-wrap:nowrap}
+.bar .btn{flex:1;justify-content:center;min-height:50px;font-size:16px;padding:0 8px}
+.seg2{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg2 button{flex:1;min-height:44px;font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted)}
+.seg2 button[data-c="5"][aria-pressed="true"]{background:#d640d6;color:#fff}
+.seg2 button[data-c="6"][aria-pressed="true"]{background:#28d7e6;color:#10181a}
+.btn.ok{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.btn:disabled{opacity:.4}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,14,16,.6);display:flex;align-items:flex-end}
+.sheet .in{background:var(--bg);width:100%;border-radius:14px 14px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sheet p{margin:0;color:var(--muted)}
+.sheet .btn{justify-content:center;min-height:50px}
+</style>
+</head>
+<body>
+<div class="m">
+  <header class="mtop">
+    <h1>Markieren</h1>
+    <span id="count" class="cnt">0</span>
+    <button id="menu" class="btn" type="button">Senden</button>
+  </header>
+  <div id="stage" class="stage">
+    <canvas id="cv" width="10" height="10"></canvas>
+    <div id="msg" class="msg"></div>
+    <div id="load" class="load" hidden><span id="load-t"></span><i id="load-b"></i></div>
+  </div>
+  <div class="bar">
+    <div id="cls" class="seg2" role="group" aria-label="Was markierst du">
+      <button type="button" data-c="5" aria-pressed="true">Dachvorsprung</button>
+      <button type="button" data-c="6" aria-pressed="false">Rinne / Fallrohr</button>
+    </div>
+    <div class="row">
+      <button id="undo" class="btn" type="button" aria-label="Rückgängig">↶</button>
+      <button id="less" class="btn" type="button" aria-label="Kleiner">−</button>
+      <button id="more" class="btn" type="button" aria-label="Größer">+</button>
+      <button id="apply" class="btn ok" type="button" style="flex:2">✓ Übernehmen</button>
+    </div>
+    <div class="row">
+      <button id="skip" class="btn" type="button">Nichts zu sehen</button>
+      <button id="done" class="btn ok" type="button">Fertig ›</button>
+    </div>
+  </div>
+</div>
+<div id="sheet" class="sheet" hidden>
+  <div class="in">
+    <h2 style="margin:0;font-family:var(--font-display)">Markierungen senden</h2>
+    <p id="sheet-t"></p>
+    <button id="share" class="btn ok" type="button">Paket teilen oder speichern</button>
+    <button id="wipe" class="btn" type="button">Gesendete löschen</button>
+    <button id="sheet-x" class="btn" type="button">Schließen</button>
+  </div>
+</div>
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script src="segment.js"></script>
+<script src="vorsprung.js"></script>
+</body>
+</html>
