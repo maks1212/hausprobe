@@ -57,9 +57,11 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
       <button type="button" data-c="6" aria-pressed="false">Rinne / Fallrohr</button>
     </div>
     <div id="mode" class="seg2 small" role="group" aria-label="Wie markieren">
-      <button type="button" data-m="ecken" aria-pressed="true">Ecken setzen</button>
+      <button type="button" data-m="wisch" aria-pressed="true">Wischen</button>
+      <button type="button" data-m="ecken" aria-pressed="false">Ecken</button>
       <button type="button" data-m="auto" aria-pressed="false">Automatisch</button>
     </div>
+    <label id="thick-row" class="row" style="align-items:center;gap:10px;flex-wrap:nowrap"><span>Dicke</span><input id="thick" type="range" min="3" max="60" step="1" value="12" style="flex:1;height:36px;accent-color:var(--accent)"></label>
     <div class="row">
       <button id="undo" class="btn" type="button" aria-label="Rückgängig">↶</button>
       <button id="less" class="btn" type="button" aria-label="Kleiner">−</button>
