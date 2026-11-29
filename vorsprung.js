@@ -9,6 +9,11 @@ var NAMES=["Hintergrund","Dach","Wand","Fenster","Tür","Dachvorsprung","Rinne/F
 var COL={5:[214,64,214],6:[40,215,230]},REPO="maks1212/hausprobe",MAXSIDE=1600;
 var queue=[],cur=null,cls=5,taps=[],cands=[],pick=0,busy=false,undo=[],marked=0,ticket=0,unsent=0,loadingPack=false;
 var V={s:1,x:0,y:0};
+/* Ecken setzen (Standard): der Nutzer tippt die Ecken des Bauteils, das Vieleck wird eingetragen. Gerade Kanten,
+   keine Fehlgriffe in Himmel oder Wand. Automatisch: Tipp mit Vorschlag der Erkennung. */
+var mode="ecken";try{mode=localStorage.getItem("hausprobe.vorsprung.mode")||"ecken";}catch(e){}
+function poly(){return mode==="ecken";}
+function ready(){return poly()?taps.length>=3:!!cands[pick];}
 
 /* ---------- Speicher ---------- */
 var dbp=null;
@@ -49,13 +54,27 @@ function draw(){
     ctx.globalAlpha=.7;ctx.drawImage(tint,0,0);ctx.globalAlpha=1;
   }
   var k=1/V.s;
+  if(poly()&&taps.length){
+    ctx.beginPath();taps.forEach(function(t,i){i?ctx.lineTo(t.x*W,t.y*H):ctx.moveTo(t.x*W,t.y*H);});
+    if(taps.length>=3){ctx.closePath();ctx.fillStyle="rgba(255,225,77,.45)";ctx.fill();}
+    ctx.lineWidth=3*k;ctx.strokeStyle="#ffe14d";ctx.stroke();
+  }
   taps.forEach(function(t){ctx.beginPath();ctx.arc(t.x*W,t.y*H,7*k,0,7);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=2*k;ctx.strokeStyle="#10181a";ctx.stroke();});
 }
 function ui(){
   Array.prototype.forEach.call(document.querySelectorAll("#cls button"),function(b){b.setAttribute("aria-pressed",+b.dataset.c===cls);});
-  $("apply").disabled=busy||!cands[pick];$("less").disabled=busy||pick<=0;$("more").disabled=busy||pick>=cands.length-1;
+  $("apply").disabled=busy||!ready();$("less").disabled=busy||pick<=0;$("more").disabled=busy||pick>=cands.length-1;
+  $("less").hidden=$("more").hidden=poly();
+  Array.prototype.forEach.call(document.querySelectorAll("#mode button"),function(b){b.setAttribute("aria-pressed",b.dataset.m===mode);});
   $("undo").disabled=!taps.length&&!undo.length;$("done").disabled=!cur||busy;$("skip").disabled=!cur;
   if(!cur)return;
+  if(poly()){
+    var what=cls===5?"des Dachvorsprungs":"von Rinne oder Fallrohr";
+    if(!taps.length)msg(marked?"Noch ein Stück? Ecken antippen. Alles markiert: „Fertig“.":"Tippe die Ecken "+what+" der Reihe nach an (meist 4). Zum Zoomen zwei Finger.");
+    else if(taps.length<3)msg("Weiter: nächste Ecke antippen.");
+    else msg("Alle Ecken gesetzt? Dann ✓ Übernehmen. ↶ nimmt die letzte Ecke zurück.");
+    return;
+  }
   if(busy)msg("Einen Moment …");
   else if(cands[pick])msg("Passt die gelbe Fläche? Dann ✓ Übernehmen. Sonst − oder +.");
   else if(taps.length)msg("Hier wurde nichts gefunden. Tippe eine andere Stelle an.");
@@ -121,7 +140,7 @@ function next(){
       var t=document.createElement("canvas");t.width=cur.lw;t.height=cur.lh;var g=t.getContext("2d");g.imageSmoothingEnabled=false;
       g.drawImage(pb,0,0,cur.lw,cur.lh);var d=g.getImageData(0,0,cur.lw,cur.lh).data;
       for(var i=0;i<cur.label.length;i++){var v=d[i*4];cur.label[i]=v<=4?v:0;}
-    }).catch(function(){}):Promise.resolve()).then(function(){paintOver();SEG.prepare(c);fit();ui();});
+    }).catch(function(){}):Promise.resolve()).then(function(){paintOver();if(!poly())SEG.prepare(c);fit();ui();});
   }).catch(function(){next();});
 }
 
@@ -137,9 +156,11 @@ function detect(){
   }).catch(function(){if(t!==ticket)return;busy=false;cands=[];ui();msg("Die Erkennung läuft auf diesem Gerät gerade nicht. Lade die Seite neu.");});
 }
 function applyCand(){
-  var c=cands[pick];if(!c||!cur)return false;
+  if(!cur||!ready())return false;
   undo.push(cur.label.slice());
-  var t=document.createElement("canvas");t.width=cur.lw;t.height=cur.lh;var g=t.getContext("2d");g.drawImage(c.canvas,0,0,cur.lw,cur.lh);
+  var t=document.createElement("canvas");t.width=cur.lw;t.height=cur.lh;var g=t.getContext("2d");
+  if(poly()){g.beginPath();taps.forEach(function(p,i){i?g.lineTo(p.x*cur.lw,p.y*cur.lh):g.moveTo(p.x*cur.lw,p.y*cur.lh);});g.closePath();g.fillStyle="#000";g.fill();}
+  else g.drawImage(cands[pick].canvas,0,0,cur.lw,cur.lh);
   var d=g.getImageData(0,0,cur.lw,cur.lh).data,L=cur.label,i;
   for(i=0;i<L.length;i++)if(d[i*4+3]>=128&&L[i]!==3&&L[i]!==4)L[i]=cls;
   marked++;taps=[];cands=[];pick=0;ticket++;paintOver();ui();draw();return true;
@@ -148,16 +169,19 @@ $("apply").onclick=applyCand;
 $("less").onclick=function(){pick=Math.max(0,pick-1);ui();draw();};
 $("more").onclick=function(){pick=Math.min(cands.length-1,pick+1);ui();draw();};
 $("undo").onclick=function(){
-  if(taps.length){taps.pop();detect();return;}
+  if(taps.length){taps.pop();if(poly()){ui();draw();}else detect();return;}
   if(undo.length){cur.label=undo.pop();marked=Math.max(0,marked-1);paintOver();ui();draw();}
 };
 Array.prototype.forEach.call(document.querySelectorAll("#cls button"),function(b){
-  b.onclick=function(){if(cands[pick])applyCand();cls=+b.dataset.c;taps=[];cands=[];ticket++;ui();draw();};
+  b.onclick=function(){if(ready())applyCand();cls=+b.dataset.c;taps=[];cands=[];ticket++;ui();draw();};
 });
 $("skip").onclick=next;
+Array.prototype.forEach.call(document.querySelectorAll("#mode button"),function(b){
+  b.onclick=function(){mode=b.dataset.m;try{localStorage.setItem("hausprobe.vorsprung.mode",mode);}catch(e){}taps=[];cands=[];pick=0;ticket++;busy=false;if(!poly()&&cur)SEG.prepare(cur.canvas);ui();draw();};
+});
 $("done").onclick=function(){
   if(!cur)return;
-  if(cands[pick])applyCand();
+  if(ready())applyCand();
   var n5=0,n6=0;cur.label.forEach(function(v){if(v===5)n5++;else if(v===6)n6++;});
   if(!n5&&!n6){msg("Noch nichts markiert. Sieht man keinen Dachvorsprung, tippe auf „Nichts zu sehen“.");return;}
   var c=document.createElement("canvas");c.width=cur.lw;c.height=cur.lh;var g=c.getContext("2d"),im=g.createImageData(cur.lw,cur.lh),L=cur.label,i;
@@ -199,7 +223,7 @@ function up(e){
   if(!P[e.pointerId])return;delete P[e.pointerId];
   if(tap&&!tap.moved&&!pts().length&&!busy){
     var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    if(x>=0&&x<=1&&y>=0&&y<=1){taps.push({x:x,y:y,add:true});detect();}
+    if(x>=0&&x<=1&&y>=0&&y<=1){taps.push({x:x,y:y,add:true});if(poly()){ui();draw();}else detect();}
   }
   if(!pts().length){tap=null;g0=null;}
   else if(pts().length===1){var q=pts()[0];tap={x:q.x,y:q.y,t:Date.now(),moved:true,vx:V.x,vy:V.y};g0=null;}

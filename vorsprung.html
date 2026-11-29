@@ -29,6 +29,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .seg2 button{flex:1;min-height:44px;font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted)}
 .seg2 button[data-c="5"][aria-pressed="true"]{background:#d640d6;color:#fff}
 .seg2 button[data-c="6"][aria-pressed="true"]{background:#28d7e6;color:#10181a}
+.seg2.small button{min-height:34px;font-size:14px;font-weight:500}
+#mode button[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg)}
 .btn.ok{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
 .btn:disabled{opacity:.4}
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(10,14,16,.6);display:flex;align-items:flex-end}
@@ -53,6 +55,10 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
     <div id="cls" class="seg2" role="group" aria-label="Was markierst du">
       <button type="button" data-c="5" aria-pressed="true">Dachvorsprung</button>
       <button type="button" data-c="6" aria-pressed="false">Rinne / Fallrohr</button>
+    </div>
+    <div id="mode" class="seg2 small" role="group" aria-label="Wie markieren">
+      <button type="button" data-m="ecken" aria-pressed="true">Ecken setzen</button>
+      <button type="button" data-m="auto" aria-pressed="false">Automatisch</button>
     </div>
     <div class="row">
       <button id="undo" class="btn" type="button" aria-label="Rückgängig">↶</button>
