@@ -65,12 +65,21 @@ class Export(nn.Module):  # liefert Wahrscheinlichkeiten je Klasse
     def __init__(s,h):super().__init__();s.h=h
     def forward(s,e):return torch.softmax(s.h(e),1)
 
-def feat(i):return torch.from_numpy(np.load(f'{FEAT}/{i}.npy').astype(np.float32))
+# Auf der Grafikkarte bleiben die Merkmale nach dem ersten Lesen im Arbeitsspeicher (float16) und werden erst dort umgewandelt.
+CACHE={};USE_CACHE=DEV.type=='cuda'
+def feat16(i):
+    a=CACHE.get(i)
+    if a is None:
+        a=np.load(f'{FEAT}/{i}.npy')
+        if USE_CACHE:CACHE[i]=a
+    return torch.from_numpy(a)
+def feat(i):return feat16(i).float()
+def batch(b):return torch.stack([feat16(i) for i in b]).to(DEV).float()
 def iou(model,data):
     model.eval();I=np.zeros(NC);U=np.zeros(NC)
     with torch.no_grad():
         for s in range(0,len(data),8):
-            b=data[s:s+8];p=model(torch.stack([feat(i) for i in b]).to(DEV)).argmax(1).cpu().numpy()
+            b=data[s:s+8];p=model(batch(b)).argmax(1).cpu().numpy()
             for j,i in enumerate(b):
                 g=LAB[i]
                 for k in range(1,NC):I[k]+=((p[j]==k)&(g==k)).sum();U[k]+=((p[j]==k)|(g==k)).sum()
@@ -81,16 +90,20 @@ sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=1e-3,total_steps=EPOCHS*mat
 for ep in range(EPOCHS):
     random.shuffle(tr);tot=0
     for s in range(0,len(tr),bs):
-        b=tr[s:s+bs];e=F.dropout2d(torch.stack([feat(i) for i in b]).to(DEV),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
+        b=tr[s:s+bs];e=F.dropout2d(batch(b),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
         o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
         dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
         loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
         opt.zero_grad();loss.backward();opt.step();sched.step();tot+=loss.item()*len(b)
+        if ep==0 and s//bs%500==0:print(f'  Schritt {s//bs}/{math.ceil(len(tr)/bs)} nach {round(time.time()-t0)} s',flush=True)
     msg=f'Durchgang {ep+1}/{EPOCHS} Verlust {tot/len(tr):.3f} {round((time.time()-t0)/60)} min'
     if ep%3==2 or ep==EPOCHS-1:
         r=iou(model,va);msg+=f' IoU {r}';score=r['Dach']+r['Wand']+.5*(r['Fenster']+r['Tür'])
         if score>best:best=score;torch.save(model.state_dict(),OUT+'/hausprobe_flaechen.pt');msg+=' (bester Stand)'
     print(msg,flush=True);log.append(msg)
+    # Auf der Grafikkarte nicht stundenlang zahlen: Ist absehbar, dass das Training zu lange dauert, abbrechen.
+    if ep==1 and DEV.type=='cuda' and (time.time()-t0)/2*EPOCHS>60*float(os.environ.get('MAX_MIN','120')):
+        sys.exit(f'FEHLER: Training würde etwa {round((time.time()-t0)/2*EPOCHS/60)} min dauern, Abbruch')
 
 model.load_state_dict(torch.load(OUT+'/hausprobe_flaechen.pt',map_location=DEV));model.eval();final=iou(model,va)
 # Getrennt nach Quelle, damit sichtbar ist, ob ganze Häuser (COCO) unter den Fassadenausschnitten (CMP) leiden.

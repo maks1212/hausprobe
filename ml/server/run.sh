@@ -44,7 +44,9 @@ python3 "$HERE/coco_prep.py" "$W" "$MAX"
 cp "$REPO/models/hausprobe_flaechen.onnx" "$W/models/hausprobe_flaechen_alt.onnx"
 rm -f "$W/models/hausprobe_flaechen_alt.train.txt"; [ -f "$REPO/models/hausprobe_flaechen.train.txt" ] && cp "$REPO/models/hausprobe_flaechen.train.txt" "$W/models/hausprobe_flaechen_alt.train.txt"
 echo "== $(date '+%F %T') Merkmale berechnen und trainieren"
-THREADS="$(nproc)" python3 "$HERE/train_flaechen.py" "$W/models" "$W"
+# Auf dem Runpod-Rechner zeigt nproc alle Kerne des Rechners, zugeteilt sind weniger: zu viele Threads bremsen stark.
+TH="$(nproc)"; [ "${GPU:-0}" = "1" ] && TH=8
+OMP_NUM_THREADS="$TH" THREADS="$TH" python3 "$HERE/train_flaechen.py" "$W/models" "$W"
 mkdir -p "$REPO/ml/ergebnis"
 cp "$W/out/hausprobe_flaechen.onnx" "$W/out/bericht.txt" "$W/out/vorschau.jpg" "$W/out/hausprobe_flaechen.train.txt" "$REPO/ml/ergebnis/"
 cp "$W/manifest.json" "$REPO/ml/ergebnis/quellen.json"
