@@ -129,3 +129,5 @@ Anteile {'sonstiges': 0.739, 'Dach': 0.014, 'Wand': 0.204, 'Fenster': 0.034, 'TÃ
 Durchgang 1/30 Verlust 1.290 1 min
 Durchgang 2/30 Verlust 1.047 1 min
 Durchgang 3/30 Verlust 0.994 1 min IoU {'Dach': 0.313, 'Wand': 0.652, 'Fenster': 0.549, 'TÃ¼r': 0.257} (bester Stand)
+Durchgang 4/30 Verlust 0.960 2 min
+Durchgang 5/30 Verlust 0.943 2 min
