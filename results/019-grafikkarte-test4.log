@@ -23,3 +23,15 @@ Fotos mit passender Lizenz: 32115
   geprüft 30000 von 32115 Treffer 1024
 Fotos mit Dach oder Haus: 1081
 fertig: 1081 Fotos, davon mit Dach 564
+fertig: 7871 Mapillary-Fotos, davon korrigiert 0
+== 2026-11-30 22:27:35 Merkmale berechnen und trainieren
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA.
+Rechnet auf NVIDIA GeForce RTX 4090
+[1;31m2026-11-30 22:27:36.160730786 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /root/w/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-11-30 22:27:36.160752757 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:1241 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 13.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+Merkmale mit CPUExecutionProvider
+Merkmale 0/8952  noch etwa 198 min
