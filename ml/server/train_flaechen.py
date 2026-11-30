@@ -112,7 +112,9 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
             if seen is not None:log.append(f'IoU neues Modell auf denselben {len(sel)} Fotos: {iou(model,sel)}')
 for l in log[-6:]:print(l,flush=True)
 model=model.cpu()   # Export und Vorschau auf dem Prozessor
-torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',input_names=['image_embeddings'],output_names=['classes'],opset_version=17,dynamo=False)
+XA=dict(input_names=['image_embeddings'],output_names=['classes'],opset_version=17)
+try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
+except TypeError:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',**XA)   # ältere torch-Fassung ohne dynamo
 # Vorschau: 12 Prüffotos mit eingefärbten Klassen
 COL=np.array([[0,0,0],[224,72,58],[60,127,214],[242,194,48],[54,179,126]],np.uint8);tiles=[]
 with torch.no_grad():

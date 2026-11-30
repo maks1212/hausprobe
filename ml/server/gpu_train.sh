@@ -9,6 +9,8 @@ export PATH="/usr/local/bin:/root/runpod-venv/bin:$PATH"
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 NAME=hausprobe-train; MAXH="${MAXH:-3}"; KEY="$HOME/.ssh/hausprobe_runpod"
 GPUS="${GPUS:-4090 3090 a5000 l4 a40}"
+# Runpod-Abbilder mit PyTorch und CUDA, das erste vorhandene wird genommen.
+IMAGES="${IMAGES:-runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04 runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04}"
 RP() { timeout 120 runpod "$@"; }
 command -v runpod >/dev/null || { echo "FEHLER: runpod nicht installiert"; exit 2; }
 echo "== $(date '+%F %T') Grafikkarte mieten"
@@ -24,12 +26,14 @@ mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
 if [ ! -e "$KEY.runpod" ]; then RP ssh add --key-file "$KEY.pub" && touch "$KEY.runpod" || { echo "FEHLER: SSH-Schlüssel konnte nicht hinterlegt werden"; exit 1; }; fi
 
 ID=""; GPU=""
-for g in $GPUS; do for c in community secure; do
-  out="$(RP pod create "$NAME" --gpu "$g" --cloud "$c" --image runpod/pytorch:latest --disk 120 --ssh -p 22/tcp --json)" || true
+for g in $GPUS; do for c in community secure; do for img in $IMAGES; do
+  # PUBLIC_KEY: die Runpod-Abbilder tragen den Schlüssel beim Start für SSH ein (auch wenn das Konto keinen kennt).
+  out="$(RP pod create "$NAME" --gpu "$g" --cloud "$c" --image "$img" --disk 120 --ssh -p 22/tcp -e "PUBLIC_KEY=$(cat "$KEY.pub")" --json 2>"$HOME/.rp_err")" || true
   ID="$(printf '%s' "$out" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("id",""))' 2>/dev/null)"
-  [ -n "$ID" ] && { GPU="$g ($c)"; break 2; }
-  echo "$g ($c): gerade nicht verfügbar"
-done; done
+  [ -n "$ID" ] && { GPU="$g ($c, $img)"; break 3; }
+  grep -v "no ssh keys" "$HOME/.rp_err" | tail -2
+  grep -q "not found on the registry" "$HOME/.rp_err" || break   # Abbild ist da, nur keine Grafikkarte frei: nächste Grafikkarte
+done; echo "$g ($c): gerade nicht verfügbar"; done; done
 [ -n "$ID" ] || { echo "FEHLER: keine Grafikkarte bekommen (Guthaben leer oder alles belegt)"; exit 1; }
 trap 'echo "Grafikkarte $ID löschen"; RP pod delete -y "$ID"' EXIT
 COST="$(printf '%s' "$out" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("costPerHr") or d.get("cost") or "?")' 2>/dev/null)"
