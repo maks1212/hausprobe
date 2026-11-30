@@ -1,2 +1,14 @@
 runpod: /usr/local/bin/runpod
 == 2026-11-30 22:16:02 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod 59wn4exg6r5l26, 0.89 $/h
+22:16:07 Status RUNNING 
+22:16:39 Status RUNNING 213.173.107.89:10676
+== 2026-11-30 22:16:40 Verbunden nach 0 min, Training startet
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 32   Arbeitsspeicher: 124 GB
+== 2026-11-30 22:16:44 Start, Arbeitsordner /root/w
+CPU-Kerne: 32   Arbeitsspeicher: 124 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2026-11-30 22:16:45 Python-Pakete
+== 2026-11-30 22:16:53 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
