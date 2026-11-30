@@ -1,2 +1,43 @@
 runpod: /usr/local/bin/runpod
 == 2026-11-30 21:00:04 Grafikkarte mieten
+The key has been added to your account.
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+4090 (community): gerade nicht verfügbar
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+4090 (secure): gerade nicht verfügbar
+'3090' matches 2 gpu types; using RTX 3090 (NVIDIA GeForce RTX 3090): no stock, $0.22/hr
+the catalog reports no community stock for 1x RTX 3090 in the requested data centers; creation may fail
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+3090 (community): gerade nicht verfügbar
+'3090' matches 2 gpu types; using RTX 3090 (NVIDIA GeForce RTX 3090): no stock, $0.50/hr
+the catalog reports no secure stock for 1x RTX 3090 in the requested data centers; creation may fail
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+3090 (secure): gerade nicht verfügbar
+the catalog reports no community stock for 1x RTX A5000 in the requested data centers; creation may fail
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+a5000 (community): gerade nicht verfügbar
+the catalog reports no secure stock for 1x RTX A5000 in the requested data centers; creation may fail
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+a5000 (secure): gerade nicht verfügbar
+the catalog reports no community stock for 1x L4 in the requested data centers; creation may fail
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+l4 (community): gerade nicht verfügbar
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+l4 (secure): gerade nicht verfügbar
+the catalog reports no community stock for 1x A40 in the requested data centers; creation may fail
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+a40 (community): gerade nicht verfügbar
+your account has no ssh keys, so --ssh has no effect. add one with rp ssh add
+Error: Container image "runpod/pytorch:latest" was not found on the registry. Check for typos in the image name or tag.
+a40 (secure): gerade nicht verfügbar
+FEHLER: keine Grafikkarte bekommen (Guthaben leer oder alles belegt)
+Exitcode 1
