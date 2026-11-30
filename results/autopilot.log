@@ -1,10 +1,3 @@
-Fotos mit Dach oder Haus: 1081
-fertig: 1081 Fotos, davon mit Dach 564
-fertig: 192 Mapillary-Fotos, davon korrigiert 0
-== 2026-11-19 01:24:28 Merkmale berechnen und trainieren
-Training 1435 Prüfung 146
-Anteile {'sonstiges': 0.694, 'Dach': 0.034, 'Wand': 0.244, 'Fenster': 0.021, 'Tür': 0.007} Gewichte [0.22, 0.98, 0.37, 1.24, 2.19]
-Durchgang 1/30 Verlust 2.253 3 min
 Durchgang 2/30 Verlust 1.713 5 min
 Durchgang 3/30 Verlust 1.462 8 min IoU {'Dach': 0.25, 'Wand': 0.584, 'Fenster': 0.3, 'Tür': 0.085} (bester Stand)
 Durchgang 4/30 Verlust 1.379 11 min
@@ -398,3 +391,10 @@ Sammlung angehalten
 CPU-Kerne: 2   Arbeitsspeicher: 1 GB   frei auf Platte: 45 GB
 Auslagerung: 4095 MB
 == 2026-11-29 01:23:03 Python-Pakete
+== 2026-11-30 01:23:01 Autopilot
+Lehrer-Pakete: 153 (beim letzten Training 133)
+Sammlung angehalten
+== 2026-11-30 01:23:03 Start, Arbeitsordner /root/hausprobe-training
+CPU-Kerne: 2   Arbeitsspeicher: 1 GB   frei auf Platte: 41 GB
+Auslagerung: 4095 MB
+== 2026-11-30 01:23:03 Python-Pakete
