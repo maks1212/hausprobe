@@ -39,20 +39,34 @@ trap 'echo "Grafikkarte $ID löschen"; RP pod delete -y "$ID"' EXIT
 COST="$(printf '%s' "$out" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("costPerHr") or d.get("cost") or "?")' 2>/dev/null)"
 echo "Gemietet: $GPU, Pod $ID, $COST \$/h"
 
-# Warten, bis SSH erreichbar ist (höchstens 20 min).
-IP=""; PORT=""; T0=$(date +%s)
+# Warten, bis SSH erreichbar ist (höchstens 30 min; das Abbild muss erst geladen werden).
+IP=""; PORT=""; T0=$(date +%s); LAST=""
 SSHO=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=15 -o ServerAliveInterval=60 -o ServerAliveCountMax=10)
-for t in $(seq 120); do
-  read -r IP PORT < <(RP pod get "$ID" --json | python3 -c '
+while [ $(( $(date +%s)-T0 )) -lt 1800 ]; do
+  RP pod get "$ID" --json > "$HOME/.rp_pod.json" 2>/dev/null
+  read -r ST IP PORT < <(python3 - "$HOME/.rp_pod.json" <<'PY' 2>/dev/null
 import sys,json
-d=json.load(sys.stdin)
-ps=[p for p in ((d.get("runtime") or {}).get("ports") or []) if p.get("private")==22 and p.get("type")=="tcp" and p.get("ip") and p.get("public")]
+d=json.load(open(sys.argv[1]));st=d.get("status") or d.get("desiredStatus") or "?"
+dr=(d.get("ssh") or {}).get("direct") or {}
+if dr.get("host") and dr.get("port"):print(st,dr["host"],dr["port"]);raise SystemExit
+ps=[p for p in ((d.get("runtime") or {}).get("ports") or []) if p.get("private")==22 and p.get("ip") and p.get("public")]
 ps.sort(key=lambda p:not p.get("isIpPublic",True))
-print(ps[0]["ip"],ps[0]["public"]) if ps else print("","")' 2>/dev/null)
+if ps:print(st,ps[0]["ip"],ps[0]["public"]);raise SystemExit
+pm=d.get("portMappings") or {}
+print(st,d.get("publicIp") or "-",pm.get("22") or "-")
+PY
+)
+  [ "$IP" = "-" ] && IP=""
+  [ "$ST $IP" != "$LAST" ] && { echo "$(date '+%T') Status $ST ${IP:+$IP:$PORT}"; LAST="$ST $IP"; }
   [ -n "$IP" ] && ssh "${SSHO[@]}" -p "$PORT" "root@$IP" true </dev/null 2>/dev/null && break
-  IP=""; sleep 10
+  IP=""; sleep 15
 done
-[ -n "$IP" ] || { echo "FEHLER: Grafikkarte nach 20 min nicht erreichbar"; exit 1; }
+if [ -z "$IP" ]; then
+  echo "FEHLER: Grafikkarte nach 30 min nicht erreichbar. Letzte Angaben:"
+  python3 -c 'import sys,json;d=json.load(open(sys.argv[1]));print({k:d.get(k) for k in ("status","desiredStatus","ssh","runtime","publicIp","portMappings","ports","lastStatusChange")})' "$HOME/.rp_pod.json" 2>&1 | cut -c1-1500
+  RP logs "$ID" 2>&1 | tail -15
+  exit 1
+fi
 echo "== $(date '+%F %T') Verbunden nach $(( ($(date +%s)-T0)/60 )) min, Training startet"
 
 T1=$(date +%s)
