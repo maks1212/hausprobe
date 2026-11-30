@@ -11,6 +11,10 @@ Der Nutzer will erst Bescheid bekommen, wenn die Erkennung gut ist (oder wenn et
 3. **Trainieren** – Server, cron 01:23 (`ml/server/auto_train.sh`): bei mindestens 3 neuen Lehrer-Paketen
    Training mit `LEHRER=1` → Branch `modell-flaechen-<zeit>`, `ml/ergebnis/hausprobe_flaechen.onnx` + `bericht.txt`.
    Protokoll: Branch `server`, `results/autopilot.log`.
+   Seit 2026-11-30 zuerst auf einer gemieteten Runpod-Grafikkarte (`ml/server/gpu_train.sh` → `pod_train.sh`, etwa 1 $ je Lauf,
+   Prepaid-Guthaben 20 €, Grafikkarte wird danach immer gelöscht, Notbremse nach 3,5 h). Klappt das nicht (z. B. Guthaben leer),
+   trainiert der Server wie bisher selbst (~16 h). Abschalten auf dem Server: `touch /root/.kein_gpu`.
+   Runpod-Anmeldung liegt nur auf dem Server (`~/.runpod/config.toml`, CLI in `/root/runpod-venv`).
 4. **Prüfen und übernehmen** – tägliche Claude-Aufgabe (siehe unten).
 
 ## Tägliche Prüfung (Claude)
@@ -49,3 +53,4 @@ Erst dann dem Nutzer melden: „Erkennung ist gut“.
 | 2026-11-28 | modell-flaechen-20261128-1544 (12850 Fotos, 108 Lehrer-Pakete) | .43/.71/.60/.33 | .40/.69/.56/.27 (fair, mit Trainingsliste); Sichtprüfung: weniger Bäume als Wand, Dächer vollständiger, Fenster gleichauf bis besser | ja (v6) |
 | 2026-11-29 | Dachvorsprung: Lehrer findet ihn nicht (DINO-Wörter eaves/soffit/fascia/gutter und SAM entlang der Dach-Unterkante getestet, Branch dachvorsprung-test). Stattdessen App: „+ Dachvorsprung“ und „+ Rinne/Fallrohr“ zum Antippen, Glattblech/Siding-Untersicht | – | – | ja |
 | 2026-11-30 | modell-flaechen-20261129-1707 (15808 Fotos, 133 Lehrer-Pakete) | .42/.71/.60/.33 | .42/.70/.60/.33 (fair) – praktisch gleich, mehr Fotos bringen kaum noch etwas | nein |
+| 2026-11-30 | Runpod-Grafikkarte für das Training eingerichtet (Nutzer: 20 € Guthaben); erster Testlauf per Server-Auftrag 016 | – | – | – |

@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Training auf einer stundenweise gemieteten Runpod-Grafikkarte. Läuft auf dem Server (aus auto_train.sh).
+# Voraussetzung (einmalig): runpod-Anmeldung auf dem Server (runpod login), Guthaben im Runpod-Konto.
+# Ablauf: Grafikkarte mieten -> dort Repo klonen und pod_train.sh -> Ergebnis per scp holen -> Grafikkarte löschen -> Branch hochladen.
+# Sicherungen: Grafikkarte wird immer gelöscht (trap), Training höchstens MAXH Stunden, Reste früherer Läufe werden zuerst gelöscht,
+# und auf der Grafikkarte selbst läuft eine Notbremse (siehe pod_train.sh).
+set -uo pipefail
+export PATH="/usr/local/bin:/root/runpod-venv/bin:$PATH"
+HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
+NAME=hausprobe-train; MAXH="${MAXH:-3}"; KEY="$HOME/.ssh/hausprobe_runpod"
+GPUS="${GPUS:-4090 3090 a5000 l4 a40}"
+RP() { timeout 120 runpod "$@"; }
+command -v runpod >/dev/null || { echo "FEHLER: runpod nicht installiert"; exit 2; }
+echo "== $(date '+%F %T') Grafikkarte mieten"
+
+# Reste früherer Läufe löschen (z. B. wenn der Server mitten im Training neu gestartet wurde).
+for id in $(RP pod list --name "$NAME" --json | python3 -c 'import sys,json;[print(p["id"]) for p in json.load(sys.stdin)]'); do
+  echo "Alte Grafikkarte $id löschen"; RP pod delete -y "$id"
+done
+
+# Eigener SSH-Schlüssel nur für Runpod, einmalig im Konto hinterlegen.
+mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
+[ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N '' -f "$KEY" -C hausprobe-server
+if [ ! -e "$KEY.runpod" ]; then RP ssh add --key-file "$KEY.pub" && touch "$KEY.runpod" || { echo "FEHLER: SSH-Schlüssel konnte nicht hinterlegt werden"; exit 1; }; fi
+
+ID=""; GPU=""
+for g in $GPUS; do for c in community secure; do
+  out="$(RP pod create "$NAME" --gpu "$g" --cloud "$c" --image runpod/pytorch:latest --disk 120 --ssh -p 22/tcp --json)" || true
+  ID="$(printf '%s' "$out" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("id",""))' 2>/dev/null)"
+  [ -n "$ID" ] && { GPU="$g ($c)"; break 2; }
+  echo "$g ($c): gerade nicht verfügbar"
+done; done
+[ -n "$ID" ] || { echo "FEHLER: keine Grafikkarte bekommen (Guthaben leer oder alles belegt)"; exit 1; }
+trap 'echo "Grafikkarte $ID löschen"; RP pod delete -y "$ID"' EXIT
+COST="$(printf '%s' "$out" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("costPerHr") or d.get("cost") or "?")' 2>/dev/null)"
+echo "Gemietet: $GPU, Pod $ID, $COST \$/h"
+
+# Warten, bis SSH erreichbar ist (höchstens 20 min).
+IP=""; PORT=""; T0=$(date +%s)
+SSHO=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=15 -o ServerAliveInterval=60 -o ServerAliveCountMax=10)
+for t in $(seq 120); do
+  read -r IP PORT < <(RP pod get "$ID" --json | python3 -c '
+import sys,json
+d=json.load(sys.stdin)
+ps=[p for p in ((d.get("runtime") or {}).get("ports") or []) if p.get("private")==22 and p.get("type")=="tcp" and p.get("ip") and p.get("public")]
+ps.sort(key=lambda p:not p.get("isIpPublic",True))
+print(ps[0]["ip"],ps[0]["public"]) if ps else print("","")' 2>/dev/null)
+  [ -n "$IP" ] && ssh "${SSHO[@]}" -p "$PORT" "root@$IP" true </dev/null 2>/dev/null && break
+  IP=""; sleep 10
+done
+[ -n "$IP" ] || { echo "FEHLER: Grafikkarte nach 20 min nicht erreichbar"; exit 1; }
+echo "== $(date '+%F %T') Verbunden nach $(( ($(date +%s)-T0)/60 )) min, Training startet"
+
+T1=$(date +%s)
+timeout "$((MAXH*3600))" ssh "${SSHO[@]}" -p "$PORT" "root@$IP" \
+  "rm -rf /root/hp && git clone -q --depth 1 https://github.com/maks1212/hausprobe.git /root/hp && MAXH=$MAXH bash /root/hp/ml/server/pod_train.sh" </dev/null
+rc=$?
+MIN=$(( ($(date +%s)-T1)/60 ))
+[ "$rc" = 0 ] || { echo "FEHLER: Training auf der Grafikkarte mit Code $rc beendet nach $MIN min"; exit 1; }
+
+mkdir -p "$REPO/ml/ergebnis"
+scp "${SSHO[@]}" -P "$PORT" "root@$IP:/root/hp/ml/ergebnis/*" "$REPO/ml/ergebnis/" </dev/null || { echo "FEHLER: Ergebnis nicht abgeholt"; exit 1; }
+RP pod delete -y "$ID" && trap - EXIT && echo "Grafikkarte gelöscht"
+echo "Trainiert auf Runpod $GPU in $MIN min ($COST \$/h)" >> "$REPO/ml/ergebnis/bericht.txt"
+
+echo "== $(date '+%F %T') Ergebnis ins Repo hochladen"
+B="modell-flaechen-$(date +%Y%m%d-%H%M)"
+cd "$REPO" && git switch -c "$B" && git add ml/ergebnis \
+  && git -c user.name="Hausprobe Server" -c user.email="server@hausprobe.local" commit -q -m "Flächenmodell von der Grafikkarte ($(date +%F))" \
+  && git push -u origin "$B" && echo "Hochgeladen auf Branch $B" || { echo "Hochladen hat nicht geklappt. Die Dateien liegen in $REPO/ml/ergebnis."; git -C "$REPO" switch -q main; exit 1; }
+git -C "$REPO" switch -q main
+echo "== $(date '+%F %T') FERTIG"

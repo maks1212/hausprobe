@@ -20,14 +20,21 @@ if [ "$((MEM+SWAP))" -lt 4000 ] && [ "$(id -u)" = "0" ] && [ ! -e /swapfile-haus
 fi
 [ -e /swapfile-hausprobe ] && swapon --show=NAME | grep -q swapfile-hausprobe || { [ -e /swapfile-hausprobe ] && swapon /swapfile-hausprobe 2>/dev/null || true; }
 echo "Auslagerung: $(free -m | awk '/Swap:/{print $2}') MB"
+# GPU=1 (auf der gemieteten Runpod-Grafikkarte): das vorinstallierte torch mit CUDA mitbenutzen, onnxruntime-gpu statt onnxruntime.
+VENV_OPT=""; [ "${GPU:-0}" = "1" ] && VENV_OPT="--system-site-packages"
 if [ ! -x "$W/venv/bin/python" ]; then
-  python3 -m venv "$W/venv" || { echo "FEHLER: Python-venv fehlt. Bitte ausführen: sudo apt update && sudo apt install -y python3-venv"; exit 1; }
+  python3 -m venv $VENV_OPT "$W/venv" || { echo "FEHLER: Python-venv fehlt. Bitte ausführen: sudo apt update && sudo apt install -y python3-venv"; exit 1; }
 fi
 . "$W/venv/bin/activate"
 echo "== $(date '+%F %T') Python-Pakete"
 pip install -q --upgrade pip
-pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-pip install -q onnxruntime onnx numpy pillow
+if [ "${GPU:-0}" = "1" ]; then
+  python3 -c "import torch; assert torch.cuda.is_available()" || { echo "FEHLER: keine Grafikkarte gefunden"; exit 1; }
+  pip install -q onnxruntime-gpu onnx numpy pillow
+else
+  pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+  pip install -q onnxruntime onnx numpy pillow
+fi
 command -v curl >/dev/null || command -v wget >/dev/null || apt-get install -y -q curl >/dev/null 2>&1 || true
 cp "$REPO/models/efficient_sam_vitt_encoder.onnx" "$W/models/"
 echo "== $(date '+%F %T') Daten laden und auswählen"

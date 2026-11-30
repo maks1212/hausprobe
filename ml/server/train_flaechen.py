@@ -5,6 +5,13 @@
 import sys,os,json,math,time,random,numpy as np,onnxruntime as ort,torch,torch.nn as nn,torch.nn.functional as F
 from PIL import Image
 TH=int(os.environ.get('THREADS',str(os.cpu_count() or 2)));torch.set_num_threads(TH);torch.manual_seed(0);random.seed(0);np.random.seed(0)
+# Grafikkarte nutzen, wenn vorhanden (Runpod), sonst Prozessor wie bisher.
+DEV=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+if DEV.type=='cuda' and hasattr(ort,'preload_dlls'):
+    try:ort.preload_dlls()
+    except Exception as ex:print('preload_dlls',ex,flush=True)
+PROV=(['CUDAExecutionProvider'] if 'CUDAExecutionProvider' in ort.get_available_providers() and DEV.type=='cuda' else [])+['CPUExecutionProvider']
+print('Rechnet auf',torch.cuda.get_device_name(0) if DEV.type=='cuda' else 'Prozessor',flush=True)
 M,W=sys.argv[1],sys.argv[2];OUT=W+'/out';FEAT=W+'/feat';os.makedirs(OUT,exist_ok=True);os.makedirs(FEAT,exist_ok=True)
 EPOCHS=int(os.environ.get('EPOCHS','30'));R=128;G=64;NC=5;NAMES=['sonstiges','Dach','Wand','Fenster','Tür']
 man=json.load(open(W+'/manifest.json'));ids=[it['id'] for it in man['items'] if os.path.exists(f"{W}/images/{it['id']}.jpg")]
@@ -13,7 +20,7 @@ man=json.load(open(W+'/manifest.json'));ids=[it['id'] for it in man['items'] if 
 so=ort.SessionOptions();so.intra_op_num_threads=TH
 enc=None;t0=time.time();todo=[i for i in ids if not os.path.exists(f'{FEAT}/{i}.npy')]
 for k,i in enumerate(todo):
-    if enc is None:enc=ort.InferenceSession(M+'/efficient_sam_vitt_encoder.onnx',so,providers=['CPUExecutionProvider'])
+    if enc is None:enc=ort.InferenceSession(M+'/efficient_sam_vitt_encoder.onnx',so,providers=PROV);print('Merkmale mit',enc.get_providers()[0],flush=True)
     try:im=Image.open(f'{W}/images/{i}.jpg').convert('RGB')
     except Exception:continue
     sc=1024/max(im.size);x=np.asarray(im.resize((max(8,round(im.width*sc)),max(8,round(im.height*sc))),Image.BILINEAR),dtype=np.float32).transpose(2,0,1)[None]/255
@@ -38,7 +45,7 @@ def label(i):  # gestreckt auf das Gitter, wie der Encoder das Bild sieht
 LAB={i:label(i) for i in ids}
 cnt=np.zeros(NC)
 for i in tr:cnt+=np.bincount(LAB[i].ravel(),minlength=NC)[:NC]
-wt=torch.tensor((cnt.sum()/(NC*np.maximum(cnt,1)))**.5,dtype=torch.float32);wt=wt/wt.mean()
+wt=torch.tensor((cnt.sum()/(NC*np.maximum(cnt,1)))**.5,dtype=torch.float32);wt=(wt/wt.mean()).to(DEV)
 print('Anteile',{NAMES[k]:round(float(cnt[k]/cnt.sum()),3) for k in range(NC)},'Gewichte',[round(float(v),2) for v in wt],flush=True)
 
 class Head(nn.Module):
@@ -61,18 +68,18 @@ def iou(model,data):
     model.eval();I=np.zeros(NC);U=np.zeros(NC)
     with torch.no_grad():
         for s in range(0,len(data),8):
-            b=data[s:s+8];p=model(torch.stack([feat(i) for i in b])).argmax(1).numpy()
+            b=data[s:s+8];p=model(torch.stack([feat(i) for i in b]).to(DEV)).argmax(1).cpu().numpy()
             for j,i in enumerate(b):
                 g=LAB[i]
                 for k in range(1,NC):I[k]+=((p[j]==k)&(g==k)).sum();U[k]+=((p[j]==k)|(g==k)).sum()
     model.train();return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
 
-model=Head();opt=torch.optim.AdamW(model.parameters(),lr=1e-3,weight_decay=1e-4);bs=8
+model=Head().to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=1e-3,weight_decay=1e-4);bs=8
 sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=1e-3,total_steps=EPOCHS*math.ceil(len(tr)/bs));best=-1;t0=time.time();log=[]
 for ep in range(EPOCHS):
     random.shuffle(tr);tot=0
     for s in range(0,len(tr),bs):
-        b=tr[s:s+bs];e=F.dropout2d(torch.stack([feat(i) for i in b]),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64))
+        b=tr[s:s+bs];e=F.dropout2d(torch.stack([feat(i) for i in b]).to(DEV),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
         o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
         dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
         loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
@@ -83,7 +90,7 @@ for ep in range(EPOCHS):
         if score>best:best=score;torch.save(model.state_dict(),OUT+'/hausprobe_flaechen.pt');msg+=' (bester Stand)'
     print(msg,flush=True);log.append(msg)
 
-model.load_state_dict(torch.load(OUT+'/hausprobe_flaechen.pt'));model.eval();final=iou(model,va)
+model.load_state_dict(torch.load(OUT+'/hausprobe_flaechen.pt',map_location=DEV));model.eval();final=iou(model,va)
 # Getrennt nach Quelle, damit sichtbar ist, ob ganze Häuser (COCO) unter den Fassadenausschnitten (CMP) leiden.
 for name in ('COCO','CMP','Mapillary'):
     sel=[i for i in va if quelle(i)==name]
@@ -94,7 +101,7 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
     class Alt:
         def eval(s):pass
         def train(s):pass
-        def __call__(s,e):return torch.cat([torch.from_numpy(alt.run(None,{'image_embeddings':e[k:k+1].numpy()})[0]) for k in range(len(e))])
+        def __call__(s,e):return torch.cat([torch.from_numpy(alt.run(None,{'image_embeddings':e[k:k+1].cpu().numpy()})[0]) for k in range(len(e))])
     # Fair nur auf Prüffotos, die das bisherige Modell nicht im Training hatte (Liste liegt neben dem Modell).
     tf=M+'/hausprobe_flaechen_alt.train.txt';seen=set(open(tf).read().split()) if os.path.exists(tf) else None
     if seen is None:log.append('ACHTUNG: bisheriges Modell ohne Trainingsliste, es kann Prüffotos im Training gehabt haben. Vergleich nicht fair, nur Sichtprüfung zählt.')
@@ -104,6 +111,7 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
             log.append(f'IoU bisheriges Modell, nur {name} ({len(sel)} Fotos): {iou(Alt(),sel)}')
             if seen is not None:log.append(f'IoU neues Modell auf denselben {len(sel)} Fotos: {iou(model,sel)}')
 for l in log[-6:]:print(l,flush=True)
+model=model.cpu()   # Export und Vorschau auf dem Prozessor
 torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',input_names=['image_embeddings'],output_names=['classes'],opset_version=17,dynamo=False)
 # Vorschau: 12 Prüffotos mit eingefärbten Klassen
 COL=np.array([[0,0,0],[224,72,58],[60,127,214],[242,194,48],[54,179,126]],np.uint8);tiles=[]
