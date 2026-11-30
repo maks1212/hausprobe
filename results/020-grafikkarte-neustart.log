@@ -1,1 +1,8 @@
 lösche 59wn4exg6r5l26
+✓ terminated pod 59wn4exg6r5l26
+588e49c Runpod: onnxruntime-gpu 1.22 (CUDA 12), Abbruch statt Prozessor-Merkmale auf der Grafikkarte
+== 2026-11-30 22:36:20 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod rc9o1k5ypdo2k1, 0.89 $/h
+22:36:24 Status RUNNING 
+22:36:56 Status RUNNING 47.47.180.127:16906
+== 2026-11-30 22:36:58 Verbunden nach 0 min, Training startet
