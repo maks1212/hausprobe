@@ -20,7 +20,9 @@ man=json.load(open(W+'/manifest.json'));ids=[it['id'] for it in man['items'] if 
 so=ort.SessionOptions();so.intra_op_num_threads=TH
 enc=None;t0=time.time();todo=[i for i in ids if not os.path.exists(f'{FEAT}/{i}.npy')]
 for k,i in enumerate(todo):
-    if enc is None:enc=ort.InferenceSession(M+'/efficient_sam_vitt_encoder.onnx',so,providers=PROV);print('Merkmale mit',enc.get_providers()[0],flush=True)
+    if enc is None:
+        enc=ort.InferenceSession(M+'/efficient_sam_vitt_encoder.onnx',so,providers=PROV);print('Merkmale mit',enc.get_providers()[0],flush=True)
+        if DEV.type=='cuda' and enc.get_providers()[0]!='CUDAExecutionProvider':sys.exit('FEHLER: Merkmale würden auf dem Prozessor gerechnet (onnxruntime findet CUDA nicht), Abbruch statt stundenlang Grafikkarte zu bezahlen')
     try:im=Image.open(f'{W}/images/{i}.jpg').convert('RGB')
     except Exception:continue
     sc=1024/max(im.size);x=np.asarray(im.resize((max(8,round(im.width*sc)),max(8,round(im.height*sc))),Image.BILINEAR),dtype=np.float32).transpose(2,0,1)[None]/255

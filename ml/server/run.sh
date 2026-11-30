@@ -30,7 +30,7 @@ echo "== $(date '+%F %T') Python-Pakete"
 pip install -q --upgrade pip
 if [ "${GPU:-0}" = "1" ]; then
   python3 -c "import torch; assert torch.cuda.is_available()" || { echo "FEHLER: keine Grafikkarte gefunden"; exit 1; }
-  pip install -q onnxruntime-gpu onnx numpy pillow
+  pip install -q "onnxruntime-gpu==1.22.0" onnx numpy pillow   # 1.22 passt zu CUDA 12 im Runpod-Abbild (neuere wollen CUDA 13)
 else
   pip install -q torch --index-url https://download.pytorch.org/whl/cpu
   pip install -q onnxruntime onnx numpy pillow
