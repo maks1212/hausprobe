@@ -25,48 +25,64 @@ mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
 [ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N '' -f "$KEY" -C hausprobe-server
 if [ ! -e "$KEY.runpod" ]; then RP ssh add --key-file "$KEY.pub" && touch "$KEY.runpod" || { echo "FEHLER: SSH-Schlüssel konnte nicht hinterlegt werden"; exit 1; }; fi
 
-ID=""; GPU=""
-for g in $GPUS; do for c in community secure; do for img in $IMAGES; do
+SSHO=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=15 -o ServerAliveInterval=60 -o ServerAliveCountMax=10)
+
+# Wartet, bis die Grafikkarte per direktem SSH erreichbar ist (höchstens 15 min). Bricht früh ab, wenn der Container
+# auf dem Rechner nicht startet oder es keine direkte Verbindung gibt (der Runpod-Vermittler ssh.runpod.io kann kein scp).
+wait_ssh() {
+  local T0 LAST="" ST UP; T0=$(date +%s); IP=""; PORT=""
+  while [ $(( $(date +%s)-T0 )) -lt 900 ]; do
+    RP pod get "$ID" --json > "$HOME/.rp_pod.json" 2>/dev/null
+    read -r ST UP IP PORT < <(python3 - "$HOME/.rp_pod.json" <<'PY' 2>/dev/null
+import sys,json
+d=json.load(open(sys.argv[1]));st=d.get("status") or d.get("desiredStatus") or "?";up=(d.get("runtime") or {}).get("uptime") or 0
+dr=(d.get("ssh") or {}).get("direct") or {}
+if dr.get("host") and dr.get("port"):print(st,up,dr["host"],dr["port"]);raise SystemExit
+ps=[p for p in ((d.get("runtime") or {}).get("ports") or []) if p.get("private")==22 and p.get("ip") and p.get("public") and p.get("isIpPublic",True)]
+if ps:print(st,up,ps[0]["ip"],ps[0]["public"]);raise SystemExit
+print(st,up,"-","-")
+PY
+)
+    [ "$IP" = "-" ] && IP=""
+    [ "$ST $IP" != "$LAST" ] && { echo "$(date '+%T') Status $ST ${IP:+$IP:$PORT}"; LAST="$ST $IP"; }
+    [ -n "$IP" ] && ssh "${SSHO[@]}" -p "$PORT" "root@$IP" true </dev/null 2>/dev/null && return 0
+    if [ $(( $(date +%s)-T0 )) -gt 60 ]; then
+      RP logs "$ID" --type system --tail 20 > "$HOME/.rp_log" 2>&1
+      if [ "$(grep -c 'error starting container' "$HOME/.rp_log")" -ge 3 ]; then
+        echo "Container startet auf diesem Rechner nicht:"; grep 'error starting container' "$HOME/.rp_log" | tail -1 | cut -c1-300; IP=""; return 1
+      fi
+      if [ "${UP:-0}" -gt 180 ] && [ -z "$IP" ]; then echo "Keine direkte SSH-Verbindung (keine öffentliche Adresse)"; return 1; fi
+    fi
+    IP=""; sleep 15
+  done
+  echo "Nach 15 min nicht erreichbar:"
+  python3 -c 'import sys,json;d=json.load(open(sys.argv[1]));print({k:d.get(k) for k in ("status","ssh","runtime","ports")})' "$HOME/.rp_pod.json" 2>&1 | cut -c1-800
+  RP logs "$ID" --tail 8 2>&1 | cut -c1-300
+  IP=""; return 1
+}
+
+ID=""; GPU=""; IP=""; TRIES=0; BAD=""
+trap '[ -n "$ID" ] && { echo "Grafikkarte $ID löschen"; RP pod delete -y "$ID"; }' EXIT
+T0=$(date +%s)
+for c in secure community; do for g in $GPUS; do for img in $IMAGES; do
+  case " $BAD " in *" $img "*) continue;; esac
+  [ "$TRIES" -ge 4 ] && break 3
   # PUBLIC_KEY: die Runpod-Abbilder tragen den Schlüssel beim Start für SSH ein (auch wenn das Konto keinen kennt).
   out="$(RP pod create "$NAME" --gpu "$g" --cloud "$c" --image "$img" --disk 120 --ssh -p 22/tcp -e "PUBLIC_KEY=$(cat "$KEY.pub")" --json 2>"$HOME/.rp_err")" || true
   ID="$(printf '%s' "$out" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("id",""))' 2>/dev/null)"
-  [ -n "$ID" ] && { GPU="$g ($c, $img)"; break 3; }
-  grep -v "no ssh keys" "$HOME/.rp_err" | tail -2
-  grep -q "not found on the registry" "$HOME/.rp_err" || break   # Abbild ist da, nur keine Grafikkarte frei: nächste Grafikkarte
-done; echo "$g ($c): gerade nicht verfügbar"; done; done
-[ -n "$ID" ] || { echo "FEHLER: keine Grafikkarte bekommen (Guthaben leer oder alles belegt)"; exit 1; }
-trap 'echo "Grafikkarte $ID löschen"; RP pod delete -y "$ID"' EXIT
-COST="$(printf '%s' "$out" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("costPerHr") or d.get("cost") or "?")' 2>/dev/null)"
-echo "Gemietet: $GPU, Pod $ID, $COST \$/h"
-
-# Warten, bis SSH erreichbar ist (höchstens 30 min; das Abbild muss erst geladen werden).
-IP=""; PORT=""; T0=$(date +%s); LAST=""
-SSHO=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=15 -o ServerAliveInterval=60 -o ServerAliveCountMax=10)
-while [ $(( $(date +%s)-T0 )) -lt 1800 ]; do
-  RP pod get "$ID" --json > "$HOME/.rp_pod.json" 2>/dev/null
-  read -r ST IP PORT < <(python3 - "$HOME/.rp_pod.json" <<'PY' 2>/dev/null
-import sys,json
-d=json.load(open(sys.argv[1]));st=d.get("status") or d.get("desiredStatus") or "?"
-dr=(d.get("ssh") or {}).get("direct") or {}
-if dr.get("host") and dr.get("port"):print(st,dr["host"],dr["port"]);raise SystemExit
-ps=[p for p in ((d.get("runtime") or {}).get("ports") or []) if p.get("private")==22 and p.get("ip") and p.get("public")]
-ps.sort(key=lambda p:not p.get("isIpPublic",True))
-if ps:print(st,ps[0]["ip"],ps[0]["public"]);raise SystemExit
-pm=d.get("portMappings") or {}
-print(st,d.get("publicIp") or "-",pm.get("22") or "-")
-PY
-)
-  [ "$IP" = "-" ] && IP=""
-  [ "$ST $IP" != "$LAST" ] && { echo "$(date '+%T') Status $ST ${IP:+$IP:$PORT}"; LAST="$ST $IP"; }
-  [ -n "$IP" ] && ssh "${SSHO[@]}" -p "$PORT" "root@$IP" true </dev/null 2>/dev/null && break
-  IP=""; sleep 15
-done
-if [ -z "$IP" ]; then
-  echo "FEHLER: Grafikkarte nach 30 min nicht erreichbar. Letzte Angaben:"
-  python3 -c 'import sys,json;d=json.load(open(sys.argv[1]));print({k:d.get(k) for k in ("status","desiredStatus","ssh","runtime","publicIp","portMappings","ports","lastStatusChange")})' "$HOME/.rp_pod.json" 2>&1 | cut -c1-1500
-  RP logs "$ID" 2>&1 | tail -15
-  exit 1
-fi
+  if [ -z "$ID" ]; then
+    grep -v "no ssh keys" "$HOME/.rp_err" | tail -1 | cut -c1-200
+    grep -q "not found on the registry" "$HOME/.rp_err" && { BAD="$BAD $img"; continue; }
+    echo "$g ($c): gerade nicht verfügbar"; break
+  fi
+  TRIES=$((TRIES+1)); GPU="$g ($c, $img)"
+  COST="$(printf '%s' "$out" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("costPerHr") or d.get("cost") or "?")' 2>/dev/null)"
+  echo "Gemietet: $GPU, Pod $ID, $COST \$/h"
+  wait_ssh && break 3
+  echo "Grafikkarte $ID gelöscht, nächster Versuch"; RP pod delete -y "$ID" >/dev/null; ID=""
+  break
+done; done; done
+[ -n "$IP" ] || { echo "FEHLER: keine nutzbare Grafikkarte bekommen ($TRIES Versuche; Guthaben leer, alles belegt oder Runpod-Störung)"; exit 1; }
 echo "== $(date '+%F %T') Verbunden nach $(( ($(date +%s)-T0)/60 )) min, Training startet"
 
 T1=$(date +%s)
