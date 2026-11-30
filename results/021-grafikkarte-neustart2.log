@@ -6,3 +6,11 @@ Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod uf
 23:23:26 Status RUNNING 
 23:23:58 Status RUNNING 47.47.180.47:13093
 == 2026-11-30 23:24:00 Verbunden nach 0 min, Training startet
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 96   Arbeitsspeicher: 251 GB
+== 2026-11-30 23:24:06 Start, Arbeitsordner /root/w
+CPU-Kerne: 96   Arbeitsspeicher: 251 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2026-11-30 23:24:09 Python-Pakete
+== 2026-11-30 23:24:27 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
