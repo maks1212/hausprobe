@@ -1,2 +1,4 @@
 runpod: /usr/local/bin/runpod
 == 2026-11-30 21:41:03 Grafikkarte mieten
+Gemietet: 4090 (community, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod dnyd0o4vekhwgr, 0.34 $/h
+21:41:09 Status RUNNING 
