@@ -127,3 +127,9 @@ Merkmale 9500/9921  noch etwa 0 min
 Merkmale 9600/9921  noch etwa 0 min
 Merkmale 9700/9921  noch etwa 0 min
 Merkmale 9800/9921  noch etwa 0 min
+Merkmale 9900/9921  noch etwa 0 min
+Training 22282 Prüfung 1845
+Anteile {'sonstiges': 0.74, 'Dach': 0.014, 'Wand': 0.205, 'Fenster': 0.035, 'Tür': 0.007} Gewichte [0.2, 1.47, 0.38, 0.93, 2.02]
+Gespiegelte Merkmale 0/8076 nach 0 s
+Gespiegelte Merkmale 500/8076 nach 15 s
+Gespiegelte Merkmale 1000/8076 nach 31 s
