@@ -214,3 +214,10 @@ Durchgang 56/60 Verlust 0.490 22 min
 Durchgang 57/60 Verlust 0.490 22 min IoU Mapillary {'Dach': 0.425, 'Wand': 0.712, 'Fenster': 0.617, 'Tür': 0.345}
 Durchgang 58/60 Verlust 0.488 22 min
 Durchgang 59/60 Verlust 0.488 23 min
+Durchgang 60/60 Verlust 0.489 23 min IoU Mapillary {'Dach': 0.425, 'Wand': 0.713, 'Fenster': 0.618, 'Tür': 0.345}
+Variante ch=96,tiefe=3,ep=60,flip=1,bs=8,lr=0.001: IoU Mapillary {'Dach': 0.427, 'Wand': 0.715, 'Fenster': 0.62, 'Tür': 0.341} (23 min)
+== Variante 2/3: ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015
+  Schritt 0/1393 nach 0 s
+  Schritt 500/1393 nach 19 s
+  Schritt 1000/1393 nach 38 s
+Durchgang 1/60 Verlust 1.260 1 min
