@@ -222,3 +222,4 @@ Variante ch=96,tiefe=3,ep=60,flip=1,bs=8,lr=0.001: IoU Mapillary {'Dach': 0.427,
   Schritt 1000/1393 nach 38 s
 Durchgang 1/60 Verlust 1.260 1 min
 Durchgang 2/60 Verlust 1.020 2 min
+Durchgang 3/60 Verlust 0.963 3 min IoU Mapillary {'Dach': 0.351, 'Wand': 0.678, 'Fenster': 0.568, 'Tür': 0.281} (bester Stand)
