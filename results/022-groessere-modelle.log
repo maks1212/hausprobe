@@ -348,3 +348,19 @@ IoU neues Modell auf denselben 1737 Fotos: {'Dach': 0.424, 'Wand': 0.727, 'Fenst
   try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
 FERTIG /root/w/out/hausprobe_flaechen.onnx {'Dach': 0.418, 'Wand': 0.713, 'Fenster': 0.628, 'Tür': 0.38}
 == 2026-12-01 06:40:04 FERTIG
+✓ terminated pod bxz7jmkrpu68r9
+Grafikkarte gelöscht
+== 2026-12-01 06:40:13 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20261201-0640'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20261201-0640' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20261201-0640        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20261201-0640 -> modell-flaechen-20261201-0640
+branch 'modell-flaechen-20261201-0640' set up to track 'origin/modell-flaechen-20261201-0640'.
+Hochgeladen auf Branch modell-flaechen-20261201-0640
+== 2026-12-01 06:40:18 FERTIG
+Exitcode 0
