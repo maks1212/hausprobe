@@ -11,3 +11,10 @@ Prozessoren: 128   Arbeitsspeicher: 503 GB
 CPU-Kerne: 128   Arbeitsspeicher: 503 GB   frei auf Platte: 120 GB
 Auslagerung: 0 MB
 == 2026-12-01 04:39:59 Python-Pakete
+== 2026-12-01 04:40:11 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
+lade annotations_trainval2017.zip
+Fotos mit passender Lizenz: 32115
+  geprüft 0 von 32115 Treffer 0
+  geprüft 5000 von 32115 Treffer 161
+  geprüft 10000 von 32115 Treffer 341
