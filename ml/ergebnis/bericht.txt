@@ -1,0 +1,40 @@
+Durchgang 1/30 Verlust 1.290 1 min
+Durchgang 2/30 Verlust 1.047 1 min
+Durchgang 3/30 Verlust 0.994 1 min IoU {'Dach': 0.312, 'Wand': 0.652, 'Fenster': 0.549, 'Tür': 0.258} (bester Stand)
+Durchgang 4/30 Verlust 0.960 2 min
+Durchgang 5/30 Verlust 0.943 2 min
+Durchgang 6/30 Verlust 0.918 3 min IoU {'Dach': 0.369, 'Wand': 0.691, 'Fenster': 0.583, 'Tür': 0.301} (bester Stand)
+Durchgang 7/30 Verlust 0.896 3 min
+Durchgang 8/30 Verlust 0.874 3 min
+Durchgang 9/30 Verlust 0.848 4 min IoU {'Dach': 0.329, 'Wand': 0.66, 'Fenster': 0.581, 'Tür': 0.309}
+Durchgang 10/30 Verlust 0.822 4 min
+Durchgang 11/30 Verlust 0.799 5 min
+Durchgang 12/30 Verlust 0.765 5 min IoU {'Dach': 0.362, 'Wand': 0.69, 'Fenster': 0.6, 'Tür': 0.318} (bester Stand)
+Durchgang 13/30 Verlust 0.743 6 min
+Durchgang 14/30 Verlust 0.718 6 min
+Durchgang 15/30 Verlust 0.697 6 min IoU {'Dach': 0.367, 'Wand': 0.688, 'Fenster': 0.594, 'Tür': 0.328} (bester Stand)
+Durchgang 16/30 Verlust 0.674 7 min
+Durchgang 17/30 Verlust 0.657 7 min
+Durchgang 18/30 Verlust 0.635 8 min IoU {'Dach': 0.42, 'Wand': 0.695, 'Fenster': 0.584, 'Tür': 0.331} (bester Stand)
+Durchgang 19/30 Verlust 0.619 8 min
+Durchgang 20/30 Verlust 0.598 8 min
+Durchgang 21/30 Verlust 0.583 9 min IoU {'Dach': 0.403, 'Wand': 0.693, 'Fenster': 0.601, 'Tür': 0.337}
+Durchgang 22/30 Verlust 0.569 9 min
+Durchgang 23/30 Verlust 0.554 10 min
+Durchgang 24/30 Verlust 0.541 10 min IoU {'Dach': 0.419, 'Wand': 0.7, 'Fenster': 0.596, 'Tür': 0.333} (bester Stand)
+Durchgang 25/30 Verlust 0.531 10 min
+Durchgang 26/30 Verlust 0.522 11 min
+Durchgang 27/30 Verlust 0.517 11 min IoU {'Dach': 0.409, 'Wand': 0.699, 'Fenster': 0.604, 'Tür': 0.335}
+Durchgang 28/30 Verlust 0.511 12 min
+Durchgang 29/30 Verlust 0.508 12 min
+Durchgang 30/30 Verlust 0.508 12 min IoU {'Dach': 0.41, 'Wand': 0.698, 'Fenster': 0.601, 'Tür': 0.336}
+IoU nur COCO (108 Fotos): {'Dach': 0.336, 'Wand': 0.55, 'Fenster': 0.144, 'Tür': 0.181}
+IoU nur Mapillary (1547 Fotos): {'Dach': 0.441, 'Wand': 0.713, 'Fenster': 0.611, 'Tür': 0.341}
+IoU bisheriges Modell, nur COCO (13 Fotos): {'Dach': 0.102, 'Wand': 0.565, 'Fenster': 0.202, 'Tür': 0.033}
+IoU neues Modell auf denselben 13 Fotos: {'Dach': 0.193, 'Wand': 0.628, 'Fenster': 0.183, 'Tür': 0.0}
+IoU bisheriges Modell, nur Mapillary (1547 Fotos): {'Dach': 0.424, 'Wand': 0.708, 'Fenster': 0.608, 'Tür': 0.336}
+IoU neues Modell auf denselben 1547 Fotos: {'Dach': 0.441, 'Wand': 0.713, 'Fenster': 0.611, 'Tür': 0.341}
+Endstand IoU {'Dach': 0.419, 'Wand': 0.7, 'Fenster': 0.596, 'Tür': 0.333}
+Fotos Training 19945 Prüfung 1655
+COCO-Stuff 2017 (Caesar, Uijlings, Ferrari), annotations CC BY 4.0, github.com/nightrome/cocostuff | Mapillary (CC BY-SA), markiert mit Grounding DINO + SAM (Apache 2.0)
+Trainiert auf Runpod 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404) in 37 min (0.89 $/h)
