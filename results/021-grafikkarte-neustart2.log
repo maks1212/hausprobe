@@ -158,3 +158,29 @@ Durchgang 29/30 Verlust 0.510 11 min
 Durchgang 30/30 Verlust 0.509 12 min IoU {'Dach': 0.415, 'Wand': 0.699, 'Fenster': 0.6, 'Tür': 0.335}
 IoU nur COCO (108 Fotos): {'Dach': 0.349, 'Wand': 0.557, 'Fenster': 0.143, 'Tür': 0.181}
 IoU nur Mapillary (1547 Fotos): {'Dach': 0.438, 'Wand': 0.714, 'Fenster': 0.612, 'Tür': 0.34}
+IoU nur COCO (108 Fotos): {'Dach': 0.349, 'Wand': 0.557, 'Fenster': 0.143, 'Tür': 0.181}
+IoU nur Mapillary (1547 Fotos): {'Dach': 0.438, 'Wand': 0.714, 'Fenster': 0.612, 'Tür': 0.34}
+IoU bisheriges Modell, nur COCO (13 Fotos): {'Dach': 0.102, 'Wand': 0.565, 'Fenster': 0.202, 'Tür': 0.033}
+IoU neues Modell auf denselben 13 Fotos: {'Dach': 0.182, 'Wand': 0.63, 'Fenster': 0.156, 'Tür': 0.0}
+IoU bisheriges Modell, nur Mapillary (1547 Fotos): {'Dach': 0.424, 'Wand': 0.708, 'Fenster': 0.608, 'Tür': 0.336}
+IoU neues Modell auf denselben 1547 Fotos: {'Dach': 0.438, 'Wand': 0.714, 'Fenster': 0.612, 'Tür': 0.34}
+/root/hp/ml/server/train_flaechen.py:131: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+  try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
+FERTIG /root/w/out/hausprobe_flaechen.onnx {'Dach': 0.42, 'Wand': 0.702, 'Fenster': 0.596, 'Tür': 0.333}
+== 2026-12-01 00:19:12 FERTIG
+✓ terminated pod ufrdyq2otlqp2h
+Grafikkarte gelöscht
+== 2026-12-01 00:19:25 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20261201-0019'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20261201-0019' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20261201-0019        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20261201-0019 -> modell-flaechen-20261201-0019
+branch 'modell-flaechen-20261201-0019' set up to track 'origin/modell-flaechen-20261201-0019'.
+Hochgeladen auf Branch modell-flaechen-20261201-0019
+== 2026-12-01 00:19:28 FERTIG
+Exitcode 0
