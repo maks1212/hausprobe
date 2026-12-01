@@ -1,7 +1,3 @@
-  Suche 2320: 15796 Kandidaten
-  Suche 2340: 15853 Kandidaten
-  Suche 2360: 15927 Kandidaten
-  Suche fehlgeschlagen: HTTP Error 500: Internal Server Error
   Suche fehlgeschlagen: HTTP Error 500: Internal Server Error
   Suche 2380: 15983 Kandidaten
   Suche fehlgeschlagen: HTTP Error 500: Internal Server Error
@@ -398,3 +394,7 @@ hochgeladen: 187 Pakete
 == 2026-12-01 01:44:49 Ziel 9500 Fotos
 Bereits verpackt: 9250 Fotos in 187 Paketen
   Suche 0: 18 Kandidaten
+hochgeladen: 192 Pakete
+== 2026-12-01 03:38:38 Ziel 9750 Fotos
+Bereits verpackt: 9500 Fotos in 192 Paketen
+  Suche 0: 44 Kandidaten
