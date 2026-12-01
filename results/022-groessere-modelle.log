@@ -1,0 +1,13 @@
+4f1067b Training: mehrere Modellvarianten je Lauf (Breite, Tiefe, Durchgänge, gespiegelte Fotos), beste wird exportiert
+== 2026-12-01 04:39:13 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod bxz7jmkrpu68r9, 0.89 $/h
+04:39:19 Status RUNNING 
+04:39:52 Status RUNNING 103.196.86.110:41999
+== 2026-12-01 04:39:54 Verbunden nach 0 min, Training startet
+Einstellungen: VARIANTEN=ch=96\,ep=60\,flip=1\,bs=8\;ch=192\,tiefe=6\,ep=60\,flip=1\,bs=16\,lr=0.0015\;ch=128\,tiefe=4\,ep=45\,flip=1\,bs=8 MAX_MIN=150
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 128   Arbeitsspeicher: 503 GB
+== 2026-12-01 04:39:57 Start, Arbeitsordner /root/w
+CPU-Kerne: 128   Arbeitsspeicher: 503 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2026-12-01 04:39:59 Python-Pakete
