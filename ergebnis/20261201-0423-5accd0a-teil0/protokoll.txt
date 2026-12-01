@@ -1,0 +1,295 @@
+total 1393504
+drwxr-xr-x 2 runner runner    12288 Dec  1 01:44 .
+drwxr-xr-x 3 runner runner     4096 Dec  1 03:22 ..
+-rw-r--r-- 1 runner runner  7854129 Dec  1 01:44 paket-001.zip
+-rw-r--r-- 1 runner runner  2093915 Dec  1 01:44 paket-002.zip
+-rw-r--r-- 1 runner runner  8752695 Dec  1 01:44 paket-003.zip
+-rw-r--r-- 1 runner runner  5503466 Dec  1 01:44 paket-004.zip
+-rw-r--r-- 1 runner runner  8687537 Dec  1 01:44 paket-005.zip
+-rw-r--r-- 1 runner runner  1503158 Dec  1 01:44 paket-006.zip
+-rw-r--r-- 1 runner runner  9153358 Dec  1 01:44 paket-007.zip
+-rw-r--r-- 1 runner runner  9246963 Dec  1 01:44 paket-008.zip
+-rw-r--r-- 1 runner runner  9226568 Dec  1 01:44 paket-009.zip
+-rw-r--r-- 1 runner runner  8582962 Dec  1 01:44 paket-010.zip
+-rw-r--r-- 1 runner runner  9579903 Dec  1 01:44 paket-011.zip
+-rw-r--r-- 1 runner runner 10899065 Dec  1 01:44 paket-012.zip
+-rw-r--r-- 1 runner runner  9290323 Dec  1 01:44 paket-013.zip
+-rw-r--r-- 1 runner runner  9353833 Dec  1 01:44 paket-014.zip
+-rw-r--r-- 1 runner runner 10082385 Dec  1 01:44 paket-015.zip
+-rw-r--r-- 1 runner runner  9166190 Dec  1 01:44 paket-016.zip
+-rw-r--r-- 1 runner runner  9229476 Dec  1 01:44 paket-017.zip
+-rw-r--r-- 1 runner runner 10489695 Dec  1 01:44 paket-018.zip
+-rw-r--r-- 1 runner runner  8105534 Dec  1 01:44 paket-019.zip
+-rw-r--r-- 1 runner runner  8506051 Dec  1 01:44 paket-020.zip
+-rw-r--r-- 1 runner runner  8450365 Dec  1 01:44 paket-021.zip
+-rw-r--r-- 1 runner runner  7795716 Dec  1 01:44 paket-022.zip
+-rw-r--r-- 1 runner runner  8780223 Dec  1 01:44 paket-023.zip
+-rw-r--r-- 1 runner runner  7677299 Dec  1 01:44 paket-024.zip
+-rw-r--r-- 1 runner runner  8451498 Dec  1 01:44 paket-025.zip
+-rw-r--r-- 1 runner runner  8990091 Dec  1 01:44 paket-026.zip
+-rw-r--r-- 1 runner runner  8678566 Dec  1 01:44 paket-027.zip
+-rw-r--r-- 1 runner runner  8602168 Dec  1 01:44 paket-028.zip
+-rw-r--r-- 1 runner runner  8541650 Dec  1 01:44 paket-029.zip
+-rw-r--r-- 1 runner runner  7708417 Dec  1 01:44 paket-030.zip
+-rw-r--r-- 1 runner runner  8558879 Dec  1 01:44 paket-031.zip
+-rw-r--r-- 1 runner runner  8414865 Dec  1 01:44 paket-032.zip
+-rw-r--r-- 1 runner runner  7470850 Dec  1 01:44 paket-033.zip
+-rw-r--r-- 1 runner runner  7140959 Dec  1 01:44 paket-034.zip
+-rw-r--r-- 1 runner runner  7668528 Dec  1 01:44 paket-035.zip
+-rw-r--r-- 1 runner runner  7034848 Dec  1 01:44 paket-036.zip
+-rw-r--r-- 1 runner runner  6655581 Dec  1 01:44 paket-037.zip
+-rw-r--r-- 1 runner runner  8035000 Dec  1 01:44 paket-038.zip
+-rw-r--r-- 1 runner runner  7942728 Dec  1 01:44 paket-039.zip
+-rw-r--r-- 1 runner runner  7522618 Dec  1 01:44 paket-040.zip
+-rw-r--r-- 1 runner runner  7299185 Dec  1 01:44 paket-041.zip
+-rw-r--r-- 1 runner runner  7298891 Dec  1 01:44 paket-042.zip
+-rw-r--r-- 1 runner runner  7288380 Dec  1 01:44 paket-043.zip
+-rw-r--r-- 1 runner runner  7760022 Dec  1 01:44 paket-044.zip
+-rw-r--r-- 1 runner runner  7013785 Dec  1 01:44 paket-045.zip
+-rw-r--r-- 1 runner runner  7383511 Dec  1 01:44 paket-046.zip
+-rw-r--r-- 1 runner runner  7741300 Dec  1 01:44 paket-047.zip
+-rw-r--r-- 1 runner runner  7122137 Dec  1 01:44 paket-048.zip
+-rw-r--r-- 1 runner runner  7093829 Dec  1 01:44 paket-049.zip
+-rw-r--r-- 1 runner runner  7153268 Dec  1 01:44 paket-050.zip
+-rw-r--r-- 1 runner runner  7365043 Dec  1 01:44 paket-051.zip
+-rw-r--r-- 1 runner runner  6906140 Dec  1 01:44 paket-052.zip
+-rw-r--r-- 1 runner runner  7533132 Dec  1 01:44 paket-053.zip
+-rw-r--r-- 1 runner runner  7937696 Dec  1 01:44 paket-054.zip
+-rw-r--r-- 1 runner runner  7996550 Dec  1 01:44 paket-055.zip
+-rw-r--r-- 1 runner runner  8047570 Dec  1 01:44 paket-056.zip
+-rw-r--r-- 1 runner runner  7538702 Dec  1 01:44 paket-057.zip
+-rw-r--r-- 1 runner runner  7287725 Dec  1 01:44 paket-058.zip
+-rw-r--r-- 1 runner runner  7322470 Dec  1 01:44 paket-059.zip
+-rw-r--r-- 1 runner runner  7260524 Dec  1 01:44 paket-060.zip
+-rw-r--r-- 1 runner runner  7377570 Dec  1 01:44 paket-061.zip
+-rw-r--r-- 1 runner runner  7099209 Dec  1 01:44 paket-062.zip
+-rw-r--r-- 1 runner runner  7793313 Dec  1 01:44 paket-063.zip
+-rw-r--r-- 1 runner runner  7928928 Dec  1 01:44 paket-064.zip
+-rw-r--r-- 1 runner runner  7919930 Dec  1 01:44 paket-065.zip
+-rw-r--r-- 1 runner runner  7385739 Dec  1 01:44 paket-066.zip
+-rw-r--r-- 1 runner runner  6957287 Dec  1 01:44 paket-067.zip
+-rw-r--r-- 1 runner runner  8048547 Dec  1 01:44 paket-068.zip
+-rw-r--r-- 1 runner runner  7722777 Dec  1 01:44 paket-069.zip
+-rw-r--r-- 1 runner runner  7672980 Dec  1 01:44 paket-070.zip
+-rw-r--r-- 1 runner runner  7960396 Dec  1 01:44 paket-071.zip
+-rw-r--r-- 1 runner runner  7990574 Dec  1 01:44 paket-072.zip
+-rw-r--r-- 1 runner runner  7218343 Dec  1 01:44 paket-073.zip
+-rw-r--r-- 1 runner runner  7013391 Dec  1 01:44 paket-074.zip
+-rw-r--r-- 1 runner runner  7739499 Dec  1 01:44 paket-075.zip
+-rw-r--r-- 1 runner runner  7579240 Dec  1 01:44 paket-076.zip
+-rw-r--r-- 1 runner runner  7457624 Dec  1 01:44 paket-077.zip
+-rw-r--r-- 1 runner runner  7988007 Dec  1 01:44 paket-078.zip
+-rw-r--r-- 1 runner runner  7673674 Dec  1 01:44 paket-079.zip
+-rw-r--r-- 1 runner runner  7579687 Dec  1 01:44 paket-080.zip
+-rw-r--r-- 1 runner runner  7393614 Dec  1 01:44 paket-081.zip
+-rw-r--r-- 1 runner runner  7404140 Dec  1 01:44 paket-082.zip
+-rw-r--r-- 1 runner runner  7431522 Dec  1 01:44 paket-083.zip
+-rw-r--r-- 1 runner runner  7955221 Dec  1 01:44 paket-084.zip
+-rw-r--r-- 1 runner runner  7311021 Dec  1 01:44 paket-085.zip
+-rw-r--r-- 1 runner runner  7311535 Dec  1 01:44 paket-086.zip
+-rw-r--r-- 1 runner runner  7368883 Dec  1 01:44 paket-087.zip
+-rw-r--r-- 1 runner runner  7163525 Dec  1 01:44 paket-088.zip
+-rw-r--r-- 1 runner runner  7064808 Dec  1 01:44 paket-089.zip
+-rw-r--r-- 1 runner runner  7086944 Dec  1 01:44 paket-090.zip
+-rw-r--r-- 1 runner runner  6793083 Dec  1 01:44 paket-091.zip
+-rw-r--r-- 1 runner runner  7783546 Dec  1 01:44 paket-092.zip
+-rw-r--r-- 1 runner runner  7081930 Dec  1 01:44 paket-093.zip
+-rw-r--r-- 1 runner runner  6522591 Dec  1 01:44 paket-094.zip
+-rw-r--r-- 1 runner runner  7093301 Dec  1 01:44 paket-095.zip
+-rw-r--r-- 1 runner runner  7941652 Dec  1 01:44 paket-096.zip
+-rw-r--r-- 1 runner runner  6876464 Dec  1 01:44 paket-097.zip
+-rw-r--r-- 1 runner runner  7683985 Dec  1 01:44 paket-098.zip
+-rw-r--r-- 1 runner runner  7615114 Dec  1 01:44 paket-099.zip
+-rw-r--r-- 1 runner runner  7890787 Dec  1 01:44 paket-100.zip
+-rw-r--r-- 1 runner runner  7733648 Dec  1 01:44 paket-101.zip
+-rw-r--r-- 1 runner runner  7882956 Dec  1 01:44 paket-102.zip
+-rw-r--r-- 1 runner runner  7423639 Dec  1 01:44 paket-103.zip
+-rw-r--r-- 1 runner runner  7164457 Dec  1 01:44 paket-104.zip
+-rw-r--r-- 1 runner runner  7443136 Dec  1 01:44 paket-105.zip
+-rw-r--r-- 1 runner runner  7908761 Dec  1 01:44 paket-106.zip
+-rw-r--r-- 1 runner runner  7289523 Dec  1 01:44 paket-107.zip
+-rw-r--r-- 1 runner runner  7086845 Dec  1 01:44 paket-108.zip
+-rw-r--r-- 1 runner runner  7391889 Dec  1 01:44 paket-109.zip
+-rw-r--r-- 1 runner runner  7833975 Dec  1 01:44 paket-110.zip
+-rw-r--r-- 1 runner runner  7573930 Dec  1 01:44 paket-111.zip
+-rw-r--r-- 1 runner runner  7324486 Dec  1 01:44 paket-112.zip
+-rw-r--r-- 1 runner runner  7872832 Dec  1 01:44 paket-113.zip
+-rw-r--r-- 1 runner runner  7641667 Dec  1 01:44 paket-114.zip
+-rw-r--r-- 1 runner runner  7301873 Dec  1 01:44 paket-115.zip
+-rw-r--r-- 1 runner runner  7338983 Dec  1 01:44 paket-116.zip
+-rw-r--r-- 1 runner runner  7560590 Dec  1 01:44 paket-117.zip
+-rw-r--r-- 1 runner runner  7567736 Dec  1 01:44 paket-118.zip
+-rw-r--r-- 1 runner runner  7584794 Dec  1 01:44 paket-119.zip
+-rw-r--r-- 1 runner runner  7158366 Dec  1 01:44 paket-120.zip
+-rw-r--r-- 1 runner runner  7181982 Dec  1 01:44 paket-121.zip
+-rw-r--r-- 1 runner runner  7561110 Dec  1 01:44 paket-122.zip
+-rw-r--r-- 1 runner runner  7466726 Dec  1 01:44 paket-123.zip
+-rw-r--r-- 1 runner runner  7326194 Dec  1 01:44 paket-124.zip
+-rw-r--r-- 1 runner runner  7344192 Dec  1 01:44 paket-125.zip
+-rw-r--r-- 1 runner runner  7641715 Dec  1 01:44 paket-126.zip
+-rw-r--r-- 1 runner runner  7702459 Dec  1 01:44 paket-127.zip
+-rw-r--r-- 1 runner runner  7947776 Dec  1 01:44 paket-128.zip
+-rw-r--r-- 1 runner runner  7557930 Dec  1 01:44 paket-129.zip
+-rw-r--r-- 1 runner runner  7769287 Dec  1 01:44 paket-130.zip
+-rw-r--r-- 1 runner runner  7004599 Dec  1 01:44 paket-131.zip
+-rw-r--r-- 1 runner runner  6960051 Dec  1 01:44 paket-132.zip
+-rw-r--r-- 1 runner runner  8076760 Dec  1 01:44 paket-133.zip
+-rw-r--r-- 1 runner runner  6995988 Dec  1 01:44 paket-134.zip
+-rw-r--r-- 1 runner runner  7176544 Dec  1 01:44 paket-135.zip
+-rw-r--r-- 1 runner runner  7780978 Dec  1 01:44 paket-136.zip
+-rw-r--r-- 1 runner runner  7618189 Dec  1 01:44 paket-137.zip
+-rw-r--r-- 1 runner runner  7723648 Dec  1 01:44 paket-138.zip
+-rw-r--r-- 1 runner runner  7931409 Dec  1 01:44 paket-139.zip
+-rw-r--r-- 1 runner runner  7248585 Dec  1 01:44 paket-140.zip
+-rw-r--r-- 1 runner runner  7143072 Dec  1 01:44 paket-141.zip
+-rw-r--r-- 1 runner runner  7598095 Dec  1 01:44 paket-142.zip
+-rw-r--r-- 1 runner runner  7170626 Dec  1 01:44 paket-143.zip
+-rw-r--r-- 1 runner runner  7497853 Dec  1 01:44 paket-144.zip
+-rw-r--r-- 1 runner runner  7426278 Dec  1 01:44 paket-145.zip
+-rw-r--r-- 1 runner runner  7984707 Dec  1 01:44 paket-146.zip
+-rw-r--r-- 1 runner runner  7305719 Dec  1 01:44 paket-147.zip
+-rw-r--r-- 1 runner runner  7513208 Dec  1 01:44 paket-148.zip
+-rw-r--r-- 1 runner runner  7511376 Dec  1 01:44 paket-149.zip
+-rw-r--r-- 1 runner runner  7664336 Dec  1 01:44 paket-150.zip
+-rw-r--r-- 1 runner runner  7493572 Dec  1 01:44 paket-151.zip
+-rw-r--r-- 1 runner runner  7840531 Dec  1 01:44 paket-152.zip
+-rw-r--r-- 1 runner runner  7744425 Dec  1 01:44 paket-153.zip
+-rw-r--r-- 1 runner runner  7680588 Dec  1 01:44 paket-154.zip
+-rw-r--r-- 1 runner runner  7481286 Dec  1 01:44 paket-155.zip
+-rw-r--r-- 1 runner runner  7564988 Dec  1 01:44 paket-156.zip
+-rw-r--r-- 1 runner runner  7407530 Dec  1 01:44 paket-157.zip
+-rw-r--r-- 1 runner runner  7869284 Dec  1 01:44 paket-158.zip
+-rw-r--r-- 1 runner runner  7726933 Dec  1 01:44 paket-159.zip
+-rw-r--r-- 1 runner runner  7347436 Dec  1 01:44 paket-160.zip
+-rw-r--r-- 1 runner runner  7274323 Dec  1 01:44 paket-161.zip
+-rw-r--r-- 1 runner runner  7734133 Dec  1 01:44 paket-162.zip
+-rw-r--r-- 1 runner runner  7402508 Dec  1 01:44 paket-163.zip
+-rw-r--r-- 1 runner runner  7461700 Dec  1 01:44 paket-164.zip
+-rw-r--r-- 1 runner runner  7578296 Dec  1 01:44 paket-165.zip
+-rw-r--r-- 1 runner runner  7263978 Dec  1 01:44 paket-166.zip
+-rw-r--r-- 1 runner runner  7415310 Dec  1 01:44 paket-167.zip
+-rw-r--r-- 1 runner runner  7066933 Dec  1 01:44 paket-168.zip
+-rw-r--r-- 1 runner runner  7463021 Dec  1 01:44 paket-169.zip
+-rw-r--r-- 1 runner runner  7887473 Dec  1 01:44 paket-170.zip
+-rw-r--r-- 1 runner runner  7551703 Dec  1 01:44 paket-171.zip
+-rw-r--r-- 1 runner runner  7658167 Dec  1 01:44 paket-172.zip
+-rw-r--r-- 1 runner runner  7030217 Dec  1 01:44 paket-173.zip
+-rw-r--r-- 1 runner runner  7565098 Dec  1 01:44 paket-174.zip
+-rw-r--r-- 1 runner runner  7775469 Dec  1 01:44 paket-175.zip
+-rw-r--r-- 1 runner runner  7404460 Dec  1 01:44 paket-176.zip
+-rw-r--r-- 1 runner runner  7490915 Dec  1 01:44 paket-177.zip
+-rw-r--r-- 1 runner runner  8266246 Dec  1 01:44 paket-178.zip
+-rw-r--r-- 1 runner runner  7366893 Dec  1 01:44 paket-179.zip
+-rw-r--r-- 1 runner runner  7414733 Dec  1 01:44 paket-180.zip
+-rw-r--r-- 1 runner runner  7955404 Dec  1 01:44 paket-181.zip
+-rw-r--r-- 1 runner runner  6762020 Dec  1 01:44 paket-182.zip
+-rw-r--r-- 1 runner runner  7420381 Dec  1 01:44 paket-183.zip
+-rw-r--r-- 1 runner runner  7255853 Dec  1 01:44 paket-184.zip
+-rw-r--r-- 1 runner runner  7701992 Dec  1 01:44 paket-185.zip
+-rw-r--r-- 1 runner runner  7909628 Dec  1 01:44 paket-186.zip
+-rw-r--r-- 1 runner runner  7745867 Dec  1 01:44 paket-187.zip
+Modelle geladen in 2 s
+Pakete: ['paket-168.zip', 'paket-180.zip']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:93: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+1 mly223584842451346 38.7 s {'roof': 0.001, 'wall': 0.304, 'window': 0.062, 'door': 0.01}
+2 mly217054936438033 35.2 s {'roof': 0.0, 'wall': 0.275, 'window': 0.01, 'door': 0.033}
+3 mly1209128349521674 35.8 s {'roof': 0.001, 'wall': 0.185, 'window': 0.031, 'door': 0.0}
+4 mly206419847719744 33.7 s {'roof': 0.0, 'wall': 0.063, 'window': 0.0, 'door': 0.0}
+5 mly273038597797571 39.1 s {'roof': 0.0, 'wall': 0.326, 'window': 0.073, 'door': 0.016}
+6 mly1626184852079008 31.9 s {'roof': 0.038, 'wall': 0.098, 'window': 0.003, 'door': 0.0}
+7 mly1616567145200577 36.6 s {'roof': 0.008, 'wall': 0.274, 'window': 0.042, 'door': 0.019}
+8 mly456306722131874 35.9 s {'roof': 0.0, 'wall': 0.152, 'window': 0.024, 'door': 0.031}
+9 mly543483746834105 12.3 s kein Haus
+10 mly835790527291941 35.8 s {'roof': 0.027, 'wall': 0.137, 'window': 0.01, 'door': 0.0}
+11 mly951072015432382 34.4 s {'roof': 0.0, 'wall': 0.132, 'window': 0.04, 'door': 0.0}
+12 mly142880607799951 36.5 s {'roof': 0.0, 'wall': 0.635, 'window': 0.015, 'door': 0.054}
+13 mly602090491184659 35.7 s {'roof': 0.019, 'wall': 0.454, 'window': 0.039, 'door': 0.011}
+14 mly983211599151133 34.6 s {'roof': 0.0, 'wall': 0.134, 'window': 0.007, 'door': 0.0}
+15 mly1971031573825421 35.2 s {'roof': 0.134, 'wall': 0.019, 'window': 0.036, 'door': 0.0}
+16 mly1379519712431262 35.4 s {'roof': 0.019, 'wall': 0.195, 'window': 0.046, 'door': 0.013}
+17 mly238657531342717 37.4 s {'roof': 0.006, 'wall': 0.3, 'window': 0.034, 'door': 0.002}
+18 mly813188722635904 35.0 s {'roof': 0.005, 'wall': 0.206, 'window': 0.031, 'door': 0.009}
+19 mly996047416310801 31.5 s {'roof': 0.009, 'wall': 0.168, 'window': 0.007, 'door': 0.0}
+20 mly1014755043909766 37.7 s {'roof': 0.024, 'wall': 0.283, 'window': 0.055, 'door': 0.013}
+21 mly185473383442406 40.9 s {'roof': 0.0, 'wall': 0.198, 'window': 0.067, 'door': 0.0}
+22 mly476172813693453 35.6 s {'roof': 0.016, 'wall': 0.147, 'window': 0.016, 'door': 0.0}
+23 mly2856522147924178 33.7 s {'roof': 0.008, 'wall': 0.032, 'window': 0.004, 'door': 0.003}
+24 mly150842117014720 34.4 s {'roof': 0.051, 'wall': 0.008, 'window': 0.02, 'door': 0.002}
+25 mly4026100990782634 36.3 s {'roof': 0.005, 'wall': 0.118, 'window': 0.016, 'door': 0.0}
+26 mly1515203269840329 36.0 s {'roof': 0.0, 'wall': 0.226, 'window': 0.035, 'door': 0.003}
+27 mly2187393478751016 35.1 s {'roof': 0.014, 'wall': 0.18, 'window': 0.014, 'door': 0.019}
+28 mly1212746503830355 35.8 s {'roof': 0.0, 'wall': 0.276, 'window': 0.05, 'door': 0.0}
+29 mly1794775678151951 32.4 s {'roof': 0.003, 'wall': 0.149, 'window': 0.01, 'door': 0.0}
+30 mly819817148625530 35.6 s {'roof': 0.0, 'wall': 0.209, 'window': 0.045, 'door': 0.014}
+31 mly1226703943198071 35.5 s {'roof': 0.0, 'wall': 0.136, 'window': 0.048, 'door': 0.0}
+32 mly459280878664381 38.4 s {'roof': 0.023, 'wall': 0.156, 'window': 0.029, 'door': 0.005}
+33 mly364437488312290 37.8 s {'roof': 0.0, 'wall': 0.256, 'window': 0.022, 'door': 0.0}
+34 mly131165202282498 36.4 s {'roof': 0.0, 'wall': 0.237, 'window': 0.02, 'door': 0.004}
+35 mly978845446264784 36.9 s {'roof': 0.01, 'wall': 0.24, 'window': 0.072, 'door': 0.028}
+36 mly891959301653031 39.1 s {'roof': 0.017, 'wall': 0.454, 'window': 0.072, 'door': 0.022}
+37 mly1872274043276158 38.1 s {'roof': 0.009, 'wall': 0.286, 'window': 0.041, 'door': 0.0}
+38 mly1396871767344633 37.5 s {'roof': 0.027, 'wall': 0.117, 'window': 0.012, 'door': 0.011}
+39 mly127897769760817 36.2 s {'roof': 0.018, 'wall': 0.133, 'window': 0.03, 'door': 0.008}
+40 mly890448960757563 35.8 s {'roof': 0.009, 'wall': 0.174, 'window': 0.041, 'door': 0.046}
+41 mly210999347163886 38.1 s {'roof': 0.021, 'wall': 0.232, 'window': 0.053, 'door': 0.004}
+42 mly328892538843399 34.5 s {'roof': 0.104, 'wall': 0.032, 'window': 0.014, 'door': 0.0}
+43 mly2028292437317718 34.3 s {'roof': 0.0, 'wall': 0.162, 'window': 0.007, 'door': 0.0}
+44 mly955551591869971 41.4 s {'roof': 0.006, 'wall': 0.334, 'window': 0.065, 'door': 0.0}
+45 mly26387119544255176 36.5 s {'roof': 0.011, 'wall': 0.239, 'window': 0.05, 'door': 0.0}
+46 mly1492899211257080 37.8 s {'roof': 0.0, 'wall': 0.22, 'window': 0.057, 'door': 0.005}
+47 mly303842951323159 37.1 s {'roof': 0.002, 'wall': 0.276, 'window': 0.046, 'door': 0.017}
+48 mly144427460981966 37.4 s {'roof': 0.014, 'wall': 0.337, 'window': 0.069, 'door': 0.015}
+49 mly143296898404910 35.2 s {'roof': 0.0, 'wall': 0.24, 'window': 0.016, 'door': 0.0}
+50 mly622579413573784 35.2 s {'roof': 0.005, 'wall': 0.236, 'window': 0.036, 'door': 0.0}
+51 mly200518398420871 34.9 s {'roof': 0.009, 'wall': 0.075, 'window': 0.017, 'door': 0.0}
+52 mly8305393916234482 35.8 s {'roof': 0.011, 'wall': 0.164, 'window': 0.041, 'door': 0.016}
+53 mly1435470337969151 31.9 s {'roof': 0.054, 'wall': 0.179, 'window': 0.023, 'door': 0.004}
+54 mly239918854576270 37.5 s {'roof': 0.0, 'wall': 0.33, 'window': 0.028, 'door': 0.0}
+55 mly2819265581619555 36.5 s {'roof': 0.002, 'wall': 0.085, 'window': 0.043, 'door': 0.002}
+56 mly2160173914483775 37.0 s {'roof': 0.0, 'wall': 0.138, 'window': 0.013, 'door': 0.0}
+57 mly757467101608430 38.3 s {'roof': 0.0, 'wall': 0.143, 'window': 0.018, 'door': 0.0}
+58 mly1174949189632966 36.9 s {'roof': 0.005, 'wall': 0.176, 'window': 0.017, 'door': 0.0}
+59 mly331148885021591 35.2 s {'roof': 0.0, 'wall': 0.224, 'window': 0.008, 'door': 0.0}
+60 mly1346080045791232 35.2 s {'roof': 0.072, 'wall': 0.074, 'window': 0.017, 'door': 0.0}
+61 mly1248253722275659 38.1 s {'roof': 0.0, 'wall': 0.19, 'window': 0.048, 'door': 0.011}
+62 mly2975910402666143 38.1 s {'roof': 0.01, 'wall': 0.394, 'window': 0.184, 'door': 0.017}
+63 mly253741603495551 36.0 s {'roof': 0.082, 'wall': 0.031, 'window': 0.004, 'door': 0.006}
+64 mly606624760468999 35.8 s {'roof': 0.017, 'wall': 0.121, 'window': 0.011, 'door': 0.0}
+65 mly527586221939882 38.8 s {'roof': 0.0, 'wall': 0.171, 'window': 0.044, 'door': 0.003}
+66 mly4396715527023946 36.4 s {'roof': 0.083, 'wall': 0.118, 'window': 0.026, 'door': 0.006}
+67 mly3957029124382425 35.0 s {'roof': 0.0, 'wall': 0.144, 'window': 0.0, 'door': 0.0}
+68 mly1615332598940576 36.6 s {'roof': 0.019, 'wall': 0.139, 'window': 0.019, 'door': 0.0}
+69 mly987143175944653 37.7 s {'roof': 0.009, 'wall': 0.203, 'window': 0.018, 'door': 0.0}
+70 mly1253619262445711 35.9 s {'roof': 0.016, 'wall': 0.145, 'window': 0.011, 'door': 0.0}
+71 mly312202937130877 35.7 s {'roof': 0.0, 'wall': 0.449, 'window': 0.321, 'door': 0.022}
+72 mly312263427088862 36.9 s {'roof': 0.005, 'wall': 0.099, 'window': 0.02, 'door': 0.0}
+73 mly499055844776299 39.1 s {'roof': 0.021, 'wall': 0.102, 'window': 0.038, 'door': 0.008}
+74 mly1115466292272450 36.8 s {'roof': 0.006, 'wall': 0.142, 'window': 0.022, 'door': 0.003}
+75 mly218155259787523 36.7 s {'roof': 0.0, 'wall': 0.196, 'window': 0.006, 'door': 0.0}
+76 mly504648704067789 35.0 s {'roof': 0.0, 'wall': 0.483, 'window': 0.01, 'door': 0.003}
+77 mly814512296129835 35.4 s {'roof': 0.0, 'wall': 0.084, 'window': 0.024, 'door': 0.0}
+78 mly3008241076127464 39.3 s {'roof': 0.003, 'wall': 0.204, 'window': 0.042, 'door': 0.0}
+79 mly471668604053963 37.9 s {'roof': 0.0, 'wall': 0.212, 'window': 0.036, 'door': 0.002}
+80 mly484400059460945 34.6 s {'roof': 0.005, 'wall': 0.183, 'window': 0.058, 'door': 0.033}
+81 mly1172986423145465 36.1 s {'roof': 0.0, 'wall': 0.089, 'window': 0.01, 'door': 0.0}
+82 mly961290268010222 36.7 s {'roof': 0.0, 'wall': 0.357, 'window': 0.046, 'door': 0.006}
+83 mly197040385809825 13.6 s kein Haus
+84 mly459909998609218 34.1 s {'roof': 0.002, 'wall': 0.064, 'window': 0.004, 'door': 0.0}
+85 mly3154146851406749 36.0 s {'roof': 0.048, 'wall': 0.082, 'window': 0.013, 'door': 0.0}
+86 mly271228784705504 36.1 s {'roof': 0.043, 'wall': 0.159, 'window': 0.035, 'door': 0.002}
+87 mly470654237596479 33.3 s {'roof': 0.0, 'wall': 0.062, 'window': 0.0, 'door': 0.0}
+88 mly471396747277377 34.7 s {'roof': 0.004, 'wall': 0.254, 'window': 0.046, 'door': 0.04}
+89 mly2471755762970667 40.0 s {'roof': 0.008, 'wall': 0.228, 'window': 0.049, 'door': 0.006}
+90 mly2059318341373645 33.1 s {'roof': 0.0, 'wall': 0.247, 'window': 0.039, 'door': 0.009}
+91 mly415026877585039 34.3 s {'roof': 0.0, 'wall': 0.256, 'window': 0.007, 'door': 0.004}
+92 mly1303852720887835 36.9 s {'roof': 0.002, 'wall': 0.282, 'window': 0.056, 'door': 0.0}
+93 mly1276462370354708 35.3 s {'roof': 0.003, 'wall': 0.134, 'window': 0.024, 'door': 0.0}
+94 mly481690146368051 35.5 s {'roof': 0.008, 'wall': 0.131, 'window': 0.029, 'door': 0.016}
+95 mly301280138180348 35.6 s {'roof': 0.0, 'wall': 0.121, 'window': 0.026, 'door': 0.0}
+96 mly277601007408598 37.0 s {'roof': 0.008, 'wall': 0.171, 'window': 0.03, 'door': 0.027}
+97 mly2909832949234067 34.8 s {'roof': 0.0, 'wall': 0.145, 'window': 0.046, 'door': 0.016}
+98 mly296233371966698 34.8 s {'roof': 0.136, 'wall': 0.129, 'window': 0.049, 'door': 0.0}
+99 mly259545445920628 35.3 s {'roof': 0.005, 'wall': 0.236, 'window': 0.035, 'door': 0.0}
+100 mly369929161023328 35.9 s {'roof': 0.033, 'wall': 0.124, 'window': 0.032, 'door': 0.002}
+FERTIG 100 Fotos in 59.5 min
