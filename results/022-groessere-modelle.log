@@ -157,3 +157,5 @@ Zwischenspeicher bis 271 GB
   Schritt 2500/2786 nach 28 s
 Durchgang 1/60 Verlust 1.269 1 min
 Durchgang 2/60 Verlust 1.042 1 min
+Durchgang 3/60 Verlust 0.993 1 min IoU Mapillary {'Dach': 0.356, 'Wand': 0.687, 'Fenster': 0.573, 'Tür': 0.255} (bester Stand)
+Durchgang 4/60 Verlust 0.959 2 min
