@@ -152,3 +152,5 @@ Durchgang 23/30 Verlust 0.555 9 min
 Durchgang 24/30 Verlust 0.543 9 min IoU {'Dach': 0.42, 'Wand': 0.702, 'Fenster': 0.596, 'Tür': 0.333} (bester Stand)
 Durchgang 25/30 Verlust 0.532 10 min
 Durchgang 26/30 Verlust 0.523 10 min
+Durchgang 27/30 Verlust 0.518 11 min IoU {'Dach': 0.413, 'Wand': 0.698, 'Fenster': 0.603, 'Tür': 0.333}
+Durchgang 28/30 Verlust 0.513 11 min
