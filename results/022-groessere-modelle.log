@@ -321,3 +321,5 @@ Durchgang 30/45 Verlust 0.468 14 min IoU Mapillary {'Dach': 0.426, 'Wand': 0.715
 Durchgang 31/45 Verlust 0.455 15 min
 Durchgang 32/45 Verlust 0.444 15 min
 Durchgang 33/45 Verlust 0.436 15 min IoU Mapillary {'Dach': 0.431, 'Wand': 0.716, 'Fenster': 0.624, 'Tür': 0.373} (bester Stand)
+Durchgang 34/45 Verlust 0.427 16 min
+Durchgang 35/45 Verlust 0.420 16 min
