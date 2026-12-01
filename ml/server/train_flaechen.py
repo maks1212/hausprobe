@@ -51,12 +51,12 @@ wt=torch.tensor((cnt.sum()/(NC*np.maximum(cnt,1)))**.5,dtype=torch.float32);wt=(
 print('Anteile',{NAMES[k]:round(float(cnt[k]/cnt.sum()),3) for k in range(NC)},'Gewichte',[round(float(v),2) for v in wt],flush=True)
 
 class Head(nn.Module):
-    def __init__(s,ch=96):
+    def __init__(s,ch=96,tiefe=3):
         super().__init__()
         s.inp=nn.Sequential(nn.Conv2d(256,ch,1),nn.GroupNorm(8,ch),nn.ReLU(inplace=True))
-        s.body=nn.Sequential(nn.Conv2d(ch,ch,3,padding=1),nn.GroupNorm(8,ch),nn.ReLU(inplace=True),
-                             nn.Conv2d(ch,ch,3,padding=2,dilation=2),nn.GroupNorm(8,ch),nn.ReLU(inplace=True),
-                             nn.Conv2d(ch,ch,3,padding=4,dilation=4),nn.GroupNorm(8,ch),nn.ReLU(inplace=True))
+        L=[]
+        for d in [1,2,4,8,1,2,4,8][:tiefe]:L+=[nn.Conv2d(ch,ch,3,padding=d,dilation=d),nn.GroupNorm(8,ch),nn.ReLU(inplace=True)]
+        s.body=nn.Sequential(*L)
         s.up=nn.Sequential(nn.ConvTranspose2d(ch,48,2,stride=2),nn.GroupNorm(8,48),nn.ReLU(inplace=True),nn.Conv2d(48,48,3,padding=1),nn.ReLU(inplace=True))
         s.out=nn.Conv2d(48,NC,1)
     def forward(s,e):
@@ -65,13 +65,42 @@ class Export(nn.Module):  # liefert Wahrscheinlichkeiten je Klasse
     def __init__(s,h):super().__init__();s.h=h
     def forward(s,e):return torch.softmax(s.h(e),1)
 
-# Auf der Grafikkarte bleiben die Merkmale nach dem ersten Lesen im Arbeitsspeicher (float16) und werden erst dort umgewandelt.
-CACHE={};USE_CACHE=DEV.type=='cuda'
+# Varianten: VARIANTEN="ch=96,ep=60,flip=1,bs=16;ch=192,tiefe=6,ep=60,flip=1,bs=16" (je Variante ein Training, die beste
+# nach Prüffotos wird exportiert). Ohne Angabe genau das bisherige Training.
+def parse(v):
+    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3)
+    for kv in v.split(','):
+        if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip()=='lr' else int(x)
+    return d
+VAR=[parse(v) for v in os.environ.get('VARIANTEN','').split(';') if v.strip()] or [parse('')]
+
+# Gespiegelte Fotos als zusätzliche Trainingsbeispiele: eigene Merkmale des gespiegelten Fotos, Markierung gespiegelt.
+if any(v['flip'] for v in VAR):
+    so2=ort.SessionOptions();so2.intra_op_num_threads=TH;enc=None;todo=[i for i in sorted(set(tr)) if not os.path.exists(f'{FEAT}/{i}_f.npy')];t0=time.time()
+    for k,i in enumerate(todo):
+        if enc is None:enc=ort.InferenceSession(M+'/efficient_sam_vitt_encoder.onnx',so2,providers=PROV)
+        im=Image.open(f'{W}/images/{i}.jpg').convert('RGB').transpose(Image.FLIP_LEFT_RIGHT)
+        sc=1024/max(im.size);x=np.asarray(im.resize((max(8,round(im.width*sc)),max(8,round(im.height*sc))),Image.BILINEAR),dtype=np.float32).transpose(2,0,1)[None]/255
+        np.save(f'{FEAT}/{i}_f.npy',enc.run(None,{'batched_images':x})[0][0].astype(np.float16))
+        if k%500==0:print(f'Gespiegelte Merkmale {k}/{len(todo)} nach {round(time.time()-t0)} s',flush=True)
+    enc=None
+    for i in set(tr):LAB[i+'_f']=np.ascontiguousarray(LAB[i][:,::-1])
+
+# Auf der Grafikkarte bleiben die Merkmale nach dem ersten Lesen im Arbeitsspeicher (float16), soweit der Platz reicht.
+def mem_limit():
+    try:
+        v=open('/sys/fs/cgroup/memory.max').read().strip()
+        if v!='max':return int(v)
+    except Exception:pass
+    try:return int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])*1024
+    except Exception:return 8<<30
+CACHE={};USE_CACHE=DEV.type=='cuda';CACHE_MAX=int(mem_limit()*.6);CACHE_N=[0]
+if USE_CACHE:print('Zwischenspeicher bis',CACHE_MAX>>30,'GB',flush=True)
 def feat16(i):
     a=CACHE.get(i)
     if a is None:
         a=np.load(f'{FEAT}/{i}.npy')
-        if USE_CACHE:CACHE[i]=a
+        if USE_CACHE and CACHE_N[0]+a.nbytes<CACHE_MAX:CACHE[i]=a;CACHE_N[0]+=a.nbytes
     return torch.from_numpy(a)
 def feat(i):return feat16(i).float()
 def batch(b):return torch.stack([feat16(i) for i in b]).to(DEV).float()
@@ -84,35 +113,49 @@ def iou(model,data):
                 g=LAB[i]
                 for k in range(1,NC):I[k]+=((p[j]==k)&(g==k)).sum();U[k]+=((p[j]==k)|(g==k)).sum()
     model.train();return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
+def wertung(r):return r['Dach']+r['Wand']+.5*(r['Fenster']+r['Tür'])
+vam=[i for i in va if quelle(i)=='Mapillary'] or va
 
-model=Head().to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=1e-3,weight_decay=1e-4);bs=8
-sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=1e-3,total_steps=EPOCHS*math.ceil(len(tr)/bs));best=-1;t0=time.time();log=[]
-for ep in range(EPOCHS):
-    random.shuffle(tr);tot=0
-    for s in range(0,len(tr),bs):
-        b=tr[s:s+bs];e=F.dropout2d(batch(b),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
-        o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
-        dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
-        loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
-        opt.zero_grad();loss.backward();opt.step();sched.step();tot+=loss.item()*len(b)
-        if ep==0 and s//bs%500==0:print(f'  Schritt {s//bs}/{math.ceil(len(tr)/bs)} nach {round(time.time()-t0)} s',flush=True)
-    msg=f'Durchgang {ep+1}/{EPOCHS} Verlust {tot/len(tr):.3f} {round((time.time()-t0)/60)} min'
-    if ep%3==2 or ep==EPOCHS-1:
-        r=iou(model,va);msg+=f' IoU {r}';score=r['Dach']+r['Wand']+.5*(r['Fenster']+r['Tür'])
-        if score>best:best=score;torch.save(model.state_dict(),OUT+'/hausprobe_flaechen.pt');msg+=' (bester Stand)'
-    print(msg,flush=True);log.append(msg)
-    # Auf der Grafikkarte nicht stundenlang zahlen: Ist absehbar, dass das Training zu lange dauert, abbrechen.
-    if ep==1 and DEV.type=='cuda' and (time.time()-t0)/2*EPOCHS>60*float(os.environ.get('MAX_MIN','120')):
-        sys.exit(f'FEHLER: Training würde etwa {round((time.time()-t0)/2*EPOCHS/60)} min dauern, Abbruch')
-
-model.load_state_dict(torch.load(OUT+'/hausprobe_flaechen.pt',map_location=DEV));model.eval();final=iou(model,va)
+BUDGET=60*float(os.environ.get('MAX_MIN','120'));T_ALL=time.time();log=[];best_all=None
+for vn,v in enumerate(VAR):
+    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
+    torch.manual_seed(vn);random.seed(vn)
+    bs=v['bs'];E=v['ep'];model=Head(v['ch'],v['tiefe']).to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=v['lr'],weight_decay=1e-4)
+    sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=v['lr'],total_steps=E*math.ceil(len(tr)/bs));best=-1;t0=time.time();pt=f'{OUT}/variante{vn}.pt';ok=True
+    for ep in range(E):
+        random.shuffle(tr);tot=0
+        for s in range(0,len(tr),bs):
+            b=[i+'_f' if v['flip'] and random.random()<.5 else i for i in tr[s:s+bs]]
+            e=F.dropout2d(batch(b),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
+            o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
+            dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
+            loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
+            opt.zero_grad();loss.backward();opt.step();sched.step();tot+=loss.item()*len(b)
+            if ep==0 and s//bs%500==0:print(f'  Schritt {s//bs}/{math.ceil(len(tr)/bs)} nach {round(time.time()-t0)} s',flush=True)
+        msg=f'Durchgang {ep+1}/{E} Verlust {tot/len(tr):.3f} {round((time.time()-t0)/60)} min'
+        if ep%3==2 or ep==E-1:
+            r=iou(model,vam);msg+=f' IoU Mapillary {r}';sc=wertung(r)
+            if sc>best:best=sc;torch.save(model.state_dict(),pt);msg+=' (bester Stand)'
+        print(msg,flush=True)
+        # Auf der Grafikkarte nicht stundenlang zahlen: Variante abbrechen, wenn sie das Zeitbudget sprengen würde.
+        if ep==1 and DEV.type=='cuda' and time.time()-T_ALL+(time.time()-t0)/2*(E-2)>BUDGET:
+            msg=f'Variante {name}: würde etwa {round((time.time()-t0)/2*E/60)} min dauern, übersprungen';print(msg,flush=True);log.append(msg);ok=False;break
+    if not ok or best<0:continue
+    model.load_state_dict(torch.load(pt,map_location=DEV));r=iou(model,vam)
+    log.append(f'Variante {name}: IoU Mapillary {r} ({round((time.time()-t0)/60)} min)');print(log[-1],flush=True)
+    if best_all is None or wertung(r)>best_all[0]:best_all=(wertung(r),vn,v,name)
+if best_all is None:sys.exit('FEHLER: keine Variante fertig geworden')
+_,vn,v,name=best_all
+if len(VAR)>1:log.append(f'Gewählt: {name} (Auswahl auf den Prüffotos, Zahlen dadurch leicht geschönt)')
+model=Head(v['ch'],v['tiefe']).to(DEV);model.load_state_dict(torch.load(f'{OUT}/variante{vn}.pt',map_location=DEV));model.eval();final=iou(model,va)
+torch.save(model.state_dict(),OUT+'/hausprobe_flaechen.pt')
 # Getrennt nach Quelle, damit sichtbar ist, ob ganze Häuser (COCO) unter den Fassadenausschnitten (CMP) leiden.
 for name in ('COCO','CMP','Mapillary'):
     sel=[i for i in va if quelle(i)==name]
     if sel:r=iou(model,sel);log.append(f'IoU nur {name} ({len(sel)} Fotos): {r}');print(log[-1],flush=True)
 # Zum Vergleich das bisherige App-Modell auf denselben Prüffotos.
 if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
-    alt=ort.InferenceSession(M+'/hausprobe_flaechen_alt.onnx',providers=['CPUExecutionProvider'])
+    alt=ort.InferenceSession(M+'/hausprobe_flaechen_alt.onnx',so,providers=PROV)
     class Alt:
         def eval(s):pass
         def train(s):pass
@@ -125,7 +168,7 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
         if sel:
             log.append(f'IoU bisheriges Modell, nur {name} ({len(sel)} Fotos): {iou(Alt(),sel)}')
             if seen is not None:log.append(f'IoU neues Modell auf denselben {len(sel)} Fotos: {iou(model,sel)}')
-for l in log[-6:]:print(l,flush=True)
+for l in log[-8:]:print(l,flush=True)
 model=model.cpu()   # Export und Vorschau auf dem Prozessor
 XA=dict(input_names=['image_embeddings'],output_names=['classes'],opset_version=17)
 try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
