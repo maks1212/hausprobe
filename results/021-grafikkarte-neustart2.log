@@ -154,3 +154,7 @@ Durchgang 25/30 Verlust 0.532 10 min
 Durchgang 26/30 Verlust 0.523 10 min
 Durchgang 27/30 Verlust 0.518 11 min IoU {'Dach': 0.413, 'Wand': 0.698, 'Fenster': 0.603, 'Tür': 0.333}
 Durchgang 28/30 Verlust 0.513 11 min
+Durchgang 29/30 Verlust 0.510 11 min
+Durchgang 30/30 Verlust 0.509 12 min IoU {'Dach': 0.415, 'Wand': 0.699, 'Fenster': 0.6, 'Tür': 0.335}
+IoU nur COCO (108 Fotos): {'Dach': 0.349, 'Wand': 0.557, 'Fenster': 0.143, 'Tür': 0.181}
+IoU nur Mapillary (1547 Fotos): {'Dach': 0.438, 'Wand': 0.714, 'Fenster': 0.612, 'Tür': 0.34}
