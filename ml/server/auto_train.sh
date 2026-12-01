@@ -14,7 +14,8 @@ echo "Lehrer-Pakete: $n (beim letzten Training $alt)"
 [ "$n" -ge $((alt+3)) ] || [ "${1:-}" = "jetzt" ] || exit 0
 # Zuerst auf der gemieteten Runpod-Grafikkarte (schnell, etwa 1 $). Abschalten: touch /root/.kein_gpu
 if [ ! -e /root/.kein_gpu ] && [ -s /root/.runpod/config.toml ] && { command -v runpod || [ -x /root/runpod-venv/bin/runpod ]; } >/dev/null; then
-  bash /root/hausprobe/ml/server/gpu_train.sh && { echo "$n" > /root/.auto_train_pakete; exit 0; }
+  # Einstellung des Modells v7 (größerer Kopf, gespiegelte Fotos); auf dem Server selbst wäre das zu langsam.
+  VARIANTEN="${VARIANTEN:-ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015}" MAXH=4 bash /root/hausprobe/ml/server/gpu_train.sh && { echo "$n" > /root/.auto_train_pakete; exit 0; }
   echo "Grafikkarte hat nicht geklappt, trainiere wie bisher auf dem Server"
 fi
 pkill -STOP -f mapillary_fetch.py && echo "Sammlung angehalten"
