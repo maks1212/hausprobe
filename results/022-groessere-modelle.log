@@ -207,3 +207,5 @@ Durchgang 49/60 Verlust 0.508 19 min
 Durchgang 50/60 Verlust 0.505 19 min
 Durchgang 51/60 Verlust 0.502 20 min IoU Mapillary {'Dach': 0.426, 'Wand': 0.711, 'Fenster': 0.615, 'Tür': 0.341}
 Durchgang 52/60 Verlust 0.500 20 min
+Durchgang 53/60 Verlust 0.496 20 min
+Durchgang 54/60 Verlust 0.495 21 min IoU Mapillary {'Dach': 0.426, 'Wand': 0.713, 'Fenster': 0.616, 'Tür': 0.345}
