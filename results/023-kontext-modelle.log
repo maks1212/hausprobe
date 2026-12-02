@@ -282,3 +282,35 @@ Variante ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=0,drop=10,wd=1: I
   Schritt 1000/1501 nach 94 s
   Schritt 1500/1501 nach 140 s
 Durchgang 1/60 Verlust 1.286 2 min
+Durchgang 2/60 Verlust 1.036 5 min
+Variante ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=2,drop=20,wd=5.0: würde etwa 140 min dauern, übersprungen
+IoU nur COCO (108 Fotos): {'Dach': 0.391, 'Wand': 0.561, 'Fenster': 0.233, 'Tür': 0.263}
+IoU nur Mapillary (1888 Fotos): {'Dach': 0.437, 'Wand': 0.722, 'Fenster': 0.637, 'Tür': 0.386}
+Variante ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=2,drop=20,wd=5.0: würde etwa 140 min dauern, übersprungen
+Gewählt: ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=0,drop=10,wd=1 (Auswahl auf den Prüffotos, Zahlen dadurch leicht geschönt)
+IoU nur COCO (108 Fotos): {'Dach': 0.391, 'Wand': 0.561, 'Fenster': 0.233, 'Tür': 0.263}
+IoU nur Mapillary (1888 Fotos): {'Dach': 0.437, 'Wand': 0.722, 'Fenster': 0.637, 'Tür': 0.386}
+IoU bisheriges Modell, nur COCO (38 Fotos): {'Dach': 0.433, 'Wand': 0.547, 'Fenster': 0.2, 'Tür': 0.246}
+IoU neues Modell auf denselben 38 Fotos: {'Dach': 0.46, 'Wand': 0.528, 'Fenster': 0.229, 'Tür': 0.39}
+IoU bisheriges Modell, nur Mapillary (1888 Fotos): {'Dach': 0.429, 'Wand': 0.725, 'Fenster': 0.638, 'Tür': 0.387}
+IoU neues Modell auf denselben 1888 Fotos: {'Dach': 0.437, 'Wand': 0.722, 'Fenster': 0.637, 'Tür': 0.386}
+/root/hp/ml/server/train_flaechen.py:192: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+  try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
+FERTIG /root/w/out/hausprobe_flaechen.onnx {'Dach': 0.429, 'Wand': 0.713, 'Fenster': 0.626, 'Tür': 0.379}
+== 2026-12-02 14:07:43 FERTIG
+✓ terminated pod i9rxnhyrcnu9tx
+Grafikkarte gelöscht
+== 2026-12-02 14:07:51 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20261202-1407'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20261202-1407' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20261202-1407        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20261202-1407 -> modell-flaechen-20261202-1407
+branch 'modell-flaechen-20261202-1407' set up to track 'origin/modell-flaechen-20261202-1407'.
+Hochgeladen auf Branch modell-flaechen-20261202-1407
+== 2026-12-02 14:07:55 FERTIG
+Exitcode 0
