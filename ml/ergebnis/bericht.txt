@@ -1,0 +1,11 @@
+Variante ch=96,tiefe=3,ep=30,flip=0,bs=8,lr=0.001: IoU Mapillary {'Dach': 0.43, 'Wand': 0.713, 'Fenster': 0.622, 'Tür': 0.341} (22 min)
+IoU nur COCO (108 Fotos): {'Dach': 0.399, 'Wand': 0.48, 'Fenster': 0.17, 'Tür': 0.258}
+IoU nur Mapillary (1737 Fotos): {'Dach': 0.43, 'Wand': 0.713, 'Fenster': 0.622, 'Tür': 0.341}
+IoU bisheriges Modell, nur COCO (108 Fotos): {'Dach': 0.396, 'Wand': 0.513, 'Fenster': 0.191, 'Tür': 0.142}
+IoU neues Modell auf denselben 108 Fotos: {'Dach': 0.399, 'Wand': 0.48, 'Fenster': 0.17, 'Tür': 0.258}
+IoU bisheriges Modell, nur Mapillary (1737 Fotos): {'Dach': 0.424, 'Wand': 0.727, 'Fenster': 0.639, 'Tür': 0.391}
+IoU neues Modell auf denselben 1737 Fotos: {'Dach': 0.43, 'Wand': 0.713, 'Fenster': 0.622, 'Tür': 0.341}
+Endstand IoU {'Dach': 0.423, 'Wand': 0.698, 'Fenster': 0.611, 'Tür': 0.337}
+Fotos Training 22282 Prüfung 1845
+COCO-Stuff 2017 (Caesar, Uijlings, Ferrari), annotations CC BY 4.0, github.com/nightrome/cocostuff | Mapillary (CC BY-SA), markiert mit Grounding DINO + SAM (Apache 2.0)
+Trainiert auf Runpod 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404) in 43 min (0.89 $/h)
