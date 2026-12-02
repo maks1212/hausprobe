@@ -184,3 +184,4 @@ Durchgang 17/45 Verlust 0.695 22 min
 Durchgang 18/45 Verlust 0.678 23 min IoU Mapillary {'Dach': 0.374, 'Wand': 0.68, 'Fenster': 0.599, 'Tür': 0.325}
 Durchgang 19/45 Verlust 0.659 24 min
 Durchgang 20/45 Verlust 0.639 25 min
+Durchgang 21/45 Verlust 0.622 27 min IoU Mapillary {'Dach': 0.419, 'Wand': 0.693, 'Fenster': 0.594, 'Tür': 0.343} (bester Stand)
