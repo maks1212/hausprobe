@@ -213,3 +213,6 @@ Variante ch=128,tiefe=4,ep=45,flip=1,bs=8,lr=0.001,ppm=1,att=1,drop=20,wd=1: IoU
 == Variante 2/3: ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=0,drop=10,wd=1
   Schritt 0/1501 nach 0 s
   Schritt 500/1501 nach 28 s
+  Schritt 1000/1501 nach 58 s
+  Schritt 1500/1501 nach 87 s
+Durchgang 1/60 Verlust 1.217 1 min
