@@ -50,17 +50,35 @@ for i in tr:cnt+=np.bincount(LAB[i].ravel(),minlength=NC)[:NC]
 wt=torch.tensor((cnt.sum()/(NC*np.maximum(cnt,1)))**.5,dtype=torch.float32);wt=(wt/wt.mean()).to(DEV)
 print('Anteile',{NAMES[k]:round(float(cnt[k]/cnt.sum()),3) for k in range(NC)},'Gewichte',[round(float(v),2) for v in wt],flush=True)
 
+class Ctx(nn.Module):  # Bildzusammenhang: Pyramiden-Mittelwerte (ganzes Bild, Hälften, Viertel, Achtel), hilft bei großen Flächen wie Dach
+    def __init__(s,ch):
+        super().__init__();c=max(8,ch//4)
+        s.br=nn.ModuleList([nn.Sequential(nn.Conv2d(ch,c,1),nn.ReLU(inplace=True)) for _ in (1,2,4,8)])
+        s.fuse=nn.Sequential(nn.Conv2d(ch+4*c,ch,1),nn.GroupNorm(8,ch),nn.ReLU(inplace=True))
+    def forward(s,x):
+        return s.fuse(torch.cat([x]+[F.interpolate(b(F.avg_pool2d(x,G//k)),size=(G,G),mode='bilinear',align_corners=False) for b,k in zip(s.br,(1,2,4,8))],1))
+class Att(nn.Module):  # Selbstaufmerksamkeit auf 32x32 (jede Stelle sieht das ganze Bild), selbst geschrieben, damit der ONNX-Export sicher klappt
+    def __init__(s,ch,heads=8):
+        super().__init__();s.h=heads;s.n1=nn.LayerNorm(ch);s.qkv=nn.Linear(ch,3*ch);s.o=nn.Linear(ch,ch)
+        s.n2=nn.LayerNorm(ch);s.ff=nn.Sequential(nn.Linear(ch,2*ch),nn.GELU(),nn.Linear(2*ch,ch));s.pos=nn.Parameter(torch.zeros(1,(G//2)**2,ch))
+    def forward(s,x):
+        B,C,_,_=x.shape;t=F.avg_pool2d(x,2).flatten(2).transpose(1,2)+s.pos;N=t.shape[1];d=C//s.h
+        q,k,v=s.qkv(s.n1(t)).reshape(B,N,3,s.h,d).permute(2,0,3,1,4)
+        a=torch.softmax(q@k.transpose(-1,-2)/math.sqrt(d),-1)
+        t=t+s.o((a@v).transpose(1,2).reshape(B,N,C));t=t+s.ff(s.n2(t))
+        return x+F.interpolate(t.transpose(1,2).reshape(B,C,G//2,G//2),size=(G,G),mode='bilinear',align_corners=False)
 class Head(nn.Module):
-    def __init__(s,ch=96,tiefe=3):
+    def __init__(s,ch=96,tiefe=3,ppm=0,att=0):
         super().__init__()
         s.inp=nn.Sequential(nn.Conv2d(256,ch,1),nn.GroupNorm(8,ch),nn.ReLU(inplace=True))
         L=[]
         for d in [1,2,4,8,1,2,4,8][:tiefe]:L+=[nn.Conv2d(ch,ch,3,padding=d,dilation=d),nn.GroupNorm(8,ch),nn.ReLU(inplace=True)]
         s.body=nn.Sequential(*L)
+        s.ctx=nn.Sequential(*([Ctx(ch)] if ppm else [])+[Att(ch) for _ in range(att)])
         s.up=nn.Sequential(nn.ConvTranspose2d(ch,48,2,stride=2),nn.GroupNorm(8,48),nn.ReLU(inplace=True),nn.Conv2d(48,48,3,padding=1),nn.ReLU(inplace=True))
         s.out=nn.Conv2d(48,NC,1)
     def forward(s,e):
-        x=s.inp(e*30.0);x=x+s.body(x);return s.out(s.up(x))
+        x=s.inp(e*30.0);x=x+s.body(x);x=s.ctx(x);return s.out(s.up(x))
 class Export(nn.Module):  # liefert Wahrscheinlichkeiten je Klasse
     def __init__(s,h):super().__init__();s.h=h
     def forward(s,e):return torch.softmax(s.h(e),1)
@@ -68,9 +86,9 @@ class Export(nn.Module):  # liefert Wahrscheinlichkeiten je Klasse
 # Varianten: VARIANTEN="ch=96,ep=60,flip=1,bs=16;ch=192,tiefe=6,ep=60,flip=1,bs=16" (je Variante ein Training, die beste
 # nach Prüffotos wird exportiert). Ohne Angabe genau das bisherige Training.
 def parse(v):
-    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3)
+    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3,ppm=0,att=0,drop=10,wd=1)   # drop in %, wd in 1e-4
     for kv in v.split(','):
-        if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip()=='lr' else int(x)
+        if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip() in ('lr','wd') else int(x)
     return d
 VAR=[parse(v) for v in os.environ.get('VARIANTEN','').split(';') if v.strip()] or [parse('')]
 
@@ -118,15 +136,15 @@ vam=[i for i in va if quelle(i)=='Mapillary'] or va
 
 BUDGET=60*float(os.environ.get('MAX_MIN','120'));T_ALL=time.time();log=[];best_all=None
 for vn,v in enumerate(VAR):
-    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
+    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr','ppm','att','drop','wd'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
     torch.manual_seed(vn);random.seed(vn)
-    bs=v['bs'];E=v['ep'];model=Head(v['ch'],v['tiefe']).to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=v['lr'],weight_decay=1e-4)
+    bs=v['bs'];E=v['ep'];model=Head(v['ch'],v['tiefe'],v['ppm'],v['att']).to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=v['lr'],weight_decay=v['wd']*1e-4)
     sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=v['lr'],total_steps=E*math.ceil(len(tr)/bs));best=-1;t0=time.time();pt=f'{OUT}/variante{vn}.pt';ok=True
     for ep in range(E):
         random.shuffle(tr);tot=0
         for s in range(0,len(tr),bs):
             b=[i+'_f' if v['flip'] and random.random()<.5 else i for i in tr[s:s+bs]]
-            e=F.dropout2d(batch(b),.1);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
+            e=F.dropout2d(batch(b),v['drop']/100);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
             o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
             dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
             loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
@@ -147,7 +165,7 @@ for vn,v in enumerate(VAR):
 if best_all is None:sys.exit('FEHLER: keine Variante fertig geworden')
 _,vn,v,name=best_all
 if len(VAR)>1:log.append(f'Gewählt: {name} (Auswahl auf den Prüffotos, Zahlen dadurch leicht geschönt)')
-model=Head(v['ch'],v['tiefe']).to(DEV);model.load_state_dict(torch.load(f'{OUT}/variante{vn}.pt',map_location=DEV));model.eval();final=iou(model,va)
+model=Head(v['ch'],v['tiefe'],v['ppm'],v['att']).to(DEV);model.load_state_dict(torch.load(f'{OUT}/variante{vn}.pt',map_location=DEV));model.eval();final=iou(model,va)
 torch.save(model.state_dict(),OUT+'/hausprobe_flaechen.pt')
 # Getrennt nach Quelle, damit sichtbar ist, ob ganze Häuser (COCO) unter den Fassadenausschnitten (CMP) leiden.
 for name in ('COCO','CMP','Mapillary'):

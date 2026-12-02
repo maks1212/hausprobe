@@ -2,6 +2,8 @@
 # Autopilot (nachts per cron): neu trainieren, sobald genug neue vom Lehrer markierte Fotos da sind.
 # Ergebnis wie bei jedem Training: Branch modell-flaechen-<zeit> mit bericht.txt. Übernommen in die App wird es
 # erst nach Prüfung (Vergleich mit dem bisherigen Modell auf denselben Prüffotos, Sichtprüfung an Testhäusern).
+# Alles in { } gelesen, bevor es läuft: git pull ersetzt diese Datei sonst mitten im Lauf (so lief am 2.12. noch die alte Einstellung).
+{
 set -uo pipefail
 mkdir -p /root/auftraege/results; exec >>/root/auftraege/results/autopilot.log 2>&1   # der Briefkasten lädt das Protokoll hoch
 echo "== $(date '+%F %T') Autopilot"
@@ -21,3 +23,5 @@ fi
 pkill -STOP -f mapillary_fetch.py && echo "Sammlung angehalten"
 trap 'pkill -CONT -f mapillary_fetch.py && echo "Sammlung läuft weiter"' EXIT
 LEHRER=1 bash /root/hausprobe/ml/server/run.sh && echo "$n" > /root/.auto_train_pakete
+exit
+}
