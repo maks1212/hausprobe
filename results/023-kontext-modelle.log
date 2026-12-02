@@ -218,3 +218,4 @@ Variante ch=128,tiefe=4,ep=45,flip=1,bs=8,lr=0.001,ppm=1,att=1,drop=20,wd=1: IoU
 Durchgang 1/60 Verlust 1.217 1 min
 Durchgang 2/60 Verlust 1.010 3 min
 Durchgang 3/60 Verlust 0.952 4 min IoU Mapillary {'Dach': 0.353, 'Wand': 0.664, 'Fenster': 0.563, 'Tür': 0.253} (bester Stand)
+Durchgang 4/60 Verlust 0.923 6 min
