@@ -279,3 +279,6 @@ Variante ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=0,drop=10,wd=1: I
 == Variante 3/3: ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=1,att=2,drop=20,wd=5.0
   Schritt 0/1501 nach 0 s
   Schritt 500/1501 nach 48 s
+  Schritt 1000/1501 nach 94 s
+  Schritt 1500/1501 nach 140 s
+Durchgang 1/60 Verlust 1.286 2 min
