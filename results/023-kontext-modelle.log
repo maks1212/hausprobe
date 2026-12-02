@@ -216,3 +216,4 @@ Variante ch=128,tiefe=4,ep=45,flip=1,bs=8,lr=0.001,ppm=1,att=1,drop=20,wd=1: IoU
   Schritt 1000/1501 nach 58 s
   Schritt 1500/1501 nach 87 s
 Durchgang 1/60 Verlust 1.217 1 min
+Durchgang 2/60 Verlust 1.010 3 min
