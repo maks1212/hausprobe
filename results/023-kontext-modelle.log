@@ -1,0 +1,13 @@
+86214f0 Training: Bildzusammenhang (ppm, att), Regularisierung (drop, wd) als Varianten; auto_train.sh gegen Ersetzen im Lauf geschützt
+== 2026-12-02 11:14:12 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod i9rxnhyrcnu9tx, 0.89 $/h
+11:14:16 Status RUNNING 
+11:14:49 Status RUNNING 103.196.86.118:43463
+== 2026-12-02 11:14:50 Verbunden nach 0 min, Training startet
+Einstellungen: VARIANTEN=ch=128\,tiefe=4\,ep=45\,flip=1\,bs=8\,ppm=1\,att=1\,drop=20\;ch=192\,tiefe=6\,ep=60\,flip=1\,bs=16\,lr=0.0015\,ppm=1\;ch=192\,tiefe=6\,ep=60\,flip=1\,bs=16\,lr=0.0015\,ppm=1\,att=2\,drop=20\,wd=5 MAX_MIN=170
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 128   Arbeitsspeicher: 503 GB
+== 2026-12-02 11:14:54 Start, Arbeitsordner /root/w
+CPU-Kerne: 128   Arbeitsspeicher: 503 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2026-12-02 11:14:56 Python-Pakete
