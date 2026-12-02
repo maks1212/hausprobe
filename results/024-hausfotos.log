@@ -179,3 +179,4 @@ Durchgang 14/60 Verlust 0.694 17 min
 Durchgang 15/60 Verlust 0.676 18 min IoU Mapillary {'Dach': 0.397, 'Wand': 0.71, 'Fenster': 0.624, 'Tür': 0.362}
 Durchgang 16/60 Verlust 0.659 20 min
 Durchgang 17/60 Verlust 0.631 21 min
+Durchgang 18/60 Verlust 0.613 22 min IoU Mapillary {'Dach': 0.416, 'Wand': 0.715, 'Fenster': 0.614, 'Tür': 0.392} (bester Stand)
