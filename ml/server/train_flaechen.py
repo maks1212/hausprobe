@@ -45,6 +45,8 @@ print('Training',len(tr),'Prüfung',len(va),flush=True)
 def label(i):  # gestreckt auf das Gitter, wie der Encoder das Bild sieht
     return np.array(Image.open(f'{W}/labels/{i}.png').resize((R,R),Image.NEAREST),dtype=np.uint8)
 LAB={i:label(i) for i in ids}
+def gross(i):  # Haus groß im Bild (Wand+Dach+Fenster+Tür ≥ 20 %) und Dach sichtbar (≥ 1 %; auf Mapillary meist nur ein Streifen), so wie Nutzer ihr Haus fotografieren
+    h=np.bincount(LAB[i].ravel(),minlength=NC)[:NC]/LAB[i].size;return h[1:].sum()>=.2 and h[1]>=.01
 cnt=np.zeros(NC)
 for i in tr:cnt+=np.bincount(LAB[i].ravel(),minlength=NC)[:NC]
 wt=torch.tensor((cnt.sum()/(NC*np.maximum(cnt,1)))**.5,dtype=torch.float32);wt=(wt/wt.mean()).to(DEV)
@@ -86,7 +88,7 @@ class Export(nn.Module):  # liefert Wahrscheinlichkeiten je Klasse
 # Varianten: VARIANTEN="ch=96,ep=60,flip=1,bs=16;ch=192,tiefe=6,ep=60,flip=1,bs=16" (je Variante ein Training, die beste
 # nach Prüffotos wird exportiert). Ohne Angabe genau das bisherige Training.
 def parse(v):
-    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3,ppm=0,att=0,drop=10,wd=1)   # drop in %, wd in 1e-4
+    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3,ppm=0,att=0,drop=10,wd=1,haus=0)   # drop in %, wd in 1e-4
     for kv in v.split(','):
         if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip() in ('lr','wd') else int(x)
     return d
@@ -136,21 +138,23 @@ vam=[i for i in va if quelle(i)=='Mapillary'] or va
 
 BUDGET=60*float(os.environ.get('MAX_MIN','120'));T_ALL=time.time();log=[];best_all=None
 for vn,v in enumerate(VAR):
-    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr','ppm','att','drop','wd'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
+    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr','ppm','att','drop','wd','haus'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
     torch.manual_seed(vn);random.seed(vn)
+    trv=tr+[i for i in set(tr) if quelle(i)=='Mapillary' and gross(i)]*v['haus']   # haus=N: Fotos, auf denen ein Haus groß zu sehen ist (wie in der App), N-mal zusätzlich
+    if v['haus']:print('Training mit Hausfotos-Zusatz',len(trv),flush=True)
     bs=v['bs'];E=v['ep'];model=Head(v['ch'],v['tiefe'],v['ppm'],v['att']).to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=v['lr'],weight_decay=v['wd']*1e-4)
-    sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=v['lr'],total_steps=E*math.ceil(len(tr)/bs));best=-1;t0=time.time();pt=f'{OUT}/variante{vn}.pt';ok=True
+    sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=v['lr'],total_steps=E*math.ceil(len(trv)/bs));best=-1;t0=time.time();pt=f'{OUT}/variante{vn}.pt';ok=True
     for ep in range(E):
-        random.shuffle(tr);tot=0
-        for s in range(0,len(tr),bs):
-            b=[i+'_f' if v['flip'] and random.random()<.5 else i for i in tr[s:s+bs]]
+        random.shuffle(trv);tot=0
+        for s in range(0,len(trv),bs):
+            b=[i+'_f' if v['flip'] and random.random()<.5 else i for i in trv[s:s+bs]]
             e=F.dropout2d(batch(b),v['drop']/100);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
             o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
             dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
             loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
             opt.zero_grad();loss.backward();opt.step();sched.step();tot+=loss.item()*len(b)
-            if ep==0 and s//bs%500==0:print(f'  Schritt {s//bs}/{math.ceil(len(tr)/bs)} nach {round(time.time()-t0)} s',flush=True)
-        msg=f'Durchgang {ep+1}/{E} Verlust {tot/len(tr):.3f} {round((time.time()-t0)/60)} min'
+            if ep==0 and s//bs%500==0:print(f'  Schritt {s//bs}/{math.ceil(len(trv)/bs)} nach {round(time.time()-t0)} s',flush=True)
+        msg=f'Durchgang {ep+1}/{E} Verlust {tot/len(trv):.3f} {round((time.time()-t0)/60)} min'
         if ep%3==2 or ep==E-1:
             r=iou(model,vam);msg+=f' IoU Mapillary {r}';sc=wertung(r)
             if sc>best:best=sc;torch.save(model.state_dict(),pt);msg+=' (bester Stand)'
@@ -171,6 +175,8 @@ torch.save(model.state_dict(),OUT+'/hausprobe_flaechen.pt')
 for name in ('COCO','CMP','Mapillary'):
     sel=[i for i in va if quelle(i)==name]
     if sel:r=iou(model,sel);log.append(f'IoU nur {name} ({len(sel)} Fotos): {r}');print(log[-1],flush=True)
+HF=[i for i in va if quelle(i)=='Mapillary' and gross(i)]
+if HF:log.append(f'IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, {len(HF)} Fotos): {iou(model,HF)}');print(log[-1],flush=True)
 # Zum Vergleich das bisherige App-Modell auf denselben Prüffotos.
 if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
     alt=ort.InferenceSession(M+'/hausprobe_flaechen_alt.onnx',so,providers=PROV)
@@ -186,7 +192,9 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
         if sel:
             log.append(f'IoU bisheriges Modell, nur {name} ({len(sel)} Fotos): {iou(Alt(),sel)}')
             if seen is not None:log.append(f'IoU neues Modell auf denselben {len(sel)} Fotos: {iou(model,sel)}')
-for l in log[-8:]:print(l,flush=True)
+    sel=[i for i in HF if seen is None or i not in seen]
+    if sel:log.append(f'IoU bisheriges Modell, Hausfotos ({len(sel)} Fotos): {iou(Alt(),sel)}');log.append(f'IoU neues Modell, dieselben Hausfotos: {iou(model,sel)}')
+for l in log[-10:]:print(l,flush=True)
 model=model.cpu()   # Export und Vorschau auf dem Prozessor
 XA=dict(input_names=['image_embeddings'],output_names=['classes'],opset_version=17)
 try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
