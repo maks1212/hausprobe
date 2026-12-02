@@ -1,4 +1,3 @@
-Durchgang 5/30 Verlust 1.331 14 min
 Durchgang 6/30 Verlust 1.298 16 min IoU {'Dach': 0.249, 'Wand': 0.574, 'Fenster': 0.312, 'Tür': 0.151} (bester Stand)
 Durchgang 7/30 Verlust 1.262 19 min
 Durchgang 8/30 Verlust 1.238 22 min
@@ -398,3 +397,4 @@ Auslagerung: 4095 MB
 == 2026-12-01 01:23:01 Autopilot
 Lehrer-Pakete: 168 (beim letzten Training 153)
 == 2026-12-01 01:23:03 Grafikkarte mieten
+== 2026-12-02 01:23:01 Autopilot
