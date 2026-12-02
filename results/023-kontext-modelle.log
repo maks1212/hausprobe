@@ -158,3 +158,7 @@ Gespiegelte Merkmale 8500/8650 nach 240 s
 Zwischenspeicher bis 249 GB
 == Variante 1/3: ch=128,tiefe=4,ep=45,flip=1,bs=8,lr=0.001,ppm=1,att=1,drop=20,wd=1
   Schritt 0/3001 nach 0 s
+  Schritt 500/3001 nach 14 s
+  Schritt 1000/3001 nach 28 s
+  Schritt 1500/3001 nach 42 s
+  Schritt 2000/3001 nach 55 s
