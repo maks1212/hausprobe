@@ -187,3 +187,4 @@ Durchgang 22/60 Verlust 0.518 27 min
 Durchgang 23/60 Verlust 0.498 28 min
 Durchgang 24/60 Verlust 0.476 29 min IoU Mapillary {'Dach': 0.413, 'Wand': 0.718, 'Fenster': 0.632, 'Tür': 0.353}
 Durchgang 25/60 Verlust 0.465 31 min
+Durchgang 26/60 Verlust 0.445 32 min
