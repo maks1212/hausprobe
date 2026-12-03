@@ -239,3 +239,4 @@ Durchgang 6/60 Verlust 0.812 9 min IoU Mapillary {'Dach': 0.378, 'Wand': 0.687, 
 Durchgang 7/60 Verlust 0.787 10 min
 Durchgang 8/60 Verlust 0.769 12 min
 Durchgang 9/60 Verlust 0.750 13 min IoU Mapillary {'Dach': 0.394, 'Wand': 0.704, 'Fenster': 0.611, 'Tür': 0.348} (bester Stand)
+Durchgang 10/60 Verlust 0.723 15 min
