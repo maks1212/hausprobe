@@ -236,3 +236,19 @@ Fein Hausfotos (144 Fotos) bisheriges Modell ganz: {'Dach': 0.482, 'Wand': 0.716
   try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
 FERTIG /root/w/out/hausprobe_flaechen.onnx {'Dach': 0.422, 'Wand': 0.709, 'Fenster': 0.624, 'Tür': 0.367}
 == 2026-12-03 09:49:01 FERTIG
+✓ terminated pod v9n9vyd0fs8092
+Grafikkarte gelöscht
+== 2026-12-03 09:49:11 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20261203-0949'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20261203-0949' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20261203-0949        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20261203-0949 -> modell-flaechen-20261203-0949
+branch 'modell-flaechen-20261203-0949' set up to track 'origin/modell-flaechen-20261203-0949'.
+Hochgeladen auf Branch modell-flaechen-20261203-0949
+== 2026-12-03 09:49:15 FERTIG
+Exitcode 0
