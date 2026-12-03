@@ -232,3 +232,4 @@ Training mit Hausfotos-Zusatz 32664
   Schritt 2000/2042 nach 85 s
 Durchgang 1/60 Verlust 1.161 1 min
 Durchgang 2/60 Verlust 0.944 3 min
+Durchgang 3/60 Verlust 0.883 4 min IoU Mapillary {'Dach': 0.346, 'Wand': 0.668, 'Fenster': 0.583, 'Tür': 0.249} (bester Stand)
