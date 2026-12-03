@@ -175,3 +175,4 @@ Zwischenspeicher bis 22 GB
 Durchgang 1/40 Verlust 1.218 3 min
 Durchgang 2/40 Verlust 1.021 7 min
 Durchgang 3/40 Verlust 0.995 10 min IoU Mapillary {'Dach': 0.374, 'Wand': 0.689, 'Fenster': 0.581, 'Tür': 0.265} (bester Stand)
+Durchgang 4/40 Verlust 0.980 13 min
