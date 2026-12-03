@@ -1,0 +1,18 @@
+Variante ch=192,tiefe=6,ep=40,flip=1,bs=16,lr=0.0015,ppm=0,att=0,drop=10,wd=1,haus=0,kachel=1: IoU Mapillary {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375} (122 min)
+IoU nur COCO (108 Fotos): {'Dach': 0.36, 'Wand': 0.562, 'Fenster': 0.271, 'Tür': 0.235}
+IoU nur Mapillary (1888 Fotos): {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375}
+IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 422 Fotos): {'Dach': 0.532, 'Wand': 0.738, 'Fenster': 0.665, 'Tür': 0.407}
+Fein Mapillary (600 Fotos) neues Modell ganz: {'Dach': 0.453, 'Wand': 0.716, 'Fenster': 0.597, 'Tür': 0.349}  mit Kacheln: {'Dach': 0.447, 'Wand': 0.725, 'Fenster': 0.632, 'Tür': 0.365}
+Fein Hausfotos (144 Fotos) neues Modell ganz: {'Dach': 0.522, 'Wand': 0.738, 'Fenster': 0.64, 'Tür': 0.395}  mit Kacheln: {'Dach': 0.503, 'Wand': 0.731, 'Fenster': 0.67, 'Tür': 0.379}
+IoU bisheriges Modell, nur COCO (38 Fotos): {'Dach': 0.433, 'Wand': 0.547, 'Fenster': 0.2, 'Tür': 0.246}
+IoU neues Modell auf denselben 38 Fotos: {'Dach': 0.419, 'Wand': 0.533, 'Fenster': 0.216, 'Tür': 0.3}
+IoU bisheriges Modell, nur Mapillary (1888 Fotos): {'Dach': 0.429, 'Wand': 0.725, 'Fenster': 0.638, 'Tür': 0.387}
+IoU neues Modell auf denselben 1888 Fotos: {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375}
+IoU bisheriges Modell, Hausfotos (422 Fotos): {'Dach': 0.497, 'Wand': 0.736, 'Fenster': 0.667, 'Tür': 0.395}
+IoU neues Modell, dieselben Hausfotos: {'Dach': 0.532, 'Wand': 0.738, 'Fenster': 0.665, 'Tür': 0.407}
+Fein Mapillary (600 Fotos) bisheriges Modell ganz: {'Dach': 0.442, 'Wand': 0.717, 'Fenster': 0.601, 'Tür': 0.353}  mit Kacheln: {'Dach': 0.413, 'Wand': 0.717, 'Fenster': 0.62, 'Tür': 0.326}
+Fein Hausfotos (144 Fotos) bisheriges Modell ganz: {'Dach': 0.482, 'Wand': 0.716, 'Fenster': 0.626, 'Tür': 0.312}  mit Kacheln: {'Dach': 0.443, 'Wand': 0.72, 'Fenster': 0.659, 'Tür': 0.288}
+Endstand IoU {'Dach': 0.422, 'Wand': 0.709, 'Fenster': 0.624, 'Tür': 0.367}
+Fotos Training 24004 Prüfung 1996
+COCO-Stuff 2017 (Caesar, Uijlings, Ferrari), annotations CC BY 4.0, github.com/nightrome/cocostuff | Mapillary (CC BY-SA), markiert mit Grounding DINO + SAM (Apache 2.0)
+Trainiert auf Runpod 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404) in 161 min (0.89 $/h)
