@@ -1,2 +1,15 @@
 2f21df5 Training: Option kachel=N (2×2 Ausschnitte als Trainingsbeispiele) und feine Auswertung ganz vs. mit Kacheln
 == 2026-12-03 07:07:02 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod v9n9vyd0fs8092, 0.89 $/h
+07:07:07 Status RUNNING 
+07:07:23 Status RUNNING 203.57.40.210:10114
+== 2026-12-03 07:07:25 Verbunden nach 0 min, Training startet
+Einstellungen: VARIANTEN=ch=192\,tiefe=6\,ep=40\,flip=1\,bs=16\,lr=0.0015\,kachel=1 MAX_MIN=170
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 128   Arbeitsspeicher: 251 GB
+== 2026-12-03 07:07:30 Start, Arbeitsordner /root/w
+CPU-Kerne: 128   Arbeitsspeicher: 251 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2026-12-03 07:07:33 Python-Pakete
+== 2026-12-03 07:07:48 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
