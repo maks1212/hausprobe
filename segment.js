@@ -294,15 +294,57 @@ function loadSurf(){
   surfSess.catch(function(){surfSess=null;});
   return surfSess;
 }
+/* Feinere Erkennung: zusätzlich 2×2 überlappende Ausschnitte des Fotos durch Encoder und Flächenmodell schicken
+   (feineres Gitter, gelernt mit kachel=1) und mit dem ganzen Foto mischen. Kostet vier weitere Encoder-Läufe. */
+var KACHELN=true;
+function tiles(w,h){var n=2,ov=.25,tw=w/(n-(n-1)*ov),th=h/(n-(n-1)*ov),r=[],a,b;
+  for(a=0;a<n;a++)for(b=0;b<n;b++)r.push([Math.round(b*tw*(1-ov)),Math.round(a*th*(1-ov)),Math.round(Math.min(w,b*tw*(1-ov)+tw)),Math.round(Math.min(h,a*th*(1-ov)+th))]);
+  return r;}
+async function encodeBox(canvas,bx){
+  var s=await load(),bw=bx[2]-bx[0],bh=bx[3]-bx[1],sc=1024/Math.max(bw,bh),w=Math.max(8,Math.round(bw*sc)),h=Math.max(8,Math.round(bh*sc));
+  var c=document.createElement("canvas");c.width=w;c.height=h;var g=c.getContext("2d");g.drawImage(canvas,bx[0],bx[1],bw,bh,0,0,w,h);
+  var d=g.getImageData(0,0,w,h).data,n=w*h,x=new Float32Array(3*n),i;
+  for(i=0;i<n;i++){x[i]=d[i*4]/255;x[n+i]=d[i*4+1]/255;x[2*n+i]=d[i*4+2]/255;}
+  guard(true);var out;
+  try{out=await runOn(s.enc,{batched_images:new root.ort.Tensor("float32",x,[1,3,h,w])});}finally{guard(false);}
+  return out.image_embeddings;
+}
 async function classMap(){
   var j=job;if(!j)throw new Error("kein Foto");
   await j.promise;
   if(j.cls)return j.cls;
-  var s=await loadSurf(),ort=root.ort;
-  var out=await runOn(s,{image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)});
-  var t=out.classes,NC=t.dims[1];
-  j.cls=refineClasses(t.data,NC,t.dims[3],t.dims[2],j.canvas);
-  return j.cls;
+  if(j.clsP)return j.clsP;
+  j.clsP=(async function(){
+    var s=await loadSurf(),ort=root.ort;
+    var out=await runOn(s,{image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)});
+    var t=out.classes,NC=t.dims[1],H0=t.dims[2],W0=t.dims[3],p=t.data;
+    if(KACHELN){
+      try{p=await fineProbs(j,s,p,NC,W0,H0);W0=H0=256;}catch(e){p=t.data;}
+    }
+    j.cls=refineClasses(p,NC,W0,H0,j.canvas);
+    return j.cls;
+  })();
+  j.clsP.catch(function(){j.clsP=null;});
+  return j.clsP;
+}
+/* Ganzes Foto (128 × 128) und vier Ausschnitte auf ein 256 × 256-Gitter über dem Foto legen, Ausschnitte zur Mitte hin stärker. */
+async function fineProbs(j,s,p0,NC,W0,H0){
+  var G=256,N=G*G,full=new Float32Array(NC*N),acc=new Float32Array(NC*N),cnt=new Float32Array(N),k,x,y,cw=j.canvas.width,ch=j.canvas.height,bxs=tiles(cw,ch),q;
+  function bil(src,w0,h0,k,fx,fy){fx=Math.min(w0-1,Math.max(0,fx));fy=Math.min(h0-1,Math.max(0,fy));var x0=Math.floor(fx),y0=Math.floor(fy),x1=Math.min(w0-1,x0+1),y1=Math.min(h0-1,y0+1),wx=fx-x0,wy=fy-y0,b=k*w0*h0;
+    return (src[b+y0*w0+x0]*(1-wx)+src[b+y0*w0+x1]*wx)*(1-wy)+(src[b+y1*w0+x0]*(1-wx)+src[b+y1*w0+x1]*wx)*wy;}
+  for(y=0;y<G;y++)for(x=0;x<G;x++)for(k=0;k<NC;k++)full[k*N+y*G+x]=bil(p0,W0,H0,k,(x+.5)*W0/G-.5,(y+.5)*H0/G-.5);
+  for(q=0;q<bxs.length;q++){
+    set("fein",Math.round(q/bxs.length*100));
+    var bx=bxs[q],e=await encodeBox(j.canvas,bx);
+    var o=(await runOn(s,{image_embeddings:new root.ort.Tensor("float32",new Float32Array(e.data),e.dims)})).classes,tw=o.dims[3],th=o.dims[2];
+    var X0=Math.round(bx[0]/cw*G),Y0=Math.round(bx[1]/ch*G),X1=Math.min(G,Math.round(bx[2]/cw*G)),Y1=Math.min(G,Math.round(bx[3]/ch*G)),bw=X1-X0,bh=Y1-Y0;
+    for(y=Y0;y<Y1;y++){var wy=Math.sin(Math.PI*(y-Y0+1)/(bh+1));
+      for(x=X0;x<X1;x++){var wt=wy*Math.sin(Math.PI*(x-X0+1)/(bw+1))+1e-3,i=y*G+x;cnt[i]+=wt;
+        for(k=0;k<NC;k++)acc[k*N+i]+=wt*bil(o.data,tw,th,k,(x-X0+.5)*tw/bw-.5,(y-Y0+.5)*th/bh-.5);}}
+  }
+  set("bereit",100);
+  for(var i=0;i<N;i++)for(k=0;k<NC;k++)full[k*N+i]=.5*full[k*N+i]+.5*(cnt[i]>0?acc[k*N+i]/cnt[i]:full[k*N+i]);
+  return full;
 }
 /* Scharfe Kanten: Das Modell liefert 128 × 128 Felder. Die Wahrscheinlichkeiten werden auf bis zu 512 Bildpunkte
    vergrößert und mit einem Farb-Guided-Filter (He, Sun, Tang) an die Kanten im Foto angelegt.

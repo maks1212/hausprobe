@@ -667,6 +667,7 @@ function uiStatus(){
   }
   if(st.phase==="laden"){t="Erkennung wird geladen, einmalig rund 50 MB";pct=st.progress;}
   else if(st.phase==="analyse")t="Foto wird analysiert";
+  else if(st.phase==="fein"){t="Foto wird genauer angesehen";pct=st.progress;}
   else if(D&&D.busy)t="Fläche wird gesucht";
   else if(scanning){t="Fenster werden gesucht";pct=scanning.pct;}
   else if(autoRunning&&!surfaces.length)t="Fassade und Dach werden erkannt";
