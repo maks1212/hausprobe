@@ -226,3 +226,5 @@ Variante ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=0,att=0,drop=10,wd=1,ha
 == Variante 2/2: ch=192,tiefe=6,ep=60,flip=1,bs=16,lr=0.0015,ppm=0,att=0,drop=10,wd=1,haus=5
 Training mit Hausfotos-Zusatz 32664
   Schritt 0/2042 nach 0 s
+  Schritt 500/2042 nach 21 s
+  Schritt 1000/2042 nach 42 s
