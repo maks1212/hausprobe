@@ -88,7 +88,7 @@ class Export(nn.Module):  # liefert Wahrscheinlichkeiten je Klasse
 # Varianten: VARIANTEN="ch=96,ep=60,flip=1,bs=16;ch=192,tiefe=6,ep=60,flip=1,bs=16" (je Variante ein Training, die beste
 # nach Prüffotos wird exportiert). Ohne Angabe genau das bisherige Training.
 def parse(v):
-    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3,ppm=0,att=0,drop=10,wd=1,haus=0)   # drop in %, wd in 1e-4
+    d=dict(ch=96,tiefe=3,ep=EPOCHS,flip=0,bs=8,lr=1e-3,ppm=0,att=0,drop=10,wd=1,haus=0,kachel=0)   # drop in %, wd in 1e-4
     for kv in v.split(','):
         if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip() in ('lr','wd') else int(x)
     return d
@@ -105,6 +105,32 @@ if any(v['flip'] for v in VAR):
         if k%500==0:print(f'Gespiegelte Merkmale {k}/{len(todo)} nach {round(time.time()-t0)} s',flush=True)
     enc=None
     for i in set(tr):LAB[i+'_f']=np.ascontiguousarray(LAB[i][:,::-1])
+
+# Kacheln: die App kann das Foto zusätzlich in 2×2 überlappenden Ausschnitten ansehen (feineres Gitter). Damit das Modell
+# diese Vergrößerung kennt, lernt es mit kachel=N auch auf Ausschnitten der Mapillary-Fotos (N-mal je Ausschnitt).
+def kacheln(w,h,n=2,ov=.25):
+    tw=w/(n-(n-1)*ov);th=h/(n-(n-1)*ov)
+    return [(round(b*tw*(1-ov)),round(a*th*(1-ov)),round(min(w,b*tw*(1-ov)+tw)),round(min(h,a*th*(1-ov)+th))) for a in range(n) for b in range(n)]
+ENC1=[None]
+def emb(im):
+    if ENC1[0] is None:so3=ort.SessionOptions();so3.intra_op_num_threads=TH;ENC1[0]=ort.InferenceSession(M+'/efficient_sam_vitt_encoder.onnx',so3,providers=PROV)
+    sc=1024/max(im.size);x=np.asarray(im.resize((max(8,round(im.width*sc)),max(8,round(im.height*sc))),Image.BILINEAR),dtype=np.float32).transpose(2,0,1)[None]/255
+    return ENC1[0].run(None,{'batched_images':x})[0][0].astype(np.float16)
+def kachel_feats(i):  # Merkmale der 4 Ausschnitte (zwischengespeichert)
+    fs=[f'{FEAT}/{i}_k{n}.npy' for n in range(4)]
+    if not all(os.path.exists(f) for f in fs):
+        im=Image.open(f'{W}/images/{i}.jpg').convert('RGB')
+        for f,bx in zip(fs,kacheln(*im.size)):np.save(f,emb(im.crop(bx)))
+    return [i+f'_k{n}' for n in range(4)]
+KTR=[]
+if any(v['kachel'] for v in VAR):
+    t0=time.time();src=sorted(i for i in set(tr) if quelle(i)=='Mapillary')
+    for k,i in enumerate(src):
+        try:ks=kachel_feats(i)
+        except Exception:continue
+        g=Image.open(f'{W}/labels/{i}.png')
+        for kid,bx in zip(ks,kacheln(*g.size)):LAB[kid]=np.array(g.crop(bx).resize((R,R),Image.NEAREST),dtype=np.uint8);KTR.append(kid)
+        if k%1000==0:print(f'Kachel-Merkmale {k}/{len(src)} nach {round(time.time()-t0)} s',flush=True)
 
 # Auf der Grafikkarte bleiben die Merkmale nach dem ersten Lesen im Arbeitsspeicher (float16), soweit der Platz reicht.
 def mem_limit():
@@ -138,16 +164,16 @@ vam=[i for i in va if quelle(i)=='Mapillary'] or va
 
 BUDGET=60*float(os.environ.get('MAX_MIN','120'));T_ALL=time.time();log=[];best_all=None
 for vn,v in enumerate(VAR):
-    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr','ppm','att','drop','wd','haus'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
+    name=','.join(f'{k}={v[k]}' for k in ('ch','tiefe','ep','flip','bs','lr','ppm','att','drop','wd','haus','kachel'));print(f'== Variante {vn+1}/{len(VAR)}: {name}',flush=True)
     torch.manual_seed(vn);random.seed(vn)
-    trv=tr+[i for i in set(tr) if quelle(i)=='Mapillary' and gross(i)]*v['haus']   # haus=N: Fotos, auf denen ein Haus groß zu sehen ist (wie in der App), N-mal zusätzlich
+    trv=tr+[i for i in set(tr) if quelle(i)=='Mapillary' and gross(i)]*v['haus']+KTR*v['kachel']   # haus=N: Fotos, auf denen ein Haus groß zu sehen ist (wie in der App), N-mal zusätzlich
     if v['haus']:print('Training mit Hausfotos-Zusatz',len(trv),flush=True)
     bs=v['bs'];E=v['ep'];model=Head(v['ch'],v['tiefe'],v['ppm'],v['att']).to(DEV);opt=torch.optim.AdamW(model.parameters(),lr=v['lr'],weight_decay=v['wd']*1e-4)
     sched=torch.optim.lr_scheduler.OneCycleLR(opt,max_lr=v['lr'],total_steps=E*math.ceil(len(trv)/bs));best=-1;t0=time.time();pt=f'{OUT}/variante{vn}.pt';ok=True
     for ep in range(E):
         random.shuffle(trv);tot=0
         for s in range(0,len(trv),bs):
-            b=[i+'_f' if v['flip'] and random.random()<.5 else i for i in trv[s:s+bs]]
+            b=[i+'_f' if v['flip'] and random.random()<.5 and i+'_f' in LAB else i for i in trv[s:s+bs]]
             e=F.dropout2d(batch(b),v['drop']/100);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
             o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
             dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
@@ -177,6 +203,30 @@ for name in ('COCO','CMP','Mapillary'):
     if sel:r=iou(model,sel);log.append(f'IoU nur {name} ({len(sel)} Fotos): {r}');print(log[-1],flush=True)
 HF=[i for i in va if quelle(i)=='Mapillary' and gross(i)]
 if HF:log.append(f'IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, {len(HF)} Fotos): {iou(model,HF)}');print(log[-1],flush=True)
+# Wie in der App mit Kacheln: ganzes Foto + 2×2 Ausschnitte gemischt, gemessen auf 256 Bildpunkten gegen die Original-Markierung.
+def iou_fein(run,data,kach):
+    I=np.zeros(NC);U=np.zeros(NC)
+    def up(p,w,h):return F.interpolate(torch.from_numpy(np.asarray(p,np.float32))[None],size=(h,w),mode='bilinear',align_corners=False)[0].numpy()
+    for i in data:
+        g0=Image.open(f'{W}/labels/{i}.png');sc=256/max(g0.size);w,h=max(8,round(g0.width*sc)),max(8,round(g0.height*sc))
+        g=np.array(g0.resize((w,h),Image.NEAREST));p=up(run(feat(i)[None])[0],w,h)
+        if kach:
+            acc=np.zeros_like(p);cnt=np.zeros((h,w),np.float32)
+            for kid,bx in zip(kachel_feats(i),kacheln(*g0.size)):
+                X0,Y0,X1,Y1=[round(c*sc) for c in bx];X1=min(w,X1);Y1=min(h,Y1)
+                if X1-X0<2 or Y1-Y0<2:continue
+                wt_=np.outer(np.hanning(Y1-Y0+2)[1:-1],np.hanning(X1-X0+2)[1:-1]).astype(np.float32)+1e-3
+                acc[:,Y0:Y1,X0:X1]+=up(run(feat(kid)[None])[0],X1-X0,Y1-Y0)*wt_;cnt[Y0:Y1,X0:X1]+=wt_
+            p=.5*p+.5*acc/np.maximum(cnt,1e-6)
+        l=p.argmax(0)
+        for k in range(1,NC):I[k]+=((l==k)&(g==k)).sum();U[k]+=((l==k)|(g==k)).sum()
+    return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
+def run_new(e):
+    with torch.no_grad():return torch.softmax(model(e.to(DEV)),1).cpu().numpy()
+FEIN=[i for i in va if quelle(i)=='Mapillary'][:600]
+if FEIN:
+    for nm,sel in (('Mapillary',FEIN),('Hausfotos',[i for i in FEIN if gross(i)])):
+        if sel:log.append(f'Fein {nm} ({len(sel)} Fotos) neues Modell ganz: {iou_fein(run_new,sel,False)}  mit Kacheln: {iou_fein(run_new,sel,True)}');print(log[-1],flush=True)
 # Zum Vergleich das bisherige App-Modell auf denselben Prüffotos.
 if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
     alt=ort.InferenceSession(M+'/hausprobe_flaechen_alt.onnx',so,providers=PROV)
@@ -194,7 +244,11 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
             if seen is not None:log.append(f'IoU neues Modell auf denselben {len(sel)} Fotos: {iou(model,sel)}')
     sel=[i for i in HF if seen is None or i not in seen]
     if sel:log.append(f'IoU bisheriges Modell, Hausfotos ({len(sel)} Fotos): {iou(Alt(),sel)}');log.append(f'IoU neues Modell, dieselben Hausfotos: {iou(model,sel)}')
-for l in log[-10:]:print(l,flush=True)
+    def run_alt(e):return alt.run(None,{'image_embeddings':e.cpu().numpy()})[0]
+    for nm,sel in (('Mapillary',FEIN),('Hausfotos',[i for i in FEIN if gross(i)])):
+        sel=[i for i in sel if seen is None or i not in seen]
+        if sel:log.append(f'Fein {nm} ({len(sel)} Fotos) bisheriges Modell ganz: {iou_fein(run_alt,sel,False)}  mit Kacheln: {iou_fein(run_alt,sel,True)}')
+for l in log[-14:]:print(l,flush=True)
 model=model.cpu()   # Export und Vorschau auf dem Prozessor
 XA=dict(input_names=['image_embeddings'],output_names=['classes'],opset_version=17)
 try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
