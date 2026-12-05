@@ -108,3 +108,21 @@ IoU neues Modell, dieselben Hausfotos: {'Dach': 0.508, 'Wand': 0.74, 'Fenster': 
 /root/hp/ml/server/esam_zweig.py:18: TracerWarning: Iterating over a tensor might cause the trace to be incorrect. Passing a tensor of different shape won't change the number of iterations executed (and might lead to errors or silently give incorrect results).
   B,N,C=x.shape;q,k,v=s.qkv(x).reshape(B,N,3,s.h,C//s.h).permute(2,0,3,1,4)
 Export geprüft: image_embeddings weicht höchstens 2.6e-07 vom bisherigen Encoder ab, classes [1, 5, 128, 128], Datei 34 MB
+FERTIG
+== 2026-12-05 23:45:27 FERTIG
+✓ terminated pod zfd8tkd6cbmzqj
+Grafikkarte gelöscht
+== 2026-12-05 23:45:30 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20261205-2345'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20261205-2345' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20261205-2345        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20261205-2345 -> modell-flaechen-20261205-2345
+branch 'modell-flaechen-20261205-2345' set up to track 'origin/modell-flaechen-20261205-2345'.
+Hochgeladen auf Branch modell-flaechen-20261205-2345
+== 2026-12-05 23:45:38 FERTIG
+Exitcode 0
