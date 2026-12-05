@@ -32,3 +32,5 @@ Einstellung {'n': 6, 'ep': 15, 'bs': 16, 'lr': 0.0001, 'hlr': 0.0003, 'crop': 50
 Training 24004 Prüfung 1996
 bisheriges Modell {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375} Hausfotos {'Dach': 0.532, 'Wand': 0.738, 'Fenster': 0.665, 'Tür': 0.408} 11 s
 Start (=v8) Wertung 1.659
+  77 ms je Schritt, ein Durchgang etwa 2 min, passen 67
+  Schritt 500 Verlust 0.606 1 min
