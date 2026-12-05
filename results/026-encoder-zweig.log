@@ -93,3 +93,18 @@ Durchgang 14/15 Verlust 0.542 2 min IoU Mapillary {'Dach': 0.426, 'Wand': 0.722,
   Schritt 22000 Verlust 0.544 1 min
   Schritt 22500 Verlust 0.542 2 min
 Durchgang 15/15 Verlust 0.542 2 min IoU Mapillary {'Dach': 0.426, 'Wand': 0.722, 'Fenster': 0.637, 'Tür': 0.404}
+Zweig n=6,ep=15,bs=16,lr=0.0001,hlr=0.0003,crop=50,max=0: Encoder-Blöcke nachtrainiert, 15 Durchgänge, 28 min
+IoU nur Mapillary (1888 Fotos): {'Dach': 0.427, 'Wand': 0.723, 'Fenster': 0.644, 'Tür': 0.403}
+IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 422 Fotos): {'Dach': 0.508, 'Wand': 0.74, 'Fenster': 0.672, 'Tür': 0.439}
+IoU nur COCO (108 Fotos): {'Dach': 0.377, 'Wand': 0.568, 'Fenster': 0.28, 'Tür': 0.238}
+IoU bisheriges Modell, nur Mapillary (1888 Fotos): {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375}
+IoU neues Modell auf denselben 1888 Fotos: {'Dach': 0.427, 'Wand': 0.723, 'Fenster': 0.644, 'Tür': 0.403}
+IoU bisheriges Modell, Hausfotos (422 Fotos): {'Dach': 0.532, 'Wand': 0.738, 'Fenster': 0.665, 'Tür': 0.408}
+IoU neues Modell, dieselben Hausfotos: {'Dach': 0.508, 'Wand': 0.74, 'Fenster': 0.672, 'Tür': 0.439}
+/root/hp/ml/server/train_zweig.py:138: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+  torch.onnx.export(cm,(x,),OUT+'/hausprobe_zweig.onnx',input_names=['batched_images'],output_names=['image_embeddings','classes'],
+/root/hp/ml/server/esam_zweig.py:47: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if img.shape[2]!=1024 or img.shape[3]!=1024:img=F.interpolate(img,(1024,1024),mode='bilinear')
+/root/hp/ml/server/esam_zweig.py:18: TracerWarning: Iterating over a tensor might cause the trace to be incorrect. Passing a tensor of different shape won't change the number of iterations executed (and might lead to errors or silently give incorrect results).
+  B,N,C=x.shape;q,k,v=s.qkv(x).reshape(B,N,3,s.h,C//s.h).permute(2,0,3,1,4)
+Export geprüft: image_embeddings weicht höchstens 2.6e-07 vom bisherigen Encoder ab, classes [1, 5, 128, 128], Datei 34 MB
