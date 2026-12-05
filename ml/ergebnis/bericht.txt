@@ -1,0 +1,14 @@
+Zweig n=6,ep=15,bs=16,lr=0.0001,hlr=0.0003,crop=50,max=0: Encoder-Blöcke nachtrainiert, 15 Durchgänge, 28 min
+IoU nur Mapillary (1888 Fotos): {'Dach': 0.427, 'Wand': 0.723, 'Fenster': 0.644, 'Tür': 0.403}
+IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 422 Fotos): {'Dach': 0.508, 'Wand': 0.74, 'Fenster': 0.672, 'Tür': 0.439}
+IoU nur COCO (108 Fotos): {'Dach': 0.377, 'Wand': 0.568, 'Fenster': 0.28, 'Tür': 0.238}
+IoU bisheriges Modell, nur Mapillary (1888 Fotos): {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375}
+IoU neues Modell auf denselben 1888 Fotos: {'Dach': 0.427, 'Wand': 0.723, 'Fenster': 0.644, 'Tür': 0.403}
+IoU bisheriges Modell, Hausfotos (422 Fotos): {'Dach': 0.532, 'Wand': 0.738, 'Fenster': 0.665, 'Tür': 0.408}
+IoU neues Modell, dieselben Hausfotos: {'Dach': 0.508, 'Wand': 0.74, 'Fenster': 0.672, 'Tür': 0.439}
+Export geprüft: image_embeddings weicht höchstens 2.6e-07 vom bisherigen Encoder ab, classes [1, 5, 128, 128], Datei 34 MB
+Endstand IoU {'Dach': 0.427, 'Wand': 0.723, 'Fenster': 0.644, 'Tür': 0.403}
+Fotos Training 24004 Prüfung 1996
+COCO-Stuff 2017 (Caesar, Uijlings, Ferrari), annotations CC BY 4.0, github.com/nightrome/cocostuff | Mapillary (CC BY-SA), markiert mit Grounding DINO + SAM (Apache 2.0)
+EfficientSAM ViT-T (Apache 2.0, github.com/yformer/EfficientSAM), Zweig nachtrainiert
+Trainiert auf Runpod 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404) in 42 min (0.89 $/h)
