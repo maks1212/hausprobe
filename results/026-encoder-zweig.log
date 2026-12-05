@@ -11,3 +11,5 @@ Prozessoren: 80   Arbeitsspeicher: 251 GB
 CPU-Kerne: 80   Arbeitsspeicher: 251 GB   frei auf Platte: 120 GB
 Auslagerung: 0 MB
 == 2026-12-05 23:02:50 Python-Pakete
+== 2026-12-05 23:03:11 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
