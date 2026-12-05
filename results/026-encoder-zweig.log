@@ -69,3 +69,5 @@ Durchgang 8/15 Verlust 0.555 2 min IoU Mapillary {'Dach': 0.429, 'Wand': 0.72, '
   Schritt 13000 Verlust 0.556 1 min
   Schritt 13500 Verlust 0.553 2 min
 Durchgang 9/15 Verlust 0.553 2 min IoU Mapillary {'Dach': 0.428, 'Wand': 0.724, 'Fenster': 0.64, 'Tür': 0.403}
+  Schritt 14000 Verlust 0.550 1 min
+  Schritt 14500 Verlust 0.546 1 min
