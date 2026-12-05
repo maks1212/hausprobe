@@ -46,9 +46,16 @@ rm -f "$W/models/hausprobe_flaechen_alt.train.txt"; [ -f "$REPO/models/hausprobe
 echo "== $(date '+%F %T') Merkmale berechnen und trainieren"
 # Auf dem Runpod-Rechner zeigt nproc alle Kerne des Rechners, zugeteilt sind weniger: zu viele Threads bremsen stark.
 TH="$(nproc)"; [ "${GPU:-0}" = "1" ] && TH=8
-OMP_NUM_THREADS="$TH" THREADS="$TH" python3 "$HERE/train_flaechen.py" "$W/models" "$W"
+# SKRIPT=train_zweig.py: Encoder-Zweig nachtrainieren (braucht die PyTorch-Gewichte von EfficientSAM, Apache 2.0).
+SKRIPT="${SKRIPT:-train_flaechen.py}"
+if [ "$SKRIPT" = "train_zweig.py" ] && [ ! -s "$W/models/efficient_sam_vitt.pt" ]; then
+  curl -fsSL -o "$W/models/efficient_sam_vitt.pt" https://github.com/yformer/EfficientSAM/raw/main/weights/efficient_sam_vitt.pt || { echo "FEHLER: EfficientSAM-Gewichte nicht geladen"; exit 1; }
+fi
+OMP_NUM_THREADS="$TH" THREADS="$TH" python3 "$HERE/$SKRIPT" "$W/models" "$W"
 mkdir -p "$REPO/ml/ergebnis"
-cp "$W/out/hausprobe_flaechen.onnx" "$W/out/bericht.txt" "$W/out/vorschau.jpg" "$W/out/hausprobe_flaechen.train.txt" "$REPO/ml/ergebnis/"
+for f in hausprobe_flaechen.onnx hausprobe_zweig.onnx bericht.txt vorschau.jpg vergleich.jpg hausprobe_flaechen.train.txt hausprobe_zweig.train.txt; do
+  [ -f "$W/out/$f" ] && cp "$W/out/$f" "$REPO/ml/ergebnis/"
+done
 cp "$W/manifest.json" "$REPO/ml/ergebnis/quellen.json"
 if [ "$PUSH" = "1" ]; then
   echo "== $(date '+%F %T') Ergebnis ins Repo hochladen"
