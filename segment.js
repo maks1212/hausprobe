@@ -64,6 +64,8 @@ function prepare(canvas){
     try{out=await s.enc.run({batched_images:new root.ort.Tensor("float32",x,[1,3,h,w])});}
     finally{guard(false);}
     var t=out.image_embeddings;j.emb={data:new Float32Array(t.data),dims:t.dims.slice()};
+    /* Encoder mit eigenem Flächen-Zweig (hausprobe_zweig.onnx) liefert die Flächen gleich mit. */
+    if(out.classes)j.clsRaw={data:new Float32Array(out.classes.data),dims:out.classes.dims.slice()};
     if(job===j)set("bereit",100);
     return j;
   })();
@@ -298,9 +300,10 @@ async function classMap(){
   var j=job;if(!j)throw new Error("kein Foto");
   await j.promise;
   if(j.cls)return j.cls;
-  var s=await loadSurf(),ort=root.ort;
-  var out=await runOn(s,{image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)});
-  var t=out.classes,NC=t.dims[1];
+  var t=j.clsRaw;
+  if(!t){var s=await loadSurf(),ort=root.ort;
+    var out=await runOn(s,{image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)});t=out.classes;}
+  var NC=t.dims[1];
   j.cls=refineClasses(t.data,NC,t.dims[3],t.dims[2],j.canvas);
   return j.cls;
 }
