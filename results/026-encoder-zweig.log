@@ -24,3 +24,11 @@ Fotos mit passender Lizenz: 32115
   geprüft 30000 von 32115 Treffer 1024
 Fotos mit Dach oder Haus: 1081
 fertig: 1081 Fotos, davon mit Dach 564
+fertig: 9565 Mapillary-Fotos, davon korrigiert 0
+== 2026-12-05 23:15:12 Merkmale berechnen und trainieren
+Rechnet auf NVIDIA GeForce RTX 4090
+Einstellung {'n': 6, 'ep': 15, 'bs': 16, 'lr': 0.0001, 'hlr': 0.0003, 'crop': 50, 'max': 0}
+/dev/shm frei 23.3 GB
+Training 24004 Prüfung 1996
+bisheriges Modell {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375} Hausfotos {'Dach': 0.532, 'Wand': 0.738, 'Fenster': 0.665, 'Tür': 0.408} 11 s
+Start (=v8) Wertung 1.659
