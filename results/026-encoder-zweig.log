@@ -34,3 +34,6 @@ bisheriges Modell {'Dach': 0.436, 'Wand': 0.718, 'Fenster': 0.635, 'Tür': 0.375
 Start (=v8) Wertung 1.659
   77 ms je Schritt, ein Durchgang etwa 2 min, passen 67
   Schritt 500 Verlust 0.606 1 min
+  Schritt 1000 Verlust 0.601 1 min
+  Schritt 1500 Verlust 0.599 2 min
+Durchgang 1/15 Verlust 0.599 2 min IoU Mapillary {'Dach': 0.419, 'Wand': 0.716, 'Fenster': 0.635, 'Tür': 0.401}
