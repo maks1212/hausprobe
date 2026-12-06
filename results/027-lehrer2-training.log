@@ -241,3 +241,5 @@ Variante ch=192,tiefe=6,ep=40,flip=1,bs=16,lr=0.0015,ppm=0,att=0,drop=10,wd=1,ha
 IoU nur COCO (108 Fotos): {'Dach': 0.386, 'Wand': 0.507, 'Fenster': 0.223, 'Tür': 0.217}
 IoU nur Mapillary (1786 Fotos): {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369}
 IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 390 Fotos): {'Dach': 0.549, 'Wand': 0.718, 'Fenster': 0.654, 'Tür': 0.39}
+Fein Mapillary (600 Fotos) neues Modell ganz: {'Dach': 0.401, 'Wand': 0.703, 'Fenster': 0.593, 'Tür': 0.338}  mit Kacheln: {'Dach': 0.421, 'Wand': 0.717, 'Fenster': 0.623, 'Tür': 0.34}
+Fein Hausfotos (123 Fotos) neues Modell ganz: {'Dach': 0.495, 'Wand': 0.708, 'Fenster': 0.634, 'Tür': 0.284}  mit Kacheln: {'Dach': 0.508, 'Wand': 0.715, 'Fenster': 0.666, 'Tür': 0.302}
