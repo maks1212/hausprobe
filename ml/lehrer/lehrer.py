@@ -65,7 +65,7 @@ def label(im):
     lab=np.zeros((H,W),np.uint8)
     if V2:
         a=np.asarray(im,np.float32)/255;sm_=a.sum(2)+1e-3;rn,gn,bn=a[...,0]/sm_,a[...,1]/sm_,a[...,2]/sm_
-        GRUEN=(2*gn-rn-bn)>.10                                          # Laub, Wiese
+        GRUEN=((2*gn-rn-bn)>.10)&(a.mean(2)>.12)                       # Laub, Wiese (nicht in dunklen Stellen, dort ist der Farbton unsicher)
         HIMMEL=(a.mean(2)>.55)&(bn>rn+.03)&(bn>=gn)                     # heller, bläulicher Himmel (auch durch kahle Äste)
         haus=np.zeros((H,W),bool)
         for b,c,m in zip(boxes,cl,masks):
