@@ -92,6 +92,7 @@ function next(){
     ["c1","c2","c3","c4","c5","c6"].forEach(function(id){$(id).checked=false;});
     SEG.prepare(c);setBusy("");ui();draw();
     if(cur.pre&&q.thin)hint("Markiere Dachvorsprung (lila) und Rinne/Fallrohr (türkis). Dach, Wand und Fenster sind schon vormarkiert und ausgeblendet. Sieht man keinen Vorsprung, tippe auf „Überspringen“.");
+    else if(cur.pre&&q.pruef)hint("Prüfsatz ("+(queue.length+1)+" offen): Die Vormarkierung ist automatisch und oft falsch. Korrigiere Dach, Wand, Fenster und Tür vollständig, auch Häuser im Hintergrund, dann Speichern. Ist kein Haus richtig zu sehen: Überspringen.");
     else if(cur.pre)hint("Vormarkiert. Prüfe Dach (rot), Wand (blau), Fenster (gelb) und Tür (grün), korrigiere mit Tipps und setze unten die Häkchen für alles, was vollständig stimmt.");
     });
   }).catch(function(){setBusy("");hint("Dieses Foto ließ sich nicht laden. Es wird übersprungen.");setTimeout(next,1200);});
@@ -128,13 +129,15 @@ function importZip(f,opt){opt=opt||{};
   f.arrayBuffer().then(function(buf){
     var z=readZip(buf),man=z["manifest.json"];if(!man)throw new Error("manifest.json fehlt");
     return entryBlob(man,"application/json").then(function(b){return b.text();}).then(function(t){
-      var m=JSON.parse(t),list=(m.items||[]).filter(function(it){return z["images/"+it.id+".jpg"]&&(!opt.minRoof||(it.anteile&&it.anteile.roof||0)>=opt.minRoof);}).map(function(it){
-        return {name:it.name||it.id,thin:!!opt.thin,meta:{license:it.license,author:it.author,url:it.url},
+      var m=JSON.parse(t),list=(m.items||[]).filter(function(it){return z["images/"+it.id+".jpg"]&&(!opt.minRoof||(it.anteile&&it.anteile.roof||0)>=opt.minRoof)&&!(opt.skip&&opt.skip[it.name||it.id]);}).map(function(it){
+        return {name:it.name||it.id,thin:!!opt.thin,pruef:!!opt.pruef,meta:{license:it.license,author:it.author,url:it.url},
           load:function(){return entryBlob(z["images/"+it.id+".jpg"],"image/jpeg").then(createImageBitmap);},
           prelabel:z["labels/"+it.id+".png"]?function(){return entryBlob(z["labels/"+it.id+".png"],"image/png");}:null};
       });
       if(opt.thin)cls=5;
-      setBusy("");enqueue(list);if(!list.length)hint(opt.thin?"In diesem Paket war kein Dach gut zu sehen. Tippe noch einmal auf „Mapillary-Fotos laden“.":"Im Paket waren keine Fotos.");
+      setBusy("");enqueue(list);if(opt.pruef&&list.length)hint("Prüfsatz: noch "+list.length+" Fotos. Korrigiere bei jedem Foto Dach, Wand, Fenster und Tür vollständig (auch kleine und halb verdeckte Häuser im Hintergrund), dann Speichern. Fortschritt bleibt im Browser, du kannst jederzeit aufhören und später weitermachen. Am Ende Export (ZIP) und die Datei an Claude schicken.");
+      else if(opt.pruef)hint("Prüfsatz fertig. Jetzt Export (ZIP) und die Datei an Claude schicken.");
+      else if(!list.length)hint(opt.thin?"In diesem Paket war kein Dach gut zu sehen. Tippe noch einmal auf „Mapillary-Fotos laden“.":"Im Paket waren keine Fotos.");
     });
   }).catch(function(e){setBusy("");hint("Das Paket ließ sich nicht lesen: "+e.message);});
 }
@@ -290,6 +293,16 @@ $("open-mly").onclick=function(){
       importZip(new File([b],f.name,{type:"application/zip"}),{thin:true,minRoof:.03});
     });
   }).catch(function(e){setBusy("");hint("Mapillary-Fotos ließen sich nicht laden: "+e.message);});
+};
+
+/* ---------- Prüfsatz: feste Fotos, die von Hand vollständig korrigiert werden (Maßstab für die Erkennung) ---------- */
+/* Vormarkiert vom Lehrer. Schon gespeicherte Fotos des Prüfsatzes werden übersprungen, so kann man in mehreren Etappen arbeiten. */
+$("open-pruef").onclick=function(){
+  setBusy("Prüfsatz wird geladen");
+  Promise.all([fetch("https://raw.githubusercontent.com/"+REPO+"/daten/pruefsatz/pruefsatz-1.zip").then(function(r){if(!r.ok)throw new Error("Prüfsatz nicht erreichbar");return r.blob();}),allItems()]).then(function(r){
+    var skip={};r[1].forEach(function(it){if(it.meta&&it.meta.name)skip[it.meta.name]=1;});
+    setBusy("");importZip(new File([r[0]],"pruefsatz-1.zip",{type:"application/zip"}),{pruef:true,skip:skip});
+  }).catch(function(e){setBusy("");hint("Prüfsatz ließ sich nicht laden: "+e.message);});
 };
 
 /* ---------- Wikimedia Commons: frei lizenzierte Fotos suchen ---------- */
