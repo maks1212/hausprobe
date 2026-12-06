@@ -1,0 +1,12 @@
+{
+ "fotos": 5,
+ "pakete": [
+  {
+   "paket": "paket-pruef.zip",
+   "fotos": 5
+  }
+ ],
+ "minuten": 4.1,
+ "dino": "IDEA-Research/grounding-dino-base",
+ "sam": "facebook/sam-vit-large"
+}
