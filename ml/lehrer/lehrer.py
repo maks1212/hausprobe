@@ -16,7 +16,7 @@ TH={1:.30,2:.30,3:.25,4:.30}
 # Version 2 (LEHRER_V=2): zwei getrennte Suchen (Gebäude/Dach und Fenster/Tür), niedrigere Schwellen für Dach und Tür,
 # dafür Plausibilitätsprüfung jeder Dach- und Tür-Fläche. Zweifelhafte Dachflächen werden 255 ("unbekannt", zählt im Training nicht).
 V2=os.environ.get('LEHRER_V','1')=='2'
-if V2:PROMPTS=['house. building. facade. roof. rooftop.','window. door. front door. entrance. garage door.'];TH={1:.22,2:.30,3:.25,4:.24}
+if V2:PROMPTS=['house. building. facade. roof.','window. door. garage door.']   # getrennte Suchen, Schwellen wie bisher (niedriger gab Autos als Tür, ganze Häuser als Dach)
 
 from transformers import AutoProcessor,AutoModelForZeroShotObjectDetection,SamModel,SamProcessor
 t0=time.time()
@@ -80,6 +80,8 @@ def label(im):
             k=max(3,int(.02*max(H,W)));ys_,xs_=np.nonzero(mm);y0,y1,x0,x1=max(0,ys_.min()-k),min(H,ys_.max()+k+1),max(0,xs_.min()-k),min(W,xs_.max()+k+1)
             if not haus[y0:y1,x0:x1].any():return False
             if ys_.mean()>hy:return False                                # Dach unter dem Haus (z. B. Vordach über der Straße, Unterführung)
+            hs=haus[:,x0:x1];yy=np.nonzero(hs.any(1))[0]
+            if len(yy) and np.percentile(ys_,90)>yy.min()+.75*(yy.max()-yy.min()) and (mm&haus).sum()>.5*n:return False   # reicht fast bis zum Boden: das ganze Haus, kein Dach
         if c==4:
             if b[3]<hy-.35*(hy-(np.nonzero(haus)[0].min() if haus.any() else 0)):return False   # Tür hängt hoch oben an der Fassade
             if GRUEN[mm].mean()>.4:return False
