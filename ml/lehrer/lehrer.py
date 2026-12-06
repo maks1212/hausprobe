@@ -13,6 +13,10 @@ DINO=A.get('dino','IDEA-Research/grounding-dino-base');SAM=A.get('sam','facebook
 MAXN=int(A.get('max',100000));MAXS=int(A.get('max_sekunden',5*3600))
 PROMPT='house. building. facade. roof. window. door. garage door.'
 TH={1:.30,2:.30,3:.25,4:.30}
+# Version 2 (LEHRER_V=2): zwei getrennte Suchen (Gebäude/Dach und Fenster/Tür), niedrigere Schwellen für Dach und Tür,
+# dafür Plausibilitätsprüfung jeder Dach- und Tür-Fläche. Zweifelhafte Dachflächen werden 255 ("unbekannt", zählt im Training nicht).
+V2=os.environ.get('LEHRER_V','1')=='2'
+if V2:PROMPTS=['house. building. facade. roof. rooftop.','window. door. front door. entrance. garage door.'];TH={1:.22,2:.30,3:.25,4:.24}
 
 from transformers import AutoProcessor,AutoModelForZeroShotObjectDetection,SamModel,SamProcessor
 t0=time.time()
@@ -31,12 +35,14 @@ def cls_of(t):
 @torch.no_grad()
 def label(im):
     W,H=im.size
-    inp=dp(images=im,text=PROMPT,return_tensors='pt');out=dm(**inp)
-    try:r=dp.post_process_grounded_object_detection(out,inp.input_ids,threshold=.22,text_threshold=.2,target_sizes=[(H,W)])[0]
-    except TypeError:r=dp.post_process_grounded_object_detection(out,inp.input_ids,box_threshold=.22,text_threshold=.2,target_sizes=[(H,W)])[0]
-    names=r.get('text_labels',r['labels'])
+    dets=[]
+    for P in (PROMPTS if V2 else [PROMPT]):
+        inp=dp(images=im,text=P,return_tensors='pt');out=dm(**inp)
+        try:r=dp.post_process_grounded_object_detection(out,inp.input_ids,threshold=.2 if V2 else .22,text_threshold=.2,target_sizes=[(H,W)])[0]
+        except TypeError:r=dp.post_process_grounded_object_detection(out,inp.input_ids,box_threshold=.2 if V2 else .22,text_threshold=.2,target_sizes=[(H,W)])[0]
+        dets+=list(zip(r['boxes'].tolist(),r['scores'].tolist(),r.get('text_labels',r['labels'])))
     boxes=[];cl=[];sc=[]
-    for b,s,t in zip(r['boxes'].tolist(),r['scores'].tolist(),names):
+    for b,s,t in dets:
         c=cls_of(str(t))
         if c==0 or s<TH[c]:continue
         x0,y0,x1,y1=[max(0,v) for v in b];x1=min(x1,W);y1=min(y1,H);a=(x1-x0)*(y1-y0)/(W*H)
@@ -57,19 +63,44 @@ def label(im):
         m=sp.image_processor.post_process_masks(o.pred_masks,bi['original_sizes'],bi['reshaped_input_sizes'])[0][:,0].numpy()
         masks.extend(list(m))
     lab=np.zeros((H,W),np.uint8)
+    if V2:
+        a=np.asarray(im,np.float32)/255;sm_=a.sum(2)+1e-3;rn,gn,bn=a[...,0]/sm_,a[...,1]/sm_,a[...,2]/sm_
+        GRUEN=(2*gn-rn-bn)>.10                                          # Laub, Wiese
+        HIMMEL=(a.mean(2)>.55)&(bn>rn+.03)&(bn>=gn)                     # heller, bläulicher Himmel (auch durch kahle Äste)
+        haus=np.zeros((H,W),bool)
+        for b,c,m in zip(boxes,cl,masks):
+            if c==2:x0,y0,x1,y1=[int(round(v)) for v in b];haus[y0:y1,x0:x1]|=m[y0:y1,x0:x1]
+        ys,xs=np.nonzero(haus);hy=np.percentile(ys,95) if len(ys) else H
+    def ok(c,mm,b):  # Plausibilität (nur Version 2): Dach kein Baum/Himmel, berührt das Haus; Tür steht unten am Haus
+        if not V2:return True
+        n=mm.sum()
+        if n==0:return False
+        if c==1:
+            if GRUEN[mm].mean()>.30 or HIMMEL[mm].mean()>.35:return False
+            k=max(3,int(.02*max(H,W)));ys_,xs_=np.nonzero(mm);y0,y1,x0,x1=max(0,ys_.min()-k),min(H,ys_.max()+k+1),max(0,xs_.min()-k),min(W,xs_.max()+k+1)
+            if not haus[y0:y1,x0:x1].any():return False
+            if ys_.mean()>hy:return False                                # Dach unter dem Haus (z. B. Vordach über der Straße, Unterführung)
+        if c==4:
+            if b[3]<hy-.35*(hy-(np.nonzero(haus)[0].min() if haus.any() else 0)):return False   # Tür hängt hoch oben an der Fassade
+            if GRUEN[mm].mean()>.4:return False
+        return True
     # Reihenfolge: Wand (Haus), dann Dach, dann Fenster und Türen darüber.
     for want in(2,1,3,4):
         for b,c,m in zip(boxes,cl,masks):
             if c!=want:continue
             x0,y0,x1,y1=[int(round(v)) for v in b];mm=np.zeros_like(m);mm[y0:y1,x0:x1]=m[y0:y1,x0:x1]
             if c in(3,4) and mm.sum()<.4*(x1-x0)*(y1-y0):mm[y0:y1,x0:x1]=True   # SAM hat nur einen Teil erwischt: ganzer Kasten
+            if not ok(c,mm,b):
+                if c==1:lab[mm&(lab==0)]=255                             # zweifelhaftes Dach: unbekannt
+                continue
             lab[mm]=c
-    f=np.bincount(lab.ravel(),minlength=5)/lab.size
+    if V2:lab[GRUEN&(lab==1)]=0                                          # einzelne Äste vor dem Dach
+    f=np.bincount(lab.ravel(),minlength=256)[:5]/lab.size
     return lab,{'roof':round(float(f[1]),3),'wall':round(float(f[2]),3),'window':round(float(f[3]),3),'door':round(float(f[4]),3)}
 
 COL=np.array([[0,0,0],[220,60,40],[240,200,60],[60,140,240],[60,200,90]],np.uint8)
 def over(im,lab,w=320):
-    h=int(im.height*w/im.width);a=im.resize((w,h));m=Image.fromarray(COL[lab]).resize((w,h),Image.NEAREST)
+    h=int(im.height*w/im.width);a=im.resize((w,h));m=Image.fromarray(COL[np.where(lab>4,0,lab)]).resize((w,h),Image.NEAREST)
     return Image.blend(a,m,.5)
 
 pk=sorted(f for f in os.listdir(IN) if f.endswith('.zip'))
@@ -78,13 +109,16 @@ if A.get('pakete'):pk=[f for f in pk if f in A['pakete']]
 elif os.environ.get('FERTIG') and os.path.exists(os.environ['FERTIG']):
     done=set(open(os.environ['FERTIG']).read().split());pk=[f for f in pk if f not in done]
 # Mehrere GitHub-Rechner teilen sich die Pakete: TEIL von TEILE.
-TE=int(os.environ.get('TEILE','1'));TI=int(os.environ.get('TEIL','0'));pk=pk[TI::TE];print('Pakete:',pk,flush=True)
+TE=int(os.environ.get('TEILE','1'));TI=int(os.environ.get('TEIL','0'))
+FOTOS=os.environ.get('TEIL_FOTOS','0')=='1'   # Probe: jeder Rechner nimmt jedes TE-te Foto statt ganzer Pakete
+if not FOTOS:pk=pk[TI::TE]
+print('Pakete:',pk,flush=True)
 n=0;prev=[];summary=[]
 for f in pk:
     z=zipfile.ZipFile(f'{IN}/{f}');man=json.loads(z.read('manifest.json'))
     items=[];outp=f'{OUT}/lehrer-{f}'
     with zipfile.ZipFile(outp,'w',zipfile.ZIP_STORED) as oz:
-        for it in man['items']:
+        for it in (man['items'][TI::TE] if FOTOS else man['items']):
             if n>=MAXN or time.time()-t0>MAXS:break
             iid=it['id'];jb=z.read(f'images/{iid}.jpg');im=Image.open(io.BytesIO(jb)).convert('RGB')
             t1=time.time();lab,st=label(im);n+=1

@@ -35,6 +35,8 @@ SPLIT={it['id']:it.get('split','') for it in man['items']}
 def pruef(i):return SPLIT.get(i)=='korrigiert' or zlib.crc32(i.encode())%5==0
 mly=[i for i in ids if quelle(i)=='Mapillary'];rest=[i for i in ids if quelle(i)!='Mapillary'];nv=max(20,len(rest)//10)
 va=[i for i in mly if pruef(i)]+rest[:nv];tr=rest[nv:]+[i for i in mly if not pruef(i)]*int(os.environ.get('MLY_X','3'))
+PR=sorted(f[:-4] for f in os.listdir(W+'/pruef/labels')) if os.path.isdir(W+'/pruef/labels') else [];PR=[i for i in PR if os.path.exists(f'{W}/images/{i}.jpg')];PRS=set(PR)
+tr=[i for i in tr if i not in PRS]   # handkorrigierter Prüfsatz nie im Training
 vam=[i for i in va if quelle(i)=='Mapillary'] or va
 print('Training',len(tr),'Prüfung',len(va),flush=True)
 LAB={}
@@ -46,10 +48,10 @@ for i in set(tr):cnt+=np.bincount(LAB[i].ravel(),minlength=NC)[:NC]
 wt=torch.tensor((cnt.sum()/(NC*np.maximum(cnt,1)))**.5,dtype=torch.float32);wt=(wt/wt.mean()).to(DEV)
 
 class DS(torch.utils.data.Dataset):
-    def __init__(s,items,aug):s.items=items;s.aug=aug
+    def __init__(s,items,aug,labdir=None):s.items=items;s.aug=aug;s.ld=labdir or W+'/labels'
     def __len__(s):return len(s.items)
     def __getitem__(s,k):
-        i=s.items[k];im=Image.open(f'{W}/images/{i}.jpg').convert('RGB');lb=Image.open(f'{W}/labels/{i}.png')
+        i=s.items[k];im=Image.open(f'{W}/images/{i}.jpg').convert('RGB');lb=Image.open(f'{s.ld}/{i}.png')
         if lb.size!=im.size:lb=lb.resize(im.size,Image.NEAREST)
         if s.aug:
             if random.random()<.5:im=im.transpose(Image.FLIP_LEFT_RIGHT);lb=lb.transpose(Image.FLIP_LEFT_RIGHT)
@@ -58,11 +60,11 @@ class DS(torch.utils.data.Dataset):
                 x0,y0=random.randint(0,w-cw),random.randint(0,h-ch);im=im.crop((x0,y0,x0+cw,y0+ch));lb=lb.crop((x0,y0,x0+cw,y0+ch))
         sc=1024/max(im.size);im=im.resize((max(8,round(im.width*sc)),max(8,round(im.height*sc))),Image.BILINEAR)   # wie in der App
         x=torch.from_numpy(np.asarray(im,dtype=np.uint8).copy()).permute(2,0,1)
-        y=torch.from_numpy(np.array(lb.resize((R,R),Image.NEAREST),dtype=np.int64));y[y>4]=0
+        y=torch.from_numpy(np.array(lb.resize((R,R),Image.NEAREST),dtype=np.int64));y[(y>4)&(y!=255)]=0
         return x,y
 def coll(b):return [x for x,_ in b],torch.stack([y for _,y in b])
-def loader(items,aug,bs,shuffle):
-    return torch.utils.data.DataLoader(DS(items,aug),batch_size=bs,shuffle=shuffle,num_workers=THR,collate_fn=coll,pin_memory=AMP,drop_last=shuffle,persistent_workers=False,prefetch_factor=2 if THR else None)
+def loader(items,aug,bs,shuffle,labdir=None):
+    return torch.utils.data.DataLoader(DS(items,aug,labdir),batch_size=bs,shuffle=shuffle,num_workers=THR,collate_fn=coll,pin_memory=AMP,drop_last=shuffle,persistent_workers=False,prefetch_factor=2 if THR else None)
 def to_img(xs):  # einzeln auf 1024x1024 strecken (wie das Original), dann als Stapel
     return torch.cat([F.interpolate(x.to(DEV,non_blocking=True).float()[None]/255,(1024,1024),mode='bilinear') for x in xs])
 
@@ -74,12 +76,12 @@ alt=Z.Branch(trunk,v8).to(DEV).eval()                      # = bisheriges Modell
 br=Z.Branch(trunk,Z.head_from_onnx(M+'/hausprobe_flaechen_alt.onnx')).to(DEV)   # Start genau bei v8
 for p in alt.parameters():p.requires_grad=False
 
-def iou(model,data,bs=16):
+def iou(model,data,bs=16,labdir=None):
     model.eval();I=np.zeros(NC);U=np.zeros(NC)
     with torch.no_grad(),torch.autocast('cuda',dtype=torch.bfloat16,enabled=AMP):
-        for xs,y in loader(data,False,bs,False):
-            p=model(trunk.shared(to_img(xs))).argmax(1).cpu().numpy();y=y.numpy()
-            for k in range(1,NC):I[k]+=((p==k)&(y==k)).sum();U[k]+=((p==k)|(y==k)).sum()
+        for xs,y in loader(data,False,bs,False,labdir):
+            p=model(trunk.shared(to_img(xs))).argmax(1).cpu().numpy();y=y.numpy();v=y!=255
+            for k in range(1,NC):I[k]+=((p==k)&(y==k)&v).sum();U[k]+=(((p==k)|(y==k))&v).sum()
     model.train();return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
 def wertung(r):return r['Dach']+r['Wand']+.5*(r['Fenster']+r['Tür'])
 
@@ -127,6 +129,7 @@ if HF:log.append(f'IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, {len(
 for nm in('COCO',):
     sel=[i for i in va if quelle(i)==nm]
     if sel:log.append(f'IoU nur {nm} ({len(sel)} Fotos): {iou(br,sel)}')
+if PR:log.append(f'IoU Prüfsatz (handkorrigiert, {len(PR)} Fotos): {iou(br,PR,labdir=W+"/pruef/labels")}');log.append(f'IoU bisheriges Modell, Prüfsatz ({len(PR)} Fotos): {iou(alt,PR,labdir=W+"/pruef/labels")}')
 log.append(f'IoU bisheriges Modell, nur Mapillary ({len(vfair)} Fotos): {r_alt}')
 log.append(f'IoU neues Modell auf denselben {len(vfair)} Fotos: {iou(br,vfair)}')
 if hfair:log.append(f'IoU bisheriges Modell, Hausfotos ({len(hfair)} Fotos): {h_alt}');log.append(f'IoU neues Modell, dieselben Hausfotos: {iou(br,hfair)}')

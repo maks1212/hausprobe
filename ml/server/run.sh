@@ -41,6 +41,7 @@ echo "== $(date '+%F %T') Daten laden und auswählen"
 python3 "$HERE/coco_prep.py" "$W" "$MAX"
 [ "${CMP:-0}" = "1" ] && python3 "$HERE/cmp_prep.py" "$W"
 [ "${LEHRER:-0}" = "1" ] && python3 "$HERE/lehrer_prep.py" "$W" "$REPO"
+python3 "$HERE/pruefsatz_prep.py" "$W" "$REPO" || true
 cp "$REPO/models/hausprobe_flaechen.onnx" "$W/models/hausprobe_flaechen_alt.onnx"
 rm -f "$W/models/hausprobe_flaechen_alt.train.txt"; [ -f "$REPO/models/hausprobe_flaechen.train.txt" ] && cp "$REPO/models/hausprobe_flaechen.train.txt" "$W/models/hausprobe_flaechen_alt.train.txt"
 echo "== $(date '+%F %T') Merkmale berechnen und trainieren"

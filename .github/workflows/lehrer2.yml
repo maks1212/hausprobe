@@ -1,0 +1,84 @@
+# Lehrer Version 2 (LEHRER_V=2 in ml/lehrer/lehrer.py): alle Pakete neu markieren, mit Plausibilitätsprüfung für Dach und Tür.
+# Läuft alle 6 Stunden, solange auf "daten" Pakete liegen, die in "lehrer2-ergebnis" noch fehlen.
+# Von Hand mit probe=true: nur der Prüfsatz (daten: pruefsatz/pruefsatz-1.zip) -> Branch "lehrer2-probe" zum Vergleich.
+name: lehrer2
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: "nur Prüfsatz markieren"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "40 */6 * * *"
+permissions:
+  contents: write
+concurrency: lehrer2
+jobs:
+  neu:
+    runs-on: ubuntu-latest
+    outputs:
+      anzahl: ${{ steps.z.outputs.anzahl }}
+    steps:
+      - id: z
+        run: |
+          git init -q r && cd r && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "+refs/heads/daten:refs/remotes/origin/daten"
+          git fetch -q --depth=1 origin "+refs/heads/lehrer2-ergebnis:refs/remotes/origin/lehrer-ergebnis" || true
+          git ls-tree -r --name-only refs/remotes/origin/daten pakete | sed -n 's#^pakete/##p' | grep '\.zip$' | sort -u > alle.txt
+          (git ls-tree -r --name-only refs/remotes/origin/lehrer-ergebnis 2>/dev/null || true) | sed -n 's#.*/lehrer-\(paket-[^/]*\.zip\)$#\1#p' | sort -u > fertig.txt
+          n=$(comm -23 alle.txt fertig.txt | wc -l)
+          [ "${{ inputs.probe }}" = "true" ] && n=1
+          echo "neue Pakete: $(comm -23 alle.txt fertig.txt | tr '\n' ' ')"; echo "anzahl=$n" >> "$GITHUB_OUTPUT"
+  markieren:
+    needs: neu
+    if: needs.neu.outputs.anzahl != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      TEILE: 12
+      TEIL: ${{ matrix.teil }}
+      LEHRER_V: "2"
+      TEIL_FOTOS: ${{ inputs.probe && '1' || '0' }}
+      ZIEL: ${{ inputs.probe && 'lehrer2-probe' || 'lehrer2-ergebnis' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pakete holen
+        run: |
+          mkdir -p aus; exec > >(tee -a aus/protokoll.txt) 2>&1
+          git fetch -q --depth=1 origin "+refs/heads/daten:refs/remotes/origin/daten"
+          git fetch -q --depth=1 origin "+refs/heads/$ZIEL:refs/remotes/origin/ziel" || true
+          (git ls-tree -r --name-only refs/remotes/origin/ziel 2>/dev/null || true) | sed -n 's#.*/lehrer-\(paket-[^/]*\.zip\)$#\1#p' | sort -u > fertig.txt
+          if [ "$ZIEL" = "lehrer2-probe" ]; then : > fertig.txt; mkdir -p eingang/pakete && git show refs/remotes/origin/daten:pruefsatz/pruefsatz-1.zip > eingang/pakete/paket-pruef.zip
+          else mkdir -p eingang && git archive refs/remotes/origin/daten pakete | tar -x -C eingang; fi
+          ls -la eingang/pakete
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-gdino-base-sam-large-1
+      - name: Python-Pakete
+        run: |
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          pip install -q transformers==4.57.1 pillow numpy
+      - name: Markieren
+        run: |
+          set -o pipefail
+          mkdir -p aus
+          FERTIG=fertig.txt python ml/lehrer/lehrer.py ml/lehrer/auftrag.json eingang/pakete aus 2>&1 | tee -a aus/protokoll.txt
+      - name: Ergebnis hochladen
+        if: always()
+        run: |
+          L="$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}-teil$TEIL"
+          git config user.name "Hausprobe Lehrer"; git config user.email "lehrer@hausprobe.local"
+          mkdir -p aus; echo "${{ job.status }}" > aus/status.txt
+          if git fetch -q origin "+refs/heads/$ZIEL:refs/remotes/origin/ziel"; then git switch -q -c erg refs/remotes/origin/ziel; else git switch -q --orphan erg; git rm -rqf . || true; fi
+          mkdir -p "ergebnis/$L" && cp -r aus/. "ergebnis/$L/" 2>/dev/null || true
+          git add ergebnis && git commit -qm "Lehrer2 $L"
+          for t in 1 2 3 4 5 6 7 8; do git push -q origin HEAD:$ZIEL && break; sleep $((t*7)); git fetch -q origin "+refs/heads/$ZIEL:refs/remotes/origin/ziel" && git rebase -q refs/remotes/origin/ziel; done

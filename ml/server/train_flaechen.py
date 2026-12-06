@@ -41,6 +41,9 @@ def pruef(i):return SPLIT.get(i)=='korrigiert' or zlib.crc32(i.encode())%5==0
 mly=[i for i in ids if quelle(i)=='Mapillary'];rest=[i for i in ids if quelle(i)!='Mapillary']
 nv=max(20,len(rest)//10)
 va=[i for i in mly if pruef(i)]+rest[:nv];tr=rest[nv:]+[i for i in mly if not pruef(i)]*int(os.environ.get('MLY_X','3'))   # Mapillary im Training mehrfach, weil es genau unsere Fotos sind
+# Handkorrigierter Prüfsatz (pruefsatz_prep.py): nie im Training, eigener Maßstab
+PR=sorted(f[:-4] for f in os.listdir(W+'/pruef/labels')) if os.path.isdir(W+'/pruef/labels') else [];PR=[i for i in PR if i in set(ids)];PRS=set(PR)
+tr=[i for i in tr if i not in PRS]
 print('Training',len(tr),'Prüfung',len(va),flush=True)
 def label(i):  # gestreckt auf das Gitter, wie der Encoder das Bild sieht
     return np.array(Image.open(f'{W}/labels/{i}.png').resize((R,R),Image.NEAREST),dtype=np.uint8)
@@ -160,6 +163,14 @@ def iou(model,data):
                 for k in range(1,NC):I[k]+=((p[j]==k)&(g==k)).sum();U[k]+=((p[j]==k)|(g==k)).sum()
     model.train();return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
 def wertung(r):return r['Dach']+r['Wand']+.5*(r['Fenster']+r['Tür'])
+PLAB={i:np.array(Image.open(f'{W}/pruef/labels/{i}.png').resize((R,R),Image.NEAREST),dtype=np.uint8) for i in PR}
+def iou_pr(model):  # gegen die Handkorrektur, Dachvorsprung/Rinne (255) zählen nicht
+    I=np.zeros(NC);U=np.zeros(NC)
+    with torch.no_grad():
+        for i in PR:
+            p=model(feat(i)[None].to(DEV)).argmax(1)[0].cpu().numpy();g=PLAB[i];v=g!=255
+            for k in range(1,NC):I[k]+=((p==k)&(g==k)&v).sum();U[k]+=(((p==k)|(g==k))&v).sum()
+    return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
 vam=[i for i in va if quelle(i)=='Mapillary'] or va
 
 BUDGET=60*float(os.environ.get('MAX_MIN','120'));T_ALL=time.time();log=[];best_all=None
@@ -203,6 +214,7 @@ for name in ('COCO','CMP','Mapillary'):
     if sel:r=iou(model,sel);log.append(f'IoU nur {name} ({len(sel)} Fotos): {r}');print(log[-1],flush=True)
 HF=[i for i in va if quelle(i)=='Mapillary' and gross(i)]
 if HF:log.append(f'IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, {len(HF)} Fotos): {iou(model,HF)}');print(log[-1],flush=True)
+if PR:model.eval();log.append(f'IoU Prüfsatz (handkorrigiert, {len(PR)} Fotos): {iou_pr(model)}');print(log[-1],flush=True)
 # Wie in der App mit Kacheln: ganzes Foto + 2×2 Ausschnitte gemischt, gemessen auf 256 Bildpunkten gegen die Original-Markierung.
 def iou_fein(run,data,kach):
     I=np.zeros(NC);U=np.zeros(NC)
@@ -244,6 +256,7 @@ if os.path.exists(M+'/hausprobe_flaechen_alt.onnx'):
             if seen is not None:log.append(f'IoU neues Modell auf denselben {len(sel)} Fotos: {iou(model,sel)}')
     sel=[i for i in HF if seen is None or i not in seen]
     if sel:log.append(f'IoU bisheriges Modell, Hausfotos ({len(sel)} Fotos): {iou(Alt(),sel)}');log.append(f'IoU neues Modell, dieselben Hausfotos: {iou(model,sel)}')
+    if PR:log.append(f'IoU bisheriges Modell, Prüfsatz ({len(PR)} Fotos): {iou_pr(Alt())}')
     def run_alt(e):return alt.run(None,{'image_embeddings':e.cpu().numpy()})[0]
     for nm,sel in (('Mapillary',FEIN),('Hausfotos',[i for i in FEIN if gross(i)])):
         sel=[i for i in sel if seen is None or i not in seen]
