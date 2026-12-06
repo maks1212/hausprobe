@@ -1,0 +1,40 @@
+{
+ "fotos": 400,
+ "pakete": [
+  {
+   "paket": "paket-087.zip",
+   "fotos": 50
+  },
+  {
+   "paket": "paket-110.zip",
+   "fotos": 49
+  },
+  {
+   "paket": "paket-127.zip",
+   "fotos": 49
+  },
+  {
+   "paket": "paket-143.zip",
+   "fotos": 50
+  },
+  {
+   "paket": "paket-158.zip",
+   "fotos": 49
+  },
+  {
+   "paket": "paket-171.zip",
+   "fotos": 50
+  },
+  {
+   "paket": "paket-183.zip",
+   "fotos": 48
+  },
+  {
+   "paket": "paket-195.zip",
+   "fotos": 49
+  }
+ ],
+ "minuten": 203.8,
+ "dino": "IDEA-Research/grounding-dino-base",
+ "sam": "facebook/sam-vit-large"
+}
