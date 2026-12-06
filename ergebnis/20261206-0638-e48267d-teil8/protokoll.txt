@@ -1,0 +1,15 @@
+fatal: couldn't find remote ref refs/heads/lehrer2-probe
+total 8984
+drwxr-xr-x 2 runner runner    4096 Dec  6 06:32 .
+drwxr-xr-x 3 runner runner    4096 Dec  6 06:32 ..
+-rw-r--r-- 1 runner runner 9188667 Dec  6 06:32 paket-pruef.zip
+Modelle geladen in 2 s
+Pakete: ['paket-pruef.zip']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:93: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+1 mly2760305204230016 55.3 s {'roof': 0.041, 'wall': 0.314, 'window': 0.068, 'door': 0.018}
+2 mly964167554356172 56.4 s {'roof': 0.089, 'wall': 0.241, 'window': 0.053, 'door': 0.01}
+3 mly586909584128340 55.6 s {'roof': 0.025, 'wall': 0.255, 'window': 0.055, 'door': 0.018}
+4 mly1133282441994891 56.7 s {'roof': 0.06, 'wall': 0.217, 'window': 0.022, 'door': 0.01}
+5 mly475554840527368 57.9 s {'roof': 0.031, 'wall': 0.232, 'window': 0.025, 'door': 0.032}
+FERTIG 5 Fotos in 4.7 min
