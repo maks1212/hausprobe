@@ -87,7 +87,7 @@ echo "== $(date '+%F %T') Verbunden nach $(( ($(date +%s)-T0)/60 )) min, Trainin
 
 T1=$(date +%s)
 # Einstellungen für das Training an die Grafikkarte weiterreichen (z. B. VARIANTEN für Versuche mit größeren Modellen).
-PASS=""; for v in VARIANTEN MAX_MIN EPOCHS MLY_X SKRIPT ZWEIG; do [ -n "${!v:-}" ] && PASS="$PASS $v=$(printf '%q' "${!v}")"; done
+PASS=""; for v in VARIANTEN MAX_MIN EPOCHS MLY_X SKRIPT ZWEIG LEHRER_BRANCH; do [ -n "${!v:-}" ] && PASS="$PASS $v=$(printf '%q' "${!v}")"; done
 [ -n "$PASS" ] && echo "Einstellungen:$PASS"
 timeout "$((MAXH*3600))" ssh "${SSHO[@]}" -p "$PORT" "root@$IP" \
   "rm -rf /root/hp && git clone -q --depth 1 https://github.com/maks1212/hausprobe.git /root/hp && MAXH=$MAXH$PASS bash /root/hp/ml/server/pod_train.sh" </dev/null

@@ -159,8 +159,8 @@ def iou(model,data):
         for s in range(0,len(data),8):
             b=data[s:s+8];p=model(batch(b)).argmax(1).cpu().numpy()
             for j,i in enumerate(b):
-                g=LAB[i]
-                for k in range(1,NC):I[k]+=((p[j]==k)&(g==k)).sum();U[k]+=((p[j]==k)|(g==k)).sum()
+                g=LAB[i];v=g!=255
+                for k in range(1,NC):I[k]+=((p[j]==k)&(g==k)&v).sum();U[k]+=(((p[j]==k)|(g==k))&v).sum()
     model.train();return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
 def wertung(r):return r['Dach']+r['Wand']+.5*(r['Fenster']+r['Tür'])
 PLAB={i:np.array(Image.open(f'{W}/pruef/labels/{i}.png').resize((R,R),Image.NEAREST),dtype=np.uint8) for i in PR}
@@ -186,9 +186,9 @@ for vn,v in enumerate(VAR):
         for s in range(0,len(trv),bs):
             b=[i+'_f' if v['flip'] and random.random()<.5 and i+'_f' in LAB else i for i in trv[s:s+bs]]
             e=F.dropout2d(batch(b),v['drop']/100);y=torch.from_numpy(np.stack([LAB[i] for i in b]).astype(np.int64)).to(DEV)
-            o=model(e);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
+            o=model(e);vm=(y!=255).unsqueeze(1).float();p=torch.softmax(o,1)*vm;oh=F.one_hot(y.clamp(max=NC-1)*(y!=255),NC).permute(0,3,1,2).float()*vm   # 255 = unbekannt (Lehrer 2), zählt nicht
             dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
-            loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
+            loss=F.cross_entropy(o,y,weight=wt,ignore_index=255)+dice[:,1:].mean()
             opt.zero_grad();loss.backward();opt.step();sched.step();tot+=loss.item()*len(b)
             if ep==0 and s//bs%500==0:print(f'  Schritt {s//bs}/{math.ceil(len(trv)/bs)} nach {round(time.time()-t0)} s',flush=True)
         msg=f'Durchgang {ep+1}/{E} Verlust {tot/len(trv):.3f} {round((time.time()-t0)/60)} min'
@@ -230,8 +230,8 @@ def iou_fein(run,data,kach):
                 wt_=np.outer(np.hanning(Y1-Y0+2)[1:-1],np.hanning(X1-X0+2)[1:-1]).astype(np.float32)+1e-3
                 acc[:,Y0:Y1,X0:X1]+=up(run(feat(kid)[None])[0],X1-X0,Y1-Y0)*wt_;cnt[Y0:Y1,X0:X1]+=wt_
             p=.5*p+.5*acc/np.maximum(cnt,1e-6)
-        l=p.argmax(0)
-        for k in range(1,NC):I[k]+=((l==k)&(g==k)).sum();U[k]+=((l==k)|(g==k)).sum()
+        l=p.argmax(0);v=g!=255
+        for k in range(1,NC):I[k]+=((l==k)&(g==k)&v).sum();U[k]+=(((l==k)|(g==k))&v).sum()
     return {NAMES[k]:round(float(I[k]/max(1,U[k])),3) for k in range(1,NC)}
 def run_new(e):
     with torch.no_grad():return torch.softmax(model(e.to(DEV)),1).cpu().numpy()

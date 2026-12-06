@@ -109,9 +109,9 @@ while ep<E:
         with torch.autocast('cuda',dtype=torch.bfloat16,enabled=AMP):
             with torch.no_grad():x=trunk.shared(to_img(xs))
             o=br(x).float()
-        y=y.to(DEV);p=torch.softmax(o,1);oh=F.one_hot(y,NC).permute(0,3,1,2).float()
+        y=y.to(DEV);vm=(y!=255).unsqueeze(1).float();p=torch.softmax(o,1)*vm;oh=F.one_hot(y.clamp(max=NC-1)*(y!=255),NC).permute(0,3,1,2).float()*vm   # 255 = unbekannt
         dice=1-(2*(p*oh).sum((2,3))+1)/((p+oh).sum((2,3))+1)
-        loss=F.cross_entropy(o,y,weight=wt)+dice[:,1:].mean()
+        loss=F.cross_entropy(o,y,weight=wt,ignore_index=255)+dice[:,1:].mean()
         opt.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(br.parameters(),1.0);opt.step();step+=1;tot+=loss.item();n+=1
         if step==200:   # Zeit je Schritt messen und Durchgänge ans Budget anpassen
             dt=(time.time()-t_train)/200;rest=BUDGET-(time.time()-T0)-600;fit=int(rest/(dt*steps_ep*1.08))
