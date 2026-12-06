@@ -27,3 +27,8 @@
 2026-12-06 20:01:09 Lehrer-2-Pakete: 149
 2026-12-06 20:31:10 Lehrer-2-Pakete: 149
 2026-12-06 21:01:31 Lehrer-2-Pakete: 171
+2026-12-06 21:31:41 Lehrer-2-Pakete: 198
+b6d7d82 Autopilot: Prüfsatz und Lehrer 2 beschrieben
+== 2026-12-06 21:31:42 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod o6mu2c9cibdk4v, 0.89 $/h
+21:31:46 Status RUNNING 
