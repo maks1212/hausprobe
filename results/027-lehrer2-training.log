@@ -165,3 +165,7 @@ Training 22771 Prüfung 1894
 Anteile {'sonstiges': 0.741, 'Dach': 0.014, 'Wand': 0.199, 'Fenster': 0.036, 'Tür': 0.01} Gewichte [0.21, 1.54, 0.41, 0.98, 1.85]
 Gespiegelte Merkmale 0/8239 nach 0 s
 Gespiegelte Merkmale 500/8239 nach 16 s
+Gespiegelte Merkmale 1000/8239 nach 32 s
+Gespiegelte Merkmale 1500/8239 nach 47 s
+Gespiegelte Merkmale 2000/8239 nach 61 s
+Gespiegelte Merkmale 2500/8239 nach 86 s
