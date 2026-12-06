@@ -1,0 +1,14 @@
+total 8984
+drwxr-xr-x 2 runner runner    4096 Dec  6 06:43 .
+drwxr-xr-x 3 runner runner    4096 Dec  6 06:43 ..
+-rw-r--r-- 1 runner runner 9188667 Dec  6 06:43 paket-pruef.zip
+Modelle geladen in 1 s
+Pakete: ['paket-pruef.zip']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:93: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+1 mly779834827519268 50.8 s {'roof': 0.016, 'wall': 0.355, 'window': 0.089, 'door': 0.024}
+2 mly567326351324595 52.9 s {'roof': 0.014, 'wall': 0.317, 'window': 0.074, 'door': 0.013}
+3 mly757932954906785 50.1 s {'roof': 0.025, 'wall': 0.238, 'window': 0.097, 'door': 0.0}
+4 mly1304558306607122 51.6 s {'roof': 0.02, 'wall': 0.227, 'window': 0.06, 'door': 0.002}
+5 mly1033914251186016 48.8 s {'roof': 0.036, 'wall': 0.376, 'window': 0.035, 'door': 0.002}
+FERTIG 5 Fotos in 4.3 min
