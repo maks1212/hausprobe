@@ -1,0 +1,610 @@
+total 1504864
+drwxr-xr-x 2 runner runner    12288 Dec  6 06:23 .
+drwxr-xr-x 3 runner runner     4096 Dec  6 15:58 ..
+-rw-r--r-- 1 runner runner  7854129 Dec  6 06:23 paket-001.zip
+-rw-r--r-- 1 runner runner  2093915 Dec  6 06:23 paket-002.zip
+-rw-r--r-- 1 runner runner  8752695 Dec  6 06:23 paket-003.zip
+-rw-r--r-- 1 runner runner  5503466 Dec  6 06:23 paket-004.zip
+-rw-r--r-- 1 runner runner  8687537 Dec  6 06:23 paket-005.zip
+-rw-r--r-- 1 runner runner  1503158 Dec  6 06:23 paket-006.zip
+-rw-r--r-- 1 runner runner  9153358 Dec  6 06:23 paket-007.zip
+-rw-r--r-- 1 runner runner  9246963 Dec  6 06:23 paket-008.zip
+-rw-r--r-- 1 runner runner  9226568 Dec  6 06:23 paket-009.zip
+-rw-r--r-- 1 runner runner  8582962 Dec  6 06:23 paket-010.zip
+-rw-r--r-- 1 runner runner  9579903 Dec  6 06:23 paket-011.zip
+-rw-r--r-- 1 runner runner 10899065 Dec  6 06:23 paket-012.zip
+-rw-r--r-- 1 runner runner  9290323 Dec  6 06:23 paket-013.zip
+-rw-r--r-- 1 runner runner  9353833 Dec  6 06:23 paket-014.zip
+-rw-r--r-- 1 runner runner 10082385 Dec  6 06:23 paket-015.zip
+-rw-r--r-- 1 runner runner  9166190 Dec  6 06:23 paket-016.zip
+-rw-r--r-- 1 runner runner  9229476 Dec  6 06:23 paket-017.zip
+-rw-r--r-- 1 runner runner 10489695 Dec  6 06:23 paket-018.zip
+-rw-r--r-- 1 runner runner  8105534 Dec  6 06:23 paket-019.zip
+-rw-r--r-- 1 runner runner  8506051 Dec  6 06:23 paket-020.zip
+-rw-r--r-- 1 runner runner  8450365 Dec  6 06:23 paket-021.zip
+-rw-r--r-- 1 runner runner  7795716 Dec  6 06:23 paket-022.zip
+-rw-r--r-- 1 runner runner  8780223 Dec  6 06:23 paket-023.zip
+-rw-r--r-- 1 runner runner  7677299 Dec  6 06:23 paket-024.zip
+-rw-r--r-- 1 runner runner  8451498 Dec  6 06:23 paket-025.zip
+-rw-r--r-- 1 runner runner  8990091 Dec  6 06:23 paket-026.zip
+-rw-r--r-- 1 runner runner  8678566 Dec  6 06:23 paket-027.zip
+-rw-r--r-- 1 runner runner  8602168 Dec  6 06:23 paket-028.zip
+-rw-r--r-- 1 runner runner  8541650 Dec  6 06:23 paket-029.zip
+-rw-r--r-- 1 runner runner  7708417 Dec  6 06:23 paket-030.zip
+-rw-r--r-- 1 runner runner  8558879 Dec  6 06:23 paket-031.zip
+-rw-r--r-- 1 runner runner  8414865 Dec  6 06:23 paket-032.zip
+-rw-r--r-- 1 runner runner  7470850 Dec  6 06:23 paket-033.zip
+-rw-r--r-- 1 runner runner  7140959 Dec  6 06:23 paket-034.zip
+-rw-r--r-- 1 runner runner  7668528 Dec  6 06:23 paket-035.zip
+-rw-r--r-- 1 runner runner  7034848 Dec  6 06:23 paket-036.zip
+-rw-r--r-- 1 runner runner  6655581 Dec  6 06:23 paket-037.zip
+-rw-r--r-- 1 runner runner  8035000 Dec  6 06:23 paket-038.zip
+-rw-r--r-- 1 runner runner  7942728 Dec  6 06:23 paket-039.zip
+-rw-r--r-- 1 runner runner  7522618 Dec  6 06:23 paket-040.zip
+-rw-r--r-- 1 runner runner  7299185 Dec  6 06:23 paket-041.zip
+-rw-r--r-- 1 runner runner  7298891 Dec  6 06:23 paket-042.zip
+-rw-r--r-- 1 runner runner  7288380 Dec  6 06:23 paket-043.zip
+-rw-r--r-- 1 runner runner  7760022 Dec  6 06:23 paket-044.zip
+-rw-r--r-- 1 runner runner  7013785 Dec  6 06:23 paket-045.zip
+-rw-r--r-- 1 runner runner  7383511 Dec  6 06:23 paket-046.zip
+-rw-r--r-- 1 runner runner  7741300 Dec  6 06:23 paket-047.zip
+-rw-r--r-- 1 runner runner  7122137 Dec  6 06:23 paket-048.zip
+-rw-r--r-- 1 runner runner  7093829 Dec  6 06:23 paket-049.zip
+-rw-r--r-- 1 runner runner  7153268 Dec  6 06:23 paket-050.zip
+-rw-r--r-- 1 runner runner  7365043 Dec  6 06:23 paket-051.zip
+-rw-r--r-- 1 runner runner  6906140 Dec  6 06:23 paket-052.zip
+-rw-r--r-- 1 runner runner  7533132 Dec  6 06:23 paket-053.zip
+-rw-r--r-- 1 runner runner  7937696 Dec  6 06:23 paket-054.zip
+-rw-r--r-- 1 runner runner  7996550 Dec  6 06:23 paket-055.zip
+-rw-r--r-- 1 runner runner  8047570 Dec  6 06:23 paket-056.zip
+-rw-r--r-- 1 runner runner  7538702 Dec  6 06:23 paket-057.zip
+-rw-r--r-- 1 runner runner  7287725 Dec  6 06:23 paket-058.zip
+-rw-r--r-- 1 runner runner  7322470 Dec  6 06:23 paket-059.zip
+-rw-r--r-- 1 runner runner  7260524 Dec  6 06:23 paket-060.zip
+-rw-r--r-- 1 runner runner  7377570 Dec  6 06:23 paket-061.zip
+-rw-r--r-- 1 runner runner  7099209 Dec  6 06:23 paket-062.zip
+-rw-r--r-- 1 runner runner  7793313 Dec  6 06:23 paket-063.zip
+-rw-r--r-- 1 runner runner  7928928 Dec  6 06:23 paket-064.zip
+-rw-r--r-- 1 runner runner  7919930 Dec  6 06:23 paket-065.zip
+-rw-r--r-- 1 runner runner  7385739 Dec  6 06:23 paket-066.zip
+-rw-r--r-- 1 runner runner  6957287 Dec  6 06:23 paket-067.zip
+-rw-r--r-- 1 runner runner  8048547 Dec  6 06:23 paket-068.zip
+-rw-r--r-- 1 runner runner  7722777 Dec  6 06:23 paket-069.zip
+-rw-r--r-- 1 runner runner  7672980 Dec  6 06:23 paket-070.zip
+-rw-r--r-- 1 runner runner  7960396 Dec  6 06:23 paket-071.zip
+-rw-r--r-- 1 runner runner  7990574 Dec  6 06:23 paket-072.zip
+-rw-r--r-- 1 runner runner  7218343 Dec  6 06:23 paket-073.zip
+-rw-r--r-- 1 runner runner  7013391 Dec  6 06:23 paket-074.zip
+-rw-r--r-- 1 runner runner  7739499 Dec  6 06:23 paket-075.zip
+-rw-r--r-- 1 runner runner  7579240 Dec  6 06:23 paket-076.zip
+-rw-r--r-- 1 runner runner  7457624 Dec  6 06:23 paket-077.zip
+-rw-r--r-- 1 runner runner  7988007 Dec  6 06:23 paket-078.zip
+-rw-r--r-- 1 runner runner  7673674 Dec  6 06:23 paket-079.zip
+-rw-r--r-- 1 runner runner  7579687 Dec  6 06:23 paket-080.zip
+-rw-r--r-- 1 runner runner  7393614 Dec  6 06:23 paket-081.zip
+-rw-r--r-- 1 runner runner  7404140 Dec  6 06:23 paket-082.zip
+-rw-r--r-- 1 runner runner  7431522 Dec  6 06:23 paket-083.zip
+-rw-r--r-- 1 runner runner  7955221 Dec  6 06:23 paket-084.zip
+-rw-r--r-- 1 runner runner  7311021 Dec  6 06:23 paket-085.zip
+-rw-r--r-- 1 runner runner  7311535 Dec  6 06:23 paket-086.zip
+-rw-r--r-- 1 runner runner  7368883 Dec  6 06:23 paket-087.zip
+-rw-r--r-- 1 runner runner  7163525 Dec  6 06:23 paket-088.zip
+-rw-r--r-- 1 runner runner  7064808 Dec  6 06:23 paket-089.zip
+-rw-r--r-- 1 runner runner  7086944 Dec  6 06:23 paket-090.zip
+-rw-r--r-- 1 runner runner  6793083 Dec  6 06:23 paket-091.zip
+-rw-r--r-- 1 runner runner  7783546 Dec  6 06:23 paket-092.zip
+-rw-r--r-- 1 runner runner  7081930 Dec  6 06:23 paket-093.zip
+-rw-r--r-- 1 runner runner  6522591 Dec  6 06:23 paket-094.zip
+-rw-r--r-- 1 runner runner  7093301 Dec  6 06:23 paket-095.zip
+-rw-r--r-- 1 runner runner  7941652 Dec  6 06:23 paket-096.zip
+-rw-r--r-- 1 runner runner  6876464 Dec  6 06:23 paket-097.zip
+-rw-r--r-- 1 runner runner  7683985 Dec  6 06:23 paket-098.zip
+-rw-r--r-- 1 runner runner  7615114 Dec  6 06:23 paket-099.zip
+-rw-r--r-- 1 runner runner  7890787 Dec  6 06:23 paket-100.zip
+-rw-r--r-- 1 runner runner  7733648 Dec  6 06:23 paket-101.zip
+-rw-r--r-- 1 runner runner  7882956 Dec  6 06:23 paket-102.zip
+-rw-r--r-- 1 runner runner  7423639 Dec  6 06:23 paket-103.zip
+-rw-r--r-- 1 runner runner  7164457 Dec  6 06:23 paket-104.zip
+-rw-r--r-- 1 runner runner  7443136 Dec  6 06:23 paket-105.zip
+-rw-r--r-- 1 runner runner  7908761 Dec  6 06:23 paket-106.zip
+-rw-r--r-- 1 runner runner  7289523 Dec  6 06:23 paket-107.zip
+-rw-r--r-- 1 runner runner  7086845 Dec  6 06:23 paket-108.zip
+-rw-r--r-- 1 runner runner  7391889 Dec  6 06:23 paket-109.zip
+-rw-r--r-- 1 runner runner  7833975 Dec  6 06:23 paket-110.zip
+-rw-r--r-- 1 runner runner  7573930 Dec  6 06:23 paket-111.zip
+-rw-r--r-- 1 runner runner  7324486 Dec  6 06:23 paket-112.zip
+-rw-r--r-- 1 runner runner  7872832 Dec  6 06:23 paket-113.zip
+-rw-r--r-- 1 runner runner  7641667 Dec  6 06:23 paket-114.zip
+-rw-r--r-- 1 runner runner  7301873 Dec  6 06:23 paket-115.zip
+-rw-r--r-- 1 runner runner  7338983 Dec  6 06:23 paket-116.zip
+-rw-r--r-- 1 runner runner  7560590 Dec  6 06:23 paket-117.zip
+-rw-r--r-- 1 runner runner  7567736 Dec  6 06:23 paket-118.zip
+-rw-r--r-- 1 runner runner  7584794 Dec  6 06:23 paket-119.zip
+-rw-r--r-- 1 runner runner  7158366 Dec  6 06:23 paket-120.zip
+-rw-r--r-- 1 runner runner  7181982 Dec  6 06:23 paket-121.zip
+-rw-r--r-- 1 runner runner  7561110 Dec  6 06:23 paket-122.zip
+-rw-r--r-- 1 runner runner  7466726 Dec  6 06:23 paket-123.zip
+-rw-r--r-- 1 runner runner  7326194 Dec  6 06:23 paket-124.zip
+-rw-r--r-- 1 runner runner  7344192 Dec  6 06:23 paket-125.zip
+-rw-r--r-- 1 runner runner  7641715 Dec  6 06:23 paket-126.zip
+-rw-r--r-- 1 runner runner  7702459 Dec  6 06:23 paket-127.zip
+-rw-r--r-- 1 runner runner  7947776 Dec  6 06:23 paket-128.zip
+-rw-r--r-- 1 runner runner  7557930 Dec  6 06:23 paket-129.zip
+-rw-r--r-- 1 runner runner  7769287 Dec  6 06:23 paket-130.zip
+-rw-r--r-- 1 runner runner  7004599 Dec  6 06:23 paket-131.zip
+-rw-r--r-- 1 runner runner  6960051 Dec  6 06:23 paket-132.zip
+-rw-r--r-- 1 runner runner  8076760 Dec  6 06:23 paket-133.zip
+-rw-r--r-- 1 runner runner  6995988 Dec  6 06:23 paket-134.zip
+-rw-r--r-- 1 runner runner  7176544 Dec  6 06:23 paket-135.zip
+-rw-r--r-- 1 runner runner  7780978 Dec  6 06:23 paket-136.zip
+-rw-r--r-- 1 runner runner  7618189 Dec  6 06:23 paket-137.zip
+-rw-r--r-- 1 runner runner  7723648 Dec  6 06:23 paket-138.zip
+-rw-r--r-- 1 runner runner  7931409 Dec  6 06:23 paket-139.zip
+-rw-r--r-- 1 runner runner  7248585 Dec  6 06:23 paket-140.zip
+-rw-r--r-- 1 runner runner  7143072 Dec  6 06:23 paket-141.zip
+-rw-r--r-- 1 runner runner  7598095 Dec  6 06:23 paket-142.zip
+-rw-r--r-- 1 runner runner  7170626 Dec  6 06:23 paket-143.zip
+-rw-r--r-- 1 runner runner  7497853 Dec  6 06:23 paket-144.zip
+-rw-r--r-- 1 runner runner  7426278 Dec  6 06:23 paket-145.zip
+-rw-r--r-- 1 runner runner  7984707 Dec  6 06:23 paket-146.zip
+-rw-r--r-- 1 runner runner  7305719 Dec  6 06:23 paket-147.zip
+-rw-r--r-- 1 runner runner  7513208 Dec  6 06:23 paket-148.zip
+-rw-r--r-- 1 runner runner  7511376 Dec  6 06:23 paket-149.zip
+-rw-r--r-- 1 runner runner  7664336 Dec  6 06:23 paket-150.zip
+-rw-r--r-- 1 runner runner  7493572 Dec  6 06:23 paket-151.zip
+-rw-r--r-- 1 runner runner  7840531 Dec  6 06:23 paket-152.zip
+-rw-r--r-- 1 runner runner  7744425 Dec  6 06:23 paket-153.zip
+-rw-r--r-- 1 runner runner  7680588 Dec  6 06:23 paket-154.zip
+-rw-r--r-- 1 runner runner  7481286 Dec  6 06:23 paket-155.zip
+-rw-r--r-- 1 runner runner  7564988 Dec  6 06:23 paket-156.zip
+-rw-r--r-- 1 runner runner  7407530 Dec  6 06:23 paket-157.zip
+-rw-r--r-- 1 runner runner  7869284 Dec  6 06:23 paket-158.zip
+-rw-r--r-- 1 runner runner  7726933 Dec  6 06:23 paket-159.zip
+-rw-r--r-- 1 runner runner  7347436 Dec  6 06:23 paket-160.zip
+-rw-r--r-- 1 runner runner  7274323 Dec  6 06:23 paket-161.zip
+-rw-r--r-- 1 runner runner  7734133 Dec  6 06:23 paket-162.zip
+-rw-r--r-- 1 runner runner  7402508 Dec  6 06:23 paket-163.zip
+-rw-r--r-- 1 runner runner  7461700 Dec  6 06:23 paket-164.zip
+-rw-r--r-- 1 runner runner  7578296 Dec  6 06:23 paket-165.zip
+-rw-r--r-- 1 runner runner  7263978 Dec  6 06:23 paket-166.zip
+-rw-r--r-- 1 runner runner  7415310 Dec  6 06:23 paket-167.zip
+-rw-r--r-- 1 runner runner  7066933 Dec  6 06:23 paket-168.zip
+-rw-r--r-- 1 runner runner  7463021 Dec  6 06:23 paket-169.zip
+-rw-r--r-- 1 runner runner  7887473 Dec  6 06:23 paket-170.zip
+-rw-r--r-- 1 runner runner  7551703 Dec  6 06:23 paket-171.zip
+-rw-r--r-- 1 runner runner  7658167 Dec  6 06:23 paket-172.zip
+-rw-r--r-- 1 runner runner  7030217 Dec  6 06:23 paket-173.zip
+-rw-r--r-- 1 runner runner  7565098 Dec  6 06:23 paket-174.zip
+-rw-r--r-- 1 runner runner  7775469 Dec  6 06:23 paket-175.zip
+-rw-r--r-- 1 runner runner  7404460 Dec  6 06:23 paket-176.zip
+-rw-r--r-- 1 runner runner  7490915 Dec  6 06:23 paket-177.zip
+-rw-r--r-- 1 runner runner  8266246 Dec  6 06:23 paket-178.zip
+-rw-r--r-- 1 runner runner  7366893 Dec  6 06:23 paket-179.zip
+-rw-r--r-- 1 runner runner  7414733 Dec  6 06:23 paket-180.zip
+-rw-r--r-- 1 runner runner  7955404 Dec  6 06:23 paket-181.zip
+-rw-r--r-- 1 runner runner  6762020 Dec  6 06:23 paket-182.zip
+-rw-r--r-- 1 runner runner  7420381 Dec  6 06:23 paket-183.zip
+-rw-r--r-- 1 runner runner  7255853 Dec  6 06:23 paket-184.zip
+-rw-r--r-- 1 runner runner  7701992 Dec  6 06:23 paket-185.zip
+-rw-r--r-- 1 runner runner  7909628 Dec  6 06:23 paket-186.zip
+-rw-r--r-- 1 runner runner  7745867 Dec  6 06:23 paket-187.zip
+-rw-r--r-- 1 runner runner  7555729 Dec  6 06:23 paket-188.zip
+-rw-r--r-- 1 runner runner  6903107 Dec  6 06:23 paket-189.zip
+-rw-r--r-- 1 runner runner  7664746 Dec  6 06:23 paket-190.zip
+-rw-r--r-- 1 runner runner  7441089 Dec  6 06:23 paket-191.zip
+-rw-r--r-- 1 runner runner  7496910 Dec  6 06:23 paket-192.zip
+-rw-r--r-- 1 runner runner  7818313 Dec  6 06:23 paket-193.zip
+-rw-r--r-- 1 runner runner  7583326 Dec  6 06:23 paket-194.zip
+-rw-r--r-- 1 runner runner  7853964 Dec  6 06:23 paket-195.zip
+-rw-r--r-- 1 runner runner  7557129 Dec  6 06:23 paket-196.zip
+-rw-r--r-- 1 runner runner  8029310 Dec  6 06:23 paket-197.zip
+-rw-r--r-- 1 runner runner  7934146 Dec  6 06:23 paket-198.zip
+-rw-r--r-- 1 runner runner  7956926 Dec  6 06:23 paket-199.zip
+-rw-r--r-- 1 runner runner  7508581 Dec  6 06:23 paket-200.zip
+-rw-r--r-- 1 runner runner  6988279 Dec  6 06:23 paket-201.zip
+-rw-r--r-- 1 runner runner  7703410 Dec  6 06:23 paket-202.zip
+Modelle geladen in 1 s
+Pakete: ['paket-092.zip', 'paket-115.zip', 'paket-131.zip', 'paket-147.zip', 'paket-161.zip', 'paket-174.zip', 'paket-186.zip', 'paket-198.zip']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:93: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+1 mly5254816211255529 30.4 s {'roof': 0.0, 'wall': 0.09, 'window': 0.011, 'door': 0.006}
+2 mly229597168927160 29.2 s {'roof': 0.0, 'wall': 0.099, 'window': 0.013, 'door': 0.004}
+3 mly505927770756376 28.8 s {'roof': 0.015, 'wall': 0.112, 'window': 0.019, 'door': 0.005}
+4 mly924420180383646 31.3 s {'roof': 0.004, 'wall': 0.328, 'window': 0.026, 'door': 0.008}
+5 mly255388956365415 30.4 s {'roof': 0.0, 'wall': 0.373, 'window': 0.034, 'door': 0.034}
+6 mly1123907762253717 29.9 s {'roof': 0.0, 'wall': 0.232, 'window': 0.021, 'door': 0.0}
+7 mly2889856697940736 29.7 s {'roof': 0.006, 'wall': 0.366, 'window': 0.036, 'door': 0.008}
+8 mly1921192245018089 30.6 s {'roof': 0.014, 'wall': 0.118, 'window': 0.011, 'door': 0.004}
+9 mly1422190241782557 29.8 s {'roof': 0.0, 'wall': 0.107, 'window': 0.017, 'door': 0.0}
+10 mly826088306342757 30.7 s {'roof': 0.0, 'wall': 0.301, 'window': 0.043, 'door': 0.0}
+11 mly2657768497988176 30.1 s {'roof': 0.004, 'wall': 0.079, 'window': 0.089, 'door': 0.002}
+12 mly1122463898233776 30.6 s {'roof': 0.0, 'wall': 0.295, 'window': 0.043, 'door': 0.002}
+13 mly2827615694123255 30.7 s {'roof': 0.002, 'wall': 0.17, 'window': 0.032, 'door': 0.0}
+14 mly136547978420675 30.8 s {'roof': 0.074, 'wall': 0.137, 'window': 0.027, 'door': 0.004}
+15 mly1264461825832825 32.6 s {'roof': 0.0, 'wall': 0.188, 'window': 0.04, 'door': 0.0}
+16 mly214988753387998 31.0 s {'roof': 0.0, 'wall': 0.155, 'window': 0.039, 'door': 0.0}
+17 mly1246949803024944 30.0 s {'roof': 0.006, 'wall': 0.107, 'window': 0.028, 'door': 0.0}
+18 mly1041932780265489 30.5 s {'roof': 0.047, 'wall': 0.136, 'window': 0.03, 'door': 0.002}
+19 mly380909193076850 32.2 s {'roof': 0.02, 'wall': 0.19, 'window': 0.027, 'door': 0.0}
+20 mly1510746649687409 30.1 s {'roof': 0.0, 'wall': 0.147, 'window': 0.076, 'door': 0.0}
+21 mly471880810686607 29.9 s {'roof': 0.0, 'wall': 0.179, 'window': 0.006, 'door': 0.0}
+22 mly867943277130804 29.4 s {'roof': 0.0, 'wall': 0.162, 'window': 0.071, 'door': 0.044}
+23 mly1476032783136659 31.0 s {'roof': 0.015, 'wall': 0.161, 'window': 0.027, 'door': 0.006}
+24 mly206697687678541 28.8 s {'roof': 0.003, 'wall': 0.353, 'window': 0.013, 'door': 0.0}
+25 mly1086933090249801 31.0 s {'roof': 0.0, 'wall': 0.127, 'window': 0.064, 'door': 0.006}
+26 mly159090356130027 29.6 s {'roof': 0.002, 'wall': 0.109, 'window': 0.062, 'door': 0.0}
+27 mly2099694097281069 29.9 s {'roof': 0.0, 'wall': 0.209, 'window': 0.172, 'door': 0.0}
+28 mly2381668005323550 30.3 s {'roof': 0.0, 'wall': 0.212, 'window': 0.047, 'door': 0.002}
+29 mly1109932107281673 31.2 s {'roof': 0.011, 'wall': 0.092, 'window': 0.021, 'door': 0.031}
+30 mly1165173427279678 28.7 s {'roof': 0.0, 'wall': 0.248, 'window': 0.105, 'door': 0.016}
+31 mly3749897005246499 28.0 s {'roof': 0.215, 'wall': 0.373, 'window': 0.002, 'door': 0.0}
+32 mly286806226329261 30.1 s {'roof': 0.0, 'wall': 0.231, 'window': 0.058, 'door': 0.0}
+33 mly216826853299671 31.8 s {'roof': 0.0, 'wall': 0.209, 'window': 0.064, 'door': 0.026}
+34 mly903519127097703 30.0 s {'roof': 0.002, 'wall': 0.196, 'window': 0.03, 'door': 0.0}
+35 mly1724804975632085 28.9 s {'roof': 0.0, 'wall': 0.103, 'window': 0.013, 'door': 0.0}
+36 mly611965849761854 28.1 s {'roof': 0.003, 'wall': 0.152, 'window': 0.029, 'door': 0.01}
+37 mly271482338015112 29.1 s {'roof': 0.0, 'wall': 0.177, 'window': 0.004, 'door': 0.0}
+38 mly168074981893045 16.2 s kein Haus
+39 mly409061830066404 31.7 s {'roof': 0.005, 'wall': 0.141, 'window': 0.032, 'door': 0.021}
+40 mly608312531154320 28.8 s {'roof': 0.0, 'wall': 0.164, 'window': 0.083, 'door': 0.0}
+41 mly806404756747242 28.7 s {'roof': 0.0, 'wall': 0.322, 'window': 0.051, 'door': 0.014}
+42 mly302580808137636 28.4 s {'roof': 0.006, 'wall': 0.161, 'window': 0.004, 'door': 0.0}
+43 mly314348503562851 28.7 s {'roof': 0.033, 'wall': 0.117, 'window': 0.013, 'door': 0.029}
+44 mly2480872032101311 29.0 s {'roof': 0.011, 'wall': 0.102, 'window': 0.042, 'door': 0.003}
+45 mly476803320230708 29.5 s {'roof': 0.085, 'wall': 0.433, 'window': 0.134, 'door': 0.004}
+46 mly521667548858602 29.5 s {'roof': 0.009, 'wall': 0.184, 'window': 0.033, 'door': 0.0}
+47 mly495364871584088 29.8 s {'roof': 0.008, 'wall': 0.174, 'window': 0.027, 'door': 0.0}
+48 mly1284833873017974 30.8 s {'roof': 0.0, 'wall': 0.1, 'window': 0.008, 'door': 0.021}
+49 mly1716979062734130 25.8 s {'roof': 0.0, 'wall': 0.096, 'window': 0.011, 'door': 0.0}
+50 mly1121802752728131 29.9 s {'roof': 0.036, 'wall': 0.121, 'window': 0.05, 'door': 0.007}
+51 mly1222236346242168 31.9 s {'roof': 0.011, 'wall': 0.161, 'window': 0.053, 'door': 0.006}
+52 mly435926042479958 30.0 s {'roof': 0.001, 'wall': 0.273, 'window': 0.063, 'door': 0.004}
+53 mly482376819550666 29.4 s {'roof': 0.0, 'wall': 0.137, 'window': 0.034, 'door': 0.042}
+54 mly1074375996388974 28.8 s {'roof': 0.0, 'wall': 0.172, 'window': 0.033, 'door': 0.0}
+55 mly1429300124072640 30.0 s {'roof': 0.0, 'wall': 0.164, 'window': 0.032, 'door': 0.0}
+56 mly973085360187503 31.7 s {'roof': 0.018, 'wall': 0.373, 'window': 0.05, 'door': 0.03}
+57 mly1343471513909222 25.9 s {'roof': 0.0, 'wall': 0.157, 'window': 0.029, 'door': 0.008}
+58 mly976792179524795 29.0 s {'roof': 0.004, 'wall': 0.168, 'window': 0.01, 'door': 0.005}
+59 mly475554840527368 31.3 s {'roof': 0.029, 'wall': 0.244, 'window': 0.025, 'door': 0.017}
+60 mly527529848264080 29.8 s {'roof': 0.026, 'wall': 0.116, 'window': 0.011, 'door': 0.007}
+61 mly1712591412270065 29.9 s {'roof': 0.044, 'wall': 0.129, 'window': 0.01, 'door': 0.001}
+62 mly296807638765927 29.4 s {'roof': 0.0, 'wall': 0.441, 'window': 0.119, 'door': 0.014}
+63 mly1360848811867562 31.7 s {'roof': 0.004, 'wall': 0.195, 'window': 0.009, 'door': 0.0}
+64 mly312915147067416 29.9 s {'roof': 0.011, 'wall': 0.107, 'window': 0.007, 'door': 0.0}
+65 mly978645136213566 29.7 s {'roof': 0.024, 'wall': 0.151, 'window': 0.014, 'door': 0.0}
+66 mly313811573729107 28.0 s {'roof': 0.0, 'wall': 0.124, 'window': 0.03, 'door': 0.002}
+67 mly396649772731612 30.7 s {'roof': 0.003, 'wall': 0.197, 'window': 0.038, 'door': 0.0}
+68 mly220868676193204 30.6 s {'roof': 0.0, 'wall': 0.122, 'window': 0.045, 'door': 0.0}
+69 mly500266061174283 29.2 s {'roof': 0.002, 'wall': 0.158, 'window': 0.055, 'door': 0.049}
+70 mly1276805138001121 30.0 s {'roof': 0.004, 'wall': 0.133, 'window': 0.021, 'door': 0.002}
+71 mly210746750514032 28.0 s {'roof': 0.0, 'wall': 0.137, 'window': 0.018, 'door': 0.006}
+72 mly478213786777025 29.9 s {'roof': 0.0, 'wall': 0.5, 'window': 0.108, 'door': 0.013}
+73 mly297096345245318 29.6 s {'roof': 0.0, 'wall': 0.15, 'window': 0.038, 'door': 0.0}
+74 mly1357893735700939 32.5 s {'roof': 0.009, 'wall': 0.341, 'window': 0.084, 'door': 0.005}
+75 mly25222704934010024 29.5 s {'roof': 0.002, 'wall': 0.134, 'window': 0.013, 'door': 0.0}
+76 mly1047907120812153 30.3 s {'roof': 0.005, 'wall': 0.128, 'window': 0.053, 'door': 0.0}
+77 mly1789690605095158 28.2 s {'roof': 0.01, 'wall': 0.166, 'window': 0.028, 'door': 0.0}
+78 mly839595882119748 30.9 s {'roof': 0.0, 'wall': 0.176, 'window': 0.079, 'door': 0.037}
+79 mly1915609659181608 28.1 s {'roof': 0.014, 'wall': 0.059, 'window': 0.005, 'door': 0.0}
+80 mly190139632833404 28.3 s {'roof': 0.003, 'wall': 0.215, 'window': 0.036, 'door': 0.005}
+81 mly496938351737405 29.2 s {'roof': 0.0, 'wall': 0.107, 'window': 0.015, 'door': 0.0}
+82 mly542205390117022 28.1 s {'roof': 0.007, 'wall': 0.286, 'window': 0.048, 'door': 0.03}
+83 mly1103690913464264 29.4 s {'roof': 0.0, 'wall': 0.505, 'window': 0.038, 'door': 0.002}
+84 mly840302366567532 15.8 s kein Haus
+85 mly1275222461270744 27.8 s {'roof': 0.012, 'wall': 0.405, 'window': 0.012, 'door': 0.014}
+86 mly743625506619360 30.3 s {'roof': 0.009, 'wall': 0.328, 'window': 0.06, 'door': 0.0}
+87 mly1209775743328812 30.4 s {'roof': 0.005, 'wall': 0.254, 'window': 0.06, 'door': 0.005}
+88 mly908132096653766 29.9 s {'roof': 0.0, 'wall': 0.279, 'window': 0.104, 'door': 0.0}
+89 mly1672343863828271 25.9 s {'roof': 0.0, 'wall': 0.263, 'window': 0.034, 'door': 0.015}
+90 mly2023130907842758 30.3 s {'roof': 0.0, 'wall': 0.096, 'window': 0.018, 'door': 0.002}
+91 mly1610970309100759 29.6 s {'roof': 0.002, 'wall': 0.13, 'window': 0.008, 'door': 0.0}
+92 mly2072410983541248 28.9 s {'roof': 0.03, 'wall': 0.184, 'window': 0.062, 'door': 0.002}
+93 mly991993786984537 25.2 s {'roof': 0.0, 'wall': 0.517, 'window': 0.099, 'door': 0.048}
+94 mly4074917555962169 30.5 s {'roof': 0.025, 'wall': 0.14, 'window': 0.015, 'door': 0.0}
+95 mly4071606166230121 30.4 s {'roof': 0.0, 'wall': 0.0, 'window': 0.03, 'door': 0.0}
+96 mly1823418581984645 30.8 s {'roof': 0.01, 'wall': 0.251, 'window': 0.043, 'door': 0.016}
+97 mly417886500072821 32.8 s {'roof': 0.0, 'wall': 0.338, 'window': 0.045, 'door': 0.0}
+98 mly1446757562328558 29.6 s {'roof': 0.0, 'wall': 0.094, 'window': 0.012, 'door': 0.0}
+99 mly1443036746045960 31.9 s {'roof': 0.021, 'wall': 0.205, 'window': 0.033, 'door': 0.001}
+100 mly863519745308059 29.7 s {'roof': 0.003, 'wall': 0.111, 'window': 0.043, 'door': 0.008}
+101 mly503765323988692 30.0 s {'roof': 0.03, 'wall': 0.161, 'window': 0.01, 'door': 0.003}
+102 mly1781820702350937 30.1 s {'roof': 0.028, 'wall': 0.182, 'window': 0.127, 'door': 0.004}
+103 mly2037645504297178 31.8 s {'roof': 0.01, 'wall': 0.132, 'window': 0.032, 'door': 0.0}
+104 mly270761311426778 28.6 s {'roof': 0.0, 'wall': 0.333, 'window': 0.022, 'door': 0.073}
+105 mly518072977971259 28.7 s {'roof': 0.008, 'wall': 0.096, 'window': 0.005, 'door': 0.082}
+106 mly1143319219520371 29.2 s {'roof': 0.0, 'wall': 0.121, 'window': 0.026, 'door': 0.009}
+107 mly1535427307004462 31.7 s {'roof': 0.019, 'wall': 0.213, 'window': 0.037, 'door': 0.0}
+108 mly739861027350095 32.5 s {'roof': 0.002, 'wall': 0.262, 'window': 0.065, 'door': 0.009}
+109 mly2186549581912706 29.1 s {'roof': 0.0, 'wall': 0.031, 'window': 0.031, 'door': 0.0}
+110 mly1193658408613991 28.0 s {'roof': 0.0, 'wall': 0.204, 'window': 0.035, 'door': 0.006}
+111 mly327471862276043 28.1 s {'roof': 0.126, 'wall': 0.034, 'window': 0.037, 'door': 0.003}
+112 mly807839456779125 28.9 s {'roof': 0.002, 'wall': 0.27, 'window': 0.048, 'door': 0.059}
+113 mly904432513452651 29.6 s {'roof': 0.066, 'wall': 0.118, 'window': 0.026, 'door': 0.0}
+114 mly376867303687426 29.0 s {'roof': 0.015, 'wall': 0.174, 'window': 0.063, 'door': 0.0}
+115 mly1230738494046931 29.6 s {'roof': 0.01, 'wall': 0.286, 'window': 0.003, 'door': 0.0}
+116 mly958885433558485 31.0 s {'roof': 0.015, 'wall': 0.138, 'window': 0.019, 'door': 0.0}
+117 mly2808586772740062 14.9 s kein Haus
+118 mly672930134601325 27.3 s {'roof': 0.002, 'wall': 0.299, 'window': 0.056, 'door': 0.025}
+119 mly455281035581136 30.7 s {'roof': 0.049, 'wall': 0.167, 'window': 0.024, 'door': 0.0}
+120 mly3274503339452501 33.3 s {'roof': 0.008, 'wall': 0.066, 'window': 0.011, 'door': 0.0}
+121 mly1468815031236855 16.7 s kein Haus
+122 mly456569235438012 30.0 s {'roof': 0.0, 'wall': 0.311, 'window': 0.044, 'door': 0.008}
+123 mly343632680684373 30.0 s {'roof': 0.011, 'wall': 0.191, 'window': 0.02, 'door': 0.037}
+124 mly304484217919030 30.6 s {'roof': 0.001, 'wall': 0.142, 'window': 0.07, 'door': 0.007}
+125 mly320013409761196 30.0 s {'roof': 0.0, 'wall': 0.103, 'window': 0.027, 'door': 0.0}
+126 mly859614444622787 31.2 s {'roof': 0.004, 'wall': 0.114, 'window': 0.029, 'door': 0.002}
+127 mly1309106647472074 32.7 s {'roof': 0.0, 'wall': 0.285, 'window': 0.061, 'door': 0.036}
+128 mly1908622942627246 28.6 s {'roof': 0.0, 'wall': 0.167, 'window': 0.014, 'door': 0.0}
+129 mly1078958655928653 31.2 s {'roof': 0.003, 'wall': 0.07, 'window': 0.007, 'door': 0.0}
+130 mly774616566591554 30.5 s {'roof': 0.013, 'wall': 0.197, 'window': 0.054, 'door': 0.018}
+131 mly496670074980091 31.3 s {'roof': 0.0, 'wall': 0.121, 'window': 0.088, 'door': 0.0}
+132 mly210101693922367 30.5 s {'roof': 0.038, 'wall': 0.111, 'window': 0.022, 'door': 0.0}
+133 mly954072565339721 29.3 s {'roof': 0.008, 'wall': 0.168, 'window': 0.022, 'door': 0.045}
+134 mly932866077469558 31.1 s {'roof': 0.011, 'wall': 0.185, 'window': 0.021, 'door': 0.004}
+135 mly463284971448729 31.6 s {'roof': 0.053, 'wall': 0.299, 'window': 0.052, 'door': 0.0}
+136 mly1421178373294254 30.3 s {'roof': 0.011, 'wall': 0.136, 'window': 0.007, 'door': 0.0}
+137 mly461355201591736 16.5 s kein Haus
+138 mly1485103149087441 30.0 s {'roof': 0.018, 'wall': 0.129, 'window': 0.014, 'door': 0.016}
+139 mly386901435759212 30.4 s {'roof': 0.0, 'wall': 0.245, 'window': 0.079, 'door': 0.0}
+140 mly276325574887918 29.9 s {'roof': 0.002, 'wall': 0.084, 'window': 0.069, 'door': 0.004}
+141 mly2964717817119996 28.8 s {'roof': 0.0, 'wall': 0.13, 'window': 0.012, 'door': 0.002}
+142 mly931561067609327 30.1 s {'roof': 0.011, 'wall': 0.271, 'window': 0.047, 'door': 0.007}
+143 mly1395401437959119 27.9 s {'roof': 0.014, 'wall': 0.23, 'window': 0.021, 'door': 0.029}
+144 mly890908188418975 29.0 s {'roof': 0.004, 'wall': 0.23, 'window': 0.113, 'door': 0.0}
+145 mly793329517959596 30.0 s {'roof': 0.008, 'wall': 0.154, 'window': 0.019, 'door': 0.0}
+146 mly1464695258115794 29.0 s {'roof': 0.026, 'wall': 0.098, 'window': 0.005, 'door': 0.063}
+147 mly1394147770947608 29.4 s {'roof': 0.078, 'wall': 0.39, 'window': 0.088, 'door': 0.028}
+148 mly2945060572400375 32.6 s {'roof': 0.006, 'wall': 0.174, 'window': 0.027, 'door': 0.004}
+149 mly931127664330347 30.9 s {'roof': 0.0, 'wall': 0.163, 'window': 0.041, 'door': 0.0}
+150 mly1308912704195043 31.2 s {'roof': 0.028, 'wall': 0.145, 'window': 0.02, 'door': 0.01}
+151 mly464971921452643 29.1 s {'roof': 0.007, 'wall': 0.042, 'window': 0.011, 'door': 0.055}
+152 mly265744905257449 29.3 s {'roof': 0.0, 'wall': 0.087, 'window': 0.007, 'door': 0.0}
+153 mly1199559803808482 31.2 s {'roof': 0.031, 'wall': 0.208, 'window': 0.056, 'door': 0.012}
+154 mly898170644084201 28.3 s {'roof': 0.011, 'wall': 0.352, 'window': 0.022, 'door': 0.003}
+155 mly259173565934995 27.7 s {'roof': 0.0, 'wall': 0.136, 'window': 0.001, 'door': 0.0}
+156 mly305881387922073 28.8 s {'roof': 0.025, 'wall': 0.104, 'window': 0.018, 'door': 0.004}
+157 mly1052580095230957 27.7 s {'roof': 0.002, 'wall': 0.124, 'window': 0.048, 'door': 0.0}
+158 mly908469765529299 30.0 s {'roof': 0.035, 'wall': 0.092, 'window': 0.011, 'door': 0.017}
+159 mly2537866619906688 31.9 s {'roof': 0.0, 'wall': 0.127, 'window': 0.039, 'door': 0.035}
+160 mly1821079431403458 28.8 s {'roof': 0.025, 'wall': 0.138, 'window': 0.021, 'door': 0.0}
+161 mly317551397069188 28.8 s {'roof': 0.008, 'wall': 0.121, 'window': 0.045, 'door': 0.0}
+162 mly145996284207188 30.9 s {'roof': 0.005, 'wall': 0.146, 'window': 0.03, 'door': 0.0}
+163 mly1059500337912955 29.8 s {'roof': 0.006, 'wall': 0.325, 'window': 0.058, 'door': 0.0}
+164 mly1985689128255142 31.6 s {'roof': 0.006, 'wall': 0.365, 'window': 0.077, 'door': 0.032}
+165 mly4346423675392514 30.6 s {'roof': 0.0, 'wall': 0.336, 'window': 0.026, 'door': 0.0}
+166 mly338406268196939 28.5 s {'roof': 0.03, 'wall': 0.072, 'window': 0.032, 'door': 0.0}
+167 mly1394569788635052 32.6 s {'roof': 0.014, 'wall': 0.406, 'window': 0.074, 'door': 0.0}
+168 mly1390282292112589 31.6 s {'roof': 0.017, 'wall': 0.219, 'window': 0.017, 'door': 0.002}
+169 mly815298969191646 29.3 s {'roof': 0.0, 'wall': 0.175, 'window': 0.04, 'door': 0.0}
+170 mly189011043067297 31.5 s {'roof': 0.007, 'wall': 0.153, 'window': 0.057, 'door': 0.005}
+171 mly999681234103599 31.0 s {'roof': 0.008, 'wall': 0.106, 'window': 0.016, 'door': 0.0}
+172 mly1604232877350349 24.5 s {'roof': 0.0, 'wall': 0.091, 'window': 0.045, 'door': 0.0}
+173 mly748190412540974 28.7 s {'roof': 0.001, 'wall': 0.05, 'window': 0.019, 'door': 0.0}
+174 mly374046283831285 28.5 s {'roof': 0.014, 'wall': 0.244, 'window': 0.147, 'door': 0.0}
+175 mly516742673065878 28.2 s {'roof': 0.0, 'wall': 0.178, 'window': 0.017, 'door': 0.0}
+176 mly164979458962055 30.6 s {'roof': 0.007, 'wall': 0.238, 'window': 0.063, 'door': 0.0}
+177 mly495616541591950 29.1 s {'roof': 0.0, 'wall': 0.234, 'window': 0.034, 'door': 0.007}
+178 mly1315634750163613 29.9 s {'roof': 0.0, 'wall': 0.311, 'window': 0.043, 'door': 0.012}
+179 mly229777486151445 28.7 s {'roof': 0.04, 'wall': 0.108, 'window': 0.009, 'door': 0.012}
+180 mly292545416758959 29.6 s {'roof': 0.0, 'wall': 0.279, 'window': 0.068, 'door': 0.007}
+181 mly385636155889709 31.0 s {'roof': 0.006, 'wall': 0.181, 'window': 0.145, 'door': 0.004}
+182 mly318368823014123 29.5 s {'roof': 0.0, 'wall': 0.02, 'window': 0.055, 'door': 0.0}
+183 mly4258618340847656 28.7 s {'roof': 0.0, 'wall': 0.068, 'window': 0.011, 'door': 0.0}
+184 mly142363297898451 29.4 s {'roof': 0.0, 'wall': 0.233, 'window': 0.047, 'door': 0.0}
+185 mly450712769332688 32.6 s {'roof': 0.041, 'wall': 0.273, 'window': 0.039, 'door': 0.016}
+186 mly2170815790421115 29.2 s {'roof': 0.001, 'wall': 0.173, 'window': 0.038, 'door': 0.01}
+187 mly517399734280398 28.6 s {'roof': 0.0, 'wall': 0.208, 'window': 0.012, 'door': 0.007}
+188 mly1257620935701106 29.3 s {'roof': 0.021, 'wall': 0.129, 'window': 0.017, 'door': 0.008}
+189 mly168743928521351 30.0 s {'roof': 0.0, 'wall': 0.19, 'window': 0.029, 'door': 0.038}
+190 mly192786409335482 30.0 s {'roof': 0.0, 'wall': 0.568, 'window': 0.007, 'door': 0.0}
+191 mly464270678167673 31.2 s {'roof': 0.0, 'wall': 0.294, 'window': 0.045, 'door': 0.011}
+192 mly1145348222649292 29.6 s {'roof': 0.0, 'wall': 0.14, 'window': 0.036, 'door': 0.014}
+193 mly224606352764259 29.0 s {'roof': 0.0, 'wall': 0.286, 'window': 0.063, 'door': 0.003}
+194 mly1565800864077504 28.8 s {'roof': 0.03, 'wall': 0.13, 'window': 0.008, 'door': 0.0}
+195 mly1134883163646754 28.2 s {'roof': 0.02, 'wall': 0.125, 'window': 0.018, 'door': 0.0}
+196 mly991731056736743 28.9 s {'roof': 0.001, 'wall': 0.18, 'window': 0.025, 'door': 0.026}
+197 mly1588913012513998 30.2 s {'roof': 0.004, 'wall': 0.36, 'window': 0.014, 'door': 0.0}
+198 mly977072181260480 30.3 s {'roof': 0.03, 'wall': 0.109, 'window': 0.007, 'door': 0.0}
+199 mly125313140042169 28.4 s {'roof': 0.009, 'wall': 0.115, 'window': 0.023, 'door': 0.0}
+200 mly1389944781368898 27.1 s {'roof': 0.0, 'wall': 0.153, 'window': 0.049, 'door': 0.0}
+201 mly1033914251186016 28.3 s {'roof': 0.036, 'wall': 0.376, 'window': 0.035, 'door': 0.002}
+202 mly122201867050660 28.0 s {'roof': 0.003, 'wall': 0.178, 'window': 0.021, 'door': 0.006}
+203 mly334945437972853 30.7 s {'roof': 0.0, 'wall': 0.171, 'window': 0.056, 'door': 0.01}
+204 mly194443616046298 29.7 s {'roof': 0.0, 'wall': 0.333, 'window': 0.017, 'door': 0.011}
+205 mly465235004587512 28.6 s {'roof': 0.0, 'wall': 0.508, 'window': 0.008, 'door': 0.008}
+206 mly773715393288519 29.3 s {'roof': 0.0, 'wall': 0.216, 'window': 0.042, 'door': 0.0}
+207 mly2924303304433981 30.8 s {'roof': 0.0, 'wall': 0.325, 'window': 0.095, 'door': 0.0}
+208 mly772077280169265 27.7 s {'roof': 0.0, 'wall': 0.121, 'window': 0.016, 'door': 0.01}
+209 mly1109990706158705 30.9 s {'roof': 0.002, 'wall': 0.322, 'window': 0.09, 'door': 0.0}
+210 mly301924424871150 30.2 s {'roof': 0.014, 'wall': 0.29, 'window': 0.062, 'door': 0.0}
+211 mly402353572105003 31.2 s {'roof': 0.005, 'wall': 0.275, 'window': 0.062, 'door': 0.0}
+212 mly496303991738911 30.9 s {'roof': 0.024, 'wall': 0.202, 'window': 0.026, 'door': 0.012}
+213 mly1929510581049989 29.1 s {'roof': 0.0, 'wall': 0.177, 'window': 0.003, 'door': 0.003}
+214 mly484647772585012 29.1 s {'roof': 0.0, 'wall': 0.102, 'window': 0.009, 'door': 0.016}
+215 mly239818034673551 32.2 s {'roof': 0.048, 'wall': 0.183, 'window': 0.028, 'door': 0.008}
+216 mly227446209148626 16.4 s kein Haus
+217 mly951288238952701 29.2 s {'roof': 0.0, 'wall': 0.249, 'window': 0.042, 'door': 0.0}
+218 mly146951420672136 30.0 s {'roof': 0.003, 'wall': 0.141, 'window': 0.044, 'door': 0.0}
+219 mly1255853169554570 30.3 s {'roof': 0.009, 'wall': 0.05, 'window': 0.003, 'door': 0.0}
+220 mly202278064818477 28.4 s {'roof': 0.152, 'wall': 0.241, 'window': 0.005, 'door': 0.0}
+221 mly469104840847531 31.4 s {'roof': 0.005, 'wall': 0.233, 'window': 0.044, 'door': 0.002}
+222 mly493207982094735 28.4 s {'roof': 0.056, 'wall': 0.182, 'window': 0.005, 'door': 0.032}
+223 mly292312415942041 31.0 s {'roof': 0.0, 'wall': 0.352, 'window': 0.105, 'door': 0.013}
+224 mly292510112477857 29.0 s {'roof': 0.001, 'wall': 0.184, 'window': 0.029, 'door': 0.004}
+225 mly295345245483934 30.1 s {'roof': 0.045, 'wall': 0.245, 'window': 0.044, 'door': 0.019}
+226 mly139179958182670 29.2 s {'roof': 0.0, 'wall': 0.123, 'window': 0.013, 'door': 0.015}
+227 mly1625537307632754 31.4 s {'roof': 0.025, 'wall': 0.184, 'window': 0.033, 'door': 0.002}
+228 mly507235273971659 29.9 s {'roof': 0.013, 'wall': 0.112, 'window': 0.01, 'door': 0.019}
+229 mly484929236176052 30.0 s {'roof': 0.063, 'wall': 0.132, 'window': 0.029, 'door': 0.02}
+230 mly3762471977399177 31.4 s {'roof': 0.036, 'wall': 0.164, 'window': 0.005, 'door': 0.0}
+231 mly456010608790802 33.2 s {'roof': 0.006, 'wall': 0.295, 'window': 0.075, 'door': 0.004}
+232 mly874464931216562 29.7 s {'roof': 0.012, 'wall': 0.163, 'window': 0.009, 'door': 0.002}
+233 mly1017919622597399 29.5 s {'roof': 0.022, 'wall': 0.171, 'window': 0.018, 'door': 0.006}
+234 mly729880572321313 31.2 s {'roof': 0.0, 'wall': 0.336, 'window': 0.04, 'door': 0.022}
+235 mly2853590318304166 29.8 s {'roof': 0.012, 'wall': 0.065, 'window': 0.019, 'door': 0.145}
+236 mly469819707693800 28.8 s {'roof': 0.0, 'wall': 0.077, 'window': 0.003, 'door': 0.0}
+237 mly890245556786482 29.7 s {'roof': 0.0, 'wall': 0.16, 'window': 0.013, 'door': 0.007}
+238 mly448150358188838 29.1 s {'roof': 0.059, 'wall': 0.203, 'window': 0.009, 'door': 0.036}
+239 mly1554664494919382 31.4 s {'roof': 0.0, 'wall': 0.214, 'window': 0.074, 'door': 0.007}
+240 mly513656639818446 32.9 s {'roof': 0.0, 'wall': 0.229, 'window': 0.021, 'door': 0.018}
+241 mly590825063961833 31.2 s {'roof': 0.004, 'wall': 0.073, 'window': 0.063, 'door': 0.024}
+242 mly3204640596439608 32.3 s {'roof': 0.002, 'wall': 0.058, 'window': 0.014, 'door': 0.003}
+243 mly1119896511871487 33.4 s {'roof': 0.0, 'wall': 0.362, 'window': 0.048, 'door': 0.073}
+244 mly714630457873935 30.2 s {'roof': 0.014, 'wall': 0.276, 'window': 0.03, 'door': 0.0}
+245 mly321480109598293 30.6 s {'roof': 0.007, 'wall': 0.201, 'window': 0.017, 'door': 0.015}
+246 mly1191670807938269 29.1 s {'roof': 0.002, 'wall': 0.13, 'window': 0.016, 'door': 0.0}
+247 mly3990119401073691 30.5 s {'roof': 0.007, 'wall': 0.149, 'window': 0.018, 'door': 0.0}
+248 mly2816065805310085 29.6 s {'roof': 0.005, 'wall': 0.165, 'window': 0.019, 'door': 0.002}
+249 mly737290030296107 28.7 s {'roof': 0.011, 'wall': 0.204, 'window': 0.054, 'door': 0.0}
+250 mly513146706533538 29.3 s {'roof': 0.02, 'wall': 0.112, 'window': 0.024, 'door': 0.002}
+251 mly999723651195769 29.0 s {'roof': 0.0, 'wall': 0.221, 'window': 0.026, 'door': 0.023}
+252 mly2635830586709229 31.7 s {'roof': 0.005, 'wall': 0.192, 'window': 0.039, 'door': 0.006}
+253 mly481166153085945 33.4 s {'roof': 0.005, 'wall': 0.401, 'window': 0.014, 'door': 0.0}
+254 mly508015703573260 29.1 s {'roof': 0.0, 'wall': 0.246, 'window': 0.011, 'door': 0.002}
+255 mly937300394160084 30.5 s {'roof': 0.0, 'wall': 0.343, 'window': 0.079, 'door': 0.015}
+256 mly1145795055936509 30.0 s {'roof': 0.085, 'wall': 0.131, 'window': 0.051, 'door': 0.0}
+257 mly1159419182394443 32.1 s {'roof': 0.0, 'wall': 0.16, 'window': 0.052, 'door': 0.006}
+258 mly2858829391026386 31.4 s {'roof': 0.0, 'wall': 0.203, 'window': 0.039, 'door': 0.001}
+259 mly1373487693034889 30.5 s {'roof': 0.0, 'wall': 0.102, 'window': 0.002, 'door': 0.017}
+260 mly1258363162856241 28.8 s {'roof': 0.025, 'wall': 0.323, 'window': 0.08, 'door': 0.009}
+261 mly2292946877515597 30.4 s {'roof': 0.0, 'wall': 0.279, 'window': 0.059, 'door': 0.012}
+262 mly856542073309820 33.6 s {'roof': 0.0, 'wall': 0.171, 'window': 0.05, 'door': 0.0}
+263 mly191361256034857 29.9 s {'roof': 0.002, 'wall': 0.113, 'window': 0.015, 'door': 0.0}
+264 mly1225071717963010 29.8 s {'roof': 0.013, 'wall': 0.257, 'window': 0.076, 'door': 0.006}
+265 mly309733800516683 29.4 s {'roof': 0.0, 'wall': 0.121, 'window': 0.019, 'door': 0.004}
+266 mly512173956624894 30.0 s {'roof': 0.009, 'wall': 0.223, 'window': 0.02, 'door': 0.0}
+267 mly1006849146519073 29.8 s {'roof': 0.014, 'wall': 0.287, 'window': 0.022, 'door': 0.0}
+268 mly140886261400969 29.7 s {'roof': 0.0, 'wall': 0.189, 'window': 0.029, 'door': 0.019}
+269 mly577963353142612 33.1 s {'roof': 0.006, 'wall': 0.129, 'window': 0.04, 'door': 0.001}
+270 mly784959283735745 28.7 s {'roof': 0.0, 'wall': 0.191, 'window': 0.023, 'door': 0.0}
+271 mly1683831565338611 31.0 s {'roof': 0.012, 'wall': 0.189, 'window': 0.084, 'door': 0.02}
+272 mly1207490264090636 30.1 s {'roof': 0.016, 'wall': 0.091, 'window': 0.004, 'door': 0.012}
+273 mly706223547002084 31.8 s {'roof': 0.0, 'wall': 0.318, 'window': 0.082, 'door': 0.019}
+274 mly386467399191770 33.2 s {'roof': 0.0, 'wall': 0.084, 'window': 0.033, 'door': 0.02}
+275 mly1096918423068594 26.1 s {'roof': 0.0, 'wall': 0.217, 'window': 0.033, 'door': 0.0}
+276 mly307214734184408 14.8 s kein Haus
+277 mly774226929954688 14.6 s kein Haus
+278 mly1068230750575340 29.3 s {'roof': 0.0, 'wall': 0.048, 'window': 0.017, 'door': 0.0}
+279 mly476860861751858 30.8 s {'roof': 0.011, 'wall': 0.197, 'window': 0.037, 'door': 0.002}
+280 mly297912162056794 30.4 s {'roof': 0.071, 'wall': 0.095, 'window': 0.059, 'door': 0.015}
+281 mly4020232374681748 30.8 s {'roof': 0.004, 'wall': 0.228, 'window': 0.053, 'door': 0.004}
+282 mly218823969689163 31.3 s {'roof': 0.0, 'wall': 0.408, 'window': 0.127, 'door': 0.035}
+283 mly323210282643291 34.9 s {'roof': 0.0, 'wall': 0.202, 'window': 0.053, 'door': 0.0}
+284 mly1015887176517899 28.8 s {'roof': 0.017, 'wall': 0.091, 'window': 0.014, 'door': 0.011}
+285 mly266910329076011 14.4 s kein Haus
+286 mly2062719294619709 32.5 s {'roof': 0.014, 'wall': 0.223, 'window': 0.089, 'door': 0.009}
+287 mly656417403735311 29.0 s {'roof': 0.001, 'wall': 0.381, 'window': 0.033, 'door': 0.014}
+288 mly212104963702902 29.6 s {'roof': 0.01, 'wall': 0.25, 'window': 0.02, 'door': 0.003}
+289 mly1085463693693030 30.9 s {'roof': 0.065, 'wall': 0.067, 'window': 0.004, 'door': 0.015}
+290 mly1196897537412572 32.5 s {'roof': 0.0, 'wall': 0.214, 'window': 0.054, 'door': 0.012}
+291 mly948729929232907 28.7 s {'roof': 0.011, 'wall': 0.214, 'window': 0.032, 'door': 0.005}
+292 mly460287785226498 14.2 s kein Haus
+293 mly460908368471474 29.7 s {'roof': 0.023, 'wall': 0.224, 'window': 0.046, 'door': 0.027}
+294 mly2049066399205176 26.6 s {'roof': 0.0, 'wall': 0.459, 'window': 0.087, 'door': 0.03}
+295 mly626948425791436 28.4 s {'roof': 0.005, 'wall': 0.183, 'window': 0.02, 'door': 0.001}
+296 mly508450876819018 28.3 s {'roof': 0.0, 'wall': 0.252, 'window': 0.018, 'door': 0.008}
+297 mly1697040761842964 30.3 s {'roof': 0.01, 'wall': 0.152, 'window': 0.03, 'door': 0.008}
+298 mly605441347857087 28.6 s {'roof': 0.018, 'wall': 0.143, 'window': 0.011, 'door': 0.003}
+299 mly472016694019154 29.4 s {'roof': 0.0, 'wall': 0.044, 'window': 0.02, 'door': 0.0}
+300 mly186694633336983 28.3 s {'roof': 0.0, 'wall': 0.337, 'window': 0.03, 'door': 0.007}
+301 mly461542165110717 28.7 s {'roof': 0.006, 'wall': 0.214, 'window': 0.015, 'door': 0.0}
+302 mly512723249763706 30.6 s {'roof': 0.003, 'wall': 0.157, 'window': 0.026, 'door': 0.023}
+303 mly2920287268291194 27.9 s {'roof': 0.0, 'wall': 0.22, 'window': 0.037, 'door': 0.014}
+304 mly448327000288173 29.6 s {'roof': 0.0, 'wall': 0.433, 'window': 0.197, 'door': 0.0}
+305 mly1242119163663259 32.1 s {'roof': 0.0, 'wall': 0.27, 'window': 0.047, 'door': 0.0}
+306 mly664156138040384 30.2 s {'roof': 0.003, 'wall': 0.289, 'window': 0.04, 'door': 0.004}
+307 mly839471503320320 27.9 s {'roof': 0.006, 'wall': 0.268, 'window': 0.027, 'door': 0.016}
+308 mly181296347186601 31.1 s {'roof': 0.037, 'wall': 0.226, 'window': 0.04, 'door': 0.006}
+309 mly275518807615454 31.9 s {'roof': 0.005, 'wall': 0.268, 'window': 0.05, 'door': 0.0}
+310 mly2141287446416098 27.8 s {'roof': 0.007, 'wall': 0.085, 'window': 0.046, 'door': 0.0}
+311 mly1008441537927073 32.4 s {'roof': 0.01, 'wall': 0.465, 'window': 0.064, 'door': 0.016}
+312 mly730868899986390 28.3 s {'roof': 0.0, 'wall': 0.12, 'window': 0.05, 'door': 0.0}
+313 mly242391811650021 28.6 s {'roof': 0.0, 'wall': 0.132, 'window': 0.005, 'door': 0.01}
+314 mly3032271417001309 29.7 s {'roof': 0.0, 'wall': 0.1, 'window': 0.064, 'door': 0.005}
+315 mly198930398532110 28.9 s {'roof': 0.016, 'wall': 0.111, 'window': 0.014, 'door': 0.0}
+316 mly1086534685464071 28.5 s {'roof': 0.015, 'wall': 0.152, 'window': 0.04, 'door': 0.005}
+317 mly1975928486502351 30.6 s {'roof': 0.0, 'wall': 0.197, 'window': 0.024, 'door': 0.0}
+318 mly2008840739689521 25.3 s {'roof': 0.056, 'wall': 0.279, 'window': 0.086, 'door': 0.055}
+319 mly170919824951120 29.1 s {'roof': 0.009, 'wall': 0.236, 'window': 0.05, 'door': 0.0}
+320 mly1472963457159048 29.2 s {'roof': 0.0, 'wall': 0.097, 'window': 0.014, 'door': 0.029}
+321 mly1274131313965410 28.6 s {'roof': 0.024, 'wall': 0.241, 'window': 0.011, 'door': 0.0}
+322 mly5267679450124464 25.5 s {'roof': 0.007, 'wall': 0.153, 'window': 0.021, 'door': 0.007}
+323 mly887283637711515 29.1 s {'roof': 0.0, 'wall': 0.193, 'window': 0.078, 'door': 0.043}
+324 mly983200982214212 29.8 s {'roof': 0.019, 'wall': 0.109, 'window': 0.019, 'door': 0.002}
+325 mly635162761749425 29.9 s {'roof': 0.033, 'wall': 0.183, 'window': 0.045, 'door': 0.0}
+326 mly1576399083407053 26.7 s {'roof': 0.0, 'wall': 0.16, 'window': 0.13, 'door': 0.002}
+327 mly476296603683681 27.7 s {'roof': 0.104, 'wall': 0.198, 'window': 0.06, 'door': 0.045}
+328 mly175862347738883 28.0 s {'roof': 0.013, 'wall': 0.214, 'window': 0.004, 'door': 0.0}
+329 mly1749625595784893 28.2 s {'roof': 0.012, 'wall': 0.197, 'window': 0.051, 'door': 0.005}
+330 mly746265172709652 27.8 s {'roof': 0.0, 'wall': 0.191, 'window': 0.019, 'door': 0.021}
+331 mly529475205089292 28.7 s {'roof': 0.002, 'wall': 0.294, 'window': 0.044, 'door': 0.02}
+332 mly1945717823046371 30.3 s {'roof': 0.025, 'wall': 0.247, 'window': 0.028, 'door': 0.005}
+333 mly1190820232158020 29.1 s {'roof': 0.0, 'wall': 0.169, 'window': 0.025, 'door': 0.012}
+334 mly1158955167885782 29.1 s {'roof': 0.017, 'wall': 0.268, 'window': 0.027, 'door': 0.0}
+335 mly1104007465684120 27.1 s {'roof': 0.002, 'wall': 0.164, 'window': 0.115, 'door': 0.002}
+336 mly289795075954879 36.2 s {'roof': 0.03, 'wall': 0.128, 'window': 0.05, 'door': 0.0}
+337 mly4276210979320890 29.2 s {'roof': 0.005, 'wall': 0.264, 'window': 0.052, 'door': 0.0}
+338 mly299063561701978 27.9 s {'roof': 0.006, 'wall': 0.162, 'window': 0.028, 'door': 0.015}
+339 mly1004312111851597 33.8 s {'roof': 0.009, 'wall': 0.296, 'window': 0.044, 'door': 0.02}
+340 mly8290045384409662 31.5 s {'roof': 0.0, 'wall': 0.168, 'window': 0.06, 'door': 0.0}
+341 mly1247103293418987 27.4 s {'roof': 0.028, 'wall': 0.253, 'window': 0.048, 'door': 0.009}
+342 mly452466686045276 27.2 s {'roof': 0.0, 'wall': 0.123, 'window': 0.01, 'door': 0.0}
+343 mly212937803982000 28.5 s {'roof': 0.0, 'wall': 0.2, 'window': 0.038, 'door': 0.026}
+344 mly152807463560237 28.7 s {'roof': 0.0, 'wall': 0.262, 'window': 0.092, 'door': 0.003}
+345 mly174408327920741 29.1 s {'roof': 0.0, 'wall': 0.372, 'window': 0.14, 'door': 0.029}
+346 mly466217941261364 28.8 s {'roof': 0.0, 'wall': 0.269, 'window': 0.131, 'door': 0.016}
+347 mly280592773790391 29.6 s {'roof': 0.031, 'wall': 0.17, 'window': 0.015, 'door': 0.004}
+348 mly719851337670056 29.3 s {'roof': 0.0, 'wall': 0.106, 'window': 0.008, 'door': 0.0}
+349 mly106458658178328 30.2 s {'roof': 0.043, 'wall': 0.198, 'window': 0.085, 'door': 0.0}
+350 mly473334373949387 30.1 s {'roof': 0.0, 'wall': 0.096, 'window': 0.046, 'door': 0.0}
+351 mly3973583939423887 28.0 s {'roof': 0.0, 'wall': 0.124, 'window': 0.028, 'door': 0.0}
+352 mly326009658948576 29.2 s {'roof': 0.005, 'wall': 0.233, 'window': 0.068, 'door': 0.006}
+353 mly961994935562875 29.2 s {'roof': 0.075, 'wall': 0.08, 'window': 0.01, 'door': 0.004}
+354 mly1463087191710752 28.7 s {'roof': 0.005, 'wall': 0.152, 'window': 0.017, 'door': 0.0}
+355 mly1096672084160855 28.7 s {'roof': 0.018, 'wall': 0.17, 'window': 0.008, 'door': 0.022}
+356 mly300272138139178 28.5 s {'roof': 0.025, 'wall': 0.269, 'window': 0.091, 'door': 0.0}
+357 mly662188492729905 30.0 s {'roof': 0.06, 'wall': 0.147, 'window': 0.027, 'door': 0.0}
+358 mly4314947101872227 29.1 s {'roof': 0.0, 'wall': 0.208, 'window': 0.112, 'door': 0.003}
+359 mly283619833474094 28.4 s {'roof': 0.006, 'wall': 0.172, 'window': 0.054, 'door': 0.0}
+360 mly167226995287196 28.5 s {'roof': 0.0, 'wall': 0.174, 'window': 0.011, 'door': 0.002}
+361 mly1202911926805734 30.7 s {'roof': 0.005, 'wall': 0.133, 'window': 0.026, 'door': 0.009}
+362 mly1125536151958627 29.8 s {'roof': 0.073, 'wall': 0.289, 'window': 0.033, 'door': 0.037}
+363 mly808361989791867 29.1 s {'roof': 0.042, 'wall': 0.15, 'window': 0.016, 'door': 0.004}
+364 mly906535800136630 28.6 s {'roof': 0.012, 'wall': 0.169, 'window': 0.045, 'door': 0.022}
+365 mly282642733515981 29.0 s {'roof': 0.0, 'wall': 0.207, 'window': 0.026, 'door': 0.019}
+366 mly498974801805579 29.0 s {'roof': 0.0, 'wall': 0.224, 'window': 0.021, 'door': 0.006}
+367 mly611744873552718 29.0 s {'roof': 0.0, 'wall': 0.413, 'window': 0.048, 'door': 0.039}
+368 mly1116426462861187 30.2 s {'roof': 0.061, 'wall': 0.139, 'window': 0.026, 'door': 0.003}
+369 mly1642435677338184 28.1 s {'roof': 0.0, 'wall': 0.196, 'window': 0.039, 'door': 0.004}
+370 mly498365808074739 29.9 s {'roof': 0.0, 'wall': 0.159, 'window': 0.07, 'door': 0.023}
+371 mly1619744929192750 26.2 s {'roof': 0.037, 'wall': 0.039, 'window': 0.018, 'door': 0.005}
+372 mly494663058355427 29.7 s {'roof': 0.005, 'wall': 0.05, 'window': 0.016, 'door': 0.007}
+373 mly1444543300130685 31.6 s {'roof': 0.0, 'wall': 0.308, 'window': 0.089, 'door': 0.004}
+374 mly780605585928700 29.1 s {'roof': 0.025, 'wall': 0.058, 'window': 0.072, 'door': 0.0}
+375 mly490395522275741 30.0 s {'roof': 0.016, 'wall': 0.184, 'window': 0.015, 'door': 0.032}
+376 mly911934927347984 27.6 s {'roof': 0.027, 'wall': 0.201, 'window': 0.009, 'door': 0.057}
+377 mly3953515741554032 28.9 s {'roof': 0.0, 'wall': 0.41, 'window': 0.043, 'door': 0.037}
+378 mly175585460998114 28.3 s {'roof': 0.001, 'wall': 0.004, 'window': 0.041, 'door': 0.037}
+379 mly216426370288906 30.4 s {'roof': 0.005, 'wall': 0.211, 'window': 0.047, 'door': 0.0}
+380 mly1681845035687698 29.8 s {'roof': 0.007, 'wall': 0.196, 'window': 0.095, 'door': 0.0}
+381 mly196154045681177 33.5 s {'roof': 0.032, 'wall': 0.176, 'window': 0.05, 'door': 0.0}
+382 mly1880104033377176 25.7 s {'roof': 0.0, 'wall': 0.088, 'window': 0.063, 'door': 0.02}
+383 mly1028191042163192 29.4 s {'roof': 0.002, 'wall': 0.196, 'window': 0.026, 'door': 0.0}
+384 mly470153814066432 29.4 s {'roof': 0.0, 'wall': 0.125, 'window': 0.044, 'door': 0.009}
+385 mly4097274727000381 31.7 s {'roof': 0.0, 'wall': 0.397, 'window': 0.106, 'door': 0.003}
+386 mly2780653518789587 29.8 s {'roof': 0.069, 'wall': 0.092, 'window': 0.064, 'door': 0.0}
+387 mly1265456501618672 30.0 s {'roof': 0.0, 'wall': 0.285, 'window': 0.011, 'door': 0.043}
+388 mly1377498013305016 30.4 s {'roof': 0.0, 'wall': 0.36, 'window': 0.138, 'door': 0.0}
+389 mly1234330305103649 32.5 s {'roof': 0.0, 'wall': 0.051, 'window': 0.025, 'door': 0.0}
+390 mly2061697054006564 28.8 s {'roof': 0.001, 'wall': 0.14, 'window': 0.014, 'door': 0.0}
+391 mly359659439685545 29.3 s {'roof': 0.017, 'wall': 0.07, 'window': 0.016, 'door': 0.0}
+392 mly1114406399747762 28.7 s {'roof': 0.0, 'wall': 0.352, 'window': 0.074, 'door': 0.023}
+393 mly202467568128567 27.9 s {'roof': 0.009, 'wall': 0.12, 'window': 0.007, 'door': 0.0}
+394 mly310396207319190 29.9 s {'roof': 0.038, 'wall': 0.157, 'window': 0.025, 'door': 0.008}
+395 mly1901872837242441 28.8 s {'roof': 0.0, 'wall': 0.354, 'window': 0.053, 'door': 0.018}
+396 mly973589020796511 30.7 s {'roof': 0.0, 'wall': 0.176, 'window': 0.039, 'door': 0.006}
+397 mly171739798070872 29.2 s {'roof': 0.005, 'wall': 0.128, 'window': 0.003, 'door': 0.0}
+398 mly1202993196810901 26.9 s {'roof': 0.196, 'wall': 0.06, 'window': 0.058, 'door': 0.0}
+399 mly853585626588563 27.7 s {'roof': 0.0, 'wall': 0.087, 'window': 0.01, 'door': 0.0}
+400 mly933653824097083 15.6 s kein Haus
+FERTIG 400 Fotos in 195.8 min
