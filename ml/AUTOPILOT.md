@@ -31,6 +31,17 @@ Der Nutzer will erst Bescheid bekommen, wenn die Erkennung gut ist (oder wenn et
   Das Modell liefert `image_embeddings` (Antippen, unverändert) und `classes` (Flächen) in einem Lauf; `hausprobe_flaechen.onnx` wird dann nicht mehr geladen.
 - Hängt etwas (Sammlung steht, Actions schlagen fehl, Server meldet sich nicht), den Nutzer benachrichtigen.
 
+## Prüfsatz (handkorrigiert, ab 2026-12-06)
+60 feste Mapillary-Hausfotos (`daten`: `pruefsatz/pruefsatz-1.zip`), vom Nutzer auf der Label-Seite („Prüfsatz korrigieren“) von Hand korrigiert.
+Der Export des Nutzers kommt nach `daten`: `pruefsatz/korrigiert-1.zip` (nur ergänzen, nichts umschreiben). `pruefsatz_prep.py` packt ihn fürs Training aus,
+die Fotos kommen nie ins Training. Berichtszeilen „IoU Prüfsatz“ (neu) und „IoU bisheriges Modell, Prüfsatz“. Sobald vorhanden, zählt der Prüfsatz
+mehr als die Lehrer-Prüffotos; die Zielwerte werden dann auf den Prüfsatz übertragen (erst Stand von v8 messen, dann Ziele festlegen).
+
+## Lehrer Version 2 (ab 2026-12-06)
+`ml/lehrer/lehrer.py` mit `LEHRER_V=2` (Workflow `lehrer2.yml` → Branch `lehrer2-ergebnis`): getrennte Suchen für Gebäude/Dach und Fenster/Tür,
+Dachflächen aus Laub oder Himmel, ohne Kontakt zum Haus, unter dem Haus oder über die ganze Hauswand werden 255 („unbekannt“, zählt im Training nicht).
+Training damit: `LEHRER_BRANCH=lehrer2-ergebnis` (Auftrag 027). Ob Lehrer 2 besser ist, entscheidet der Prüfsatz.
+
 ## Zielwerte (Mapillary-Prüffotos, gegen Lehrer-Markierung)
 Wand ≥ 0,75 · Dach ≥ 0,55 · Fenster ≥ 0,65 · Tür ≥ 0,35, und auf den Testhäusern sichtbar sauber (Fenster: alle Fenster erfasst, gerade Kanten, keine verschmolzenen Nachbarfenster).
 Erst dann dem Nutzer melden: „Erkennung ist gut“.
@@ -70,3 +81,4 @@ Erst dann dem Nutzer melden: „Erkennung ist gut“.
 | 2026-12-06 | Kopf auf festen Merkmalen ausgereizt, darum nächster Hebel: Encoder selbst nachtrainieren. Neu `train_zweig.py`: letzte 6 von 12 Encoder-Blöcken als eigener Zweig (Start = v8), Fotos zufällig gespiegelt/ausgeschnitten, Antippen bleibt exakt gleich (geprüft: Abweichung 2e-7). App kann Zweig-Modell schon lesen (`segment.js`, ohne Zweig-Datei unverändert). Auftrag 026 auf der Grafikkarte | – | – | siehe nächste Zeile |
 | 2026-12-06 | modell-flaechen-20261205-2345 (Auftrag 026, Encoder-Zweig n=6, 15 Durchgänge, 42 min ≈ 0,65 $) | .43/.72/.64/.40; Hausfotos (422) .51/.74/.67/.44 | .44/.72/.64/.38; Hausfotos .53/.74/.67/.41 (fair, v8) – gleichauf, Dach schwächer | nein |
 | 2026-12-06 | Befund: sechster Ansatz (jetzt sogar mit nachtrainiertem Encoder) landet wieder bei ±0,01. Stichprobe 154 Prüffotos gegen Lehrer: beim Dach stecken 50 % der Fehler in 10 Fotos, dort liegt oft der Lehrer falsch (Baum als Dach, echtes Dach nicht markiert, Glasfassade als Wand, Tür fehlt) und das Modell richtig. Die Zielwerte messen damit vor allem die Übereinstimmung mit einem fehlerhaften Lehrer; die Decke liegt bei den Markierungen, nicht beim Modell. Nächster Hebel: sauberer Prüfsatz (handkorrigiert) und/oder besserer Lehrer – Nutzer entscheidet | – | – | – |
+| 2026-12-06 | Nutzer: beides. Prüfsatz 1 (60 Hausfotos) auf `daten` und Knopf auf der Label-Seite; Lehrer 2 an Prüfsatz-Fotos probiert (Sichtprüfung: weniger Himmel/Baum als Dach, Giebelwand nicht mehr als Dach; erste Fassung mit niedrigeren Schwellen gab Autos als Tür, verworfen) und läuft auf allen Paketen; Auftrag 027 trainiert danach | – | – | – |
