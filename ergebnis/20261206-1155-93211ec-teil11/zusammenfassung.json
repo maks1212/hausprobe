@@ -1,0 +1,72 @@
+{
+ "fotos": 332,
+ "pakete": [
+  {
+   "paket": "paket-012.zip",
+   "fotos": 46
+  },
+  {
+   "paket": "paket-024.zip",
+   "fotos": 47
+  },
+  {
+   "paket": "paket-036.zip",
+   "fotos": 50
+  },
+  {
+   "paket": "paket-048.zip",
+   "fotos": 49
+  },
+  {
+   "paket": "paket-060.zip",
+   "fotos": 50
+  },
+  {
+   "paket": "paket-072.zip",
+   "fotos": 50
+  },
+  {
+   "paket": "paket-084.zip",
+   "fotos": 31
+  },
+  {
+   "paket": "paket-096.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-108.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-120.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-132.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-144.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-156.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-168.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-180.zip",
+   "fotos": 0
+  },
+  {
+   "paket": "paket-192.zip",
+   "fotos": 0
+  }
+ ],
+ "minuten": 300.4,
+ "dino": "IDEA-Research/grounding-dino-base",
+ "sam": "facebook/sam-vit-large"
+}
