@@ -236,3 +236,8 @@ Durchgang 36/40 Verlust 0.565 97 min IoU Mapillary {'Dach': 0.44, 'Wand': 0.711,
 Durchgang 37/40 Verlust 0.561 99 min
 Durchgang 38/40 Verlust 0.558 102 min
 Durchgang 39/40 Verlust 0.555 105 min IoU Mapillary {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369} (bester Stand)
+Durchgang 40/40 Verlust 0.555 107 min IoU Mapillary {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.367}
+Variante ch=192,tiefe=6,ep=40,flip=1,bs=16,lr=0.0015,ppm=0,att=0,drop=10,wd=1,haus=0,kachel=1: IoU Mapillary {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369} (107 min)
+IoU nur COCO (108 Fotos): {'Dach': 0.386, 'Wand': 0.507, 'Fenster': 0.223, 'Tür': 0.217}
+IoU nur Mapillary (1786 Fotos): {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369}
+IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 390 Fotos): {'Dach': 0.549, 'Wand': 0.718, 'Fenster': 0.654, 'Tür': 0.39}
