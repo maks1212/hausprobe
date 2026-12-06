@@ -243,3 +243,37 @@ IoU nur Mapillary (1786 Fotos): {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621,
 IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 390 Fotos): {'Dach': 0.549, 'Wand': 0.718, 'Fenster': 0.654, 'Tür': 0.39}
 Fein Mapillary (600 Fotos) neues Modell ganz: {'Dach': 0.401, 'Wand': 0.703, 'Fenster': 0.593, 'Tür': 0.338}  mit Kacheln: {'Dach': 0.421, 'Wand': 0.717, 'Fenster': 0.623, 'Tür': 0.34}
 Fein Hausfotos (123 Fotos) neues Modell ganz: {'Dach': 0.495, 'Wand': 0.708, 'Fenster': 0.634, 'Tür': 0.284}  mit Kacheln: {'Dach': 0.508, 'Wand': 0.715, 'Fenster': 0.666, 'Tür': 0.302}
+Variante ch=192,tiefe=6,ep=40,flip=1,bs=16,lr=0.0015,ppm=0,att=0,drop=10,wd=1,haus=0,kachel=1: IoU Mapillary {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369} (107 min)
+IoU nur COCO (108 Fotos): {'Dach': 0.386, 'Wand': 0.507, 'Fenster': 0.223, 'Tür': 0.217}
+IoU nur Mapillary (1786 Fotos): {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369}
+IoU Hausfotos (Mapillary, Haus groß und Dach sichtbar, 390 Fotos): {'Dach': 0.549, 'Wand': 0.718, 'Fenster': 0.654, 'Tür': 0.39}
+Fein Mapillary (600 Fotos) neues Modell ganz: {'Dach': 0.401, 'Wand': 0.703, 'Fenster': 0.593, 'Tür': 0.338}  mit Kacheln: {'Dach': 0.421, 'Wand': 0.717, 'Fenster': 0.623, 'Tür': 0.34}
+Fein Hausfotos (123 Fotos) neues Modell ganz: {'Dach': 0.495, 'Wand': 0.708, 'Fenster': 0.634, 'Tür': 0.284}  mit Kacheln: {'Dach': 0.508, 'Wand': 0.715, 'Fenster': 0.666, 'Tür': 0.302}
+IoU bisheriges Modell, nur COCO (56 Fotos): {'Dach': 0.426, 'Wand': 0.556, 'Fenster': 0.199, 'Tür': 0.237}
+IoU neues Modell auf denselben 56 Fotos: {'Dach': 0.404, 'Wand': 0.557, 'Fenster': 0.186, 'Tür': 0.255}
+IoU bisheriges Modell, nur Mapillary (1786 Fotos): {'Dach': 0.418, 'Wand': 0.712, 'Fenster': 0.62, 'Tür': 0.328}
+IoU neues Modell auf denselben 1786 Fotos: {'Dach': 0.442, 'Wand': 0.714, 'Fenster': 0.621, 'Tür': 0.369}
+IoU bisheriges Modell, Hausfotos (390 Fotos): {'Dach': 0.493, 'Wand': 0.709, 'Fenster': 0.652, 'Tür': 0.331}
+IoU neues Modell, dieselben Hausfotos: {'Dach': 0.549, 'Wand': 0.718, 'Fenster': 0.654, 'Tür': 0.39}
+Fein Mapillary (600 Fotos) bisheriges Modell ganz: {'Dach': 0.399, 'Wand': 0.701, 'Fenster': 0.592, 'Tür': 0.296}  mit Kacheln: {'Dach': 0.417, 'Wand': 0.714, 'Fenster': 0.623, 'Tür': 0.3}
+Fein Hausfotos (123 Fotos) bisheriges Modell ganz: {'Dach': 0.478, 'Wand': 0.695, 'Fenster': 0.622, 'Tür': 0.226}  mit Kacheln: {'Dach': 0.48, 'Wand': 0.71, 'Fenster': 0.655, 'Tür': 0.264}
+/root/hp/ml/server/train_flaechen.py:267: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+  try:torch.onnx.export(Export(model),(torch.zeros(1,256,G,G),),OUT+'/hausprobe_flaechen.onnx',dynamo=False,**XA)
+FERTIG /root/w/out/hausprobe_flaechen.onnx {'Dach': 0.429, 'Wand': 0.701, 'Fenster': 0.608, 'Tür': 0.362}
+== 2026-12-06 23:52:30 FERTIG
+✓ terminated pod o6mu2c9cibdk4v
+Grafikkarte gelöscht
+== 2026-12-06 23:52:38 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20261206-2352'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20261206-2352' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20261206-2352        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20261206-2352 -> modell-flaechen-20261206-2352
+branch 'modell-flaechen-20261206-2352' set up to track 'origin/modell-flaechen-20261206-2352'.
+Hochgeladen auf Branch modell-flaechen-20261206-2352
+== 2026-12-06 23:52:42 FERTIG
+Exitcode 0
