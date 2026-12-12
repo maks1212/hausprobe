@@ -1,5 +1,3 @@
-Durchgang 25/30 Verlust 0.762 69 min
-Durchgang 26/30 Verlust 0.756 72 min
 Durchgang 27/30 Verlust 0.740 75 min IoU {'Dach': 0.281, 'Wand': 0.624, 'Fenster': 0.332, 'Tür': 0.238}
 Durchgang 28/30 Verlust 0.729 78 min
 Durchgang 29/30 Verlust 0.722 80 min
@@ -397,4 +395,6 @@ Lehrer-Pakete: 203 (beim letzten Training 203)
 == 2026-12-10 01:23:01 Autopilot
 Lehrer-Pakete: 203 (beim letzten Training 203)
 == 2026-12-11 01:23:01 Autopilot
+Lehrer-Pakete: 203 (beim letzten Training 203)
+== 2026-12-12 01:23:01 Autopilot
 Lehrer-Pakete: 203 (beim letzten Training 203)
