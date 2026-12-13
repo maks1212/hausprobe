@@ -42,7 +42,7 @@ mehr als die Lehrer-Prüffotos; die Zielwerte werden dann auf den Prüfsatz übe
 Dachflächen aus Laub oder Himmel, ohne Kontakt zum Haus, unter dem Haus oder über die ganze Hauswand werden 255 („unbekannt“, zählt im Training nicht).
 Training damit: `LEHRER_BRANCH=lehrer2-ergebnis` (Auftrag 027). Ob Lehrer 2 besser ist, entscheidet der Prüfsatz.
 
-## Zielwerte (Mapillary-Prüffotos, gegen Lehrer-Markierung)
+## Zielwerte (ab 2026-12-13 auf dem handkorrigierten Prüfsatz, Nutzer: bisherige Werte übernehmen)
 Wand ≥ 0,75 · Dach ≥ 0,55 · Fenster ≥ 0,65 · Tür ≥ 0,35, und auf den Testhäusern sichtbar sauber (Fenster: alle Fenster erfasst, gerade Kanten, keine verschmolzenen Nachbarfenster).
 Erst dann dem Nutzer melden: „Erkennung ist gut“.
 
@@ -85,3 +85,4 @@ Erst dann dem Nutzer melden: „Erkennung ist gut“.
 | 2026-12-07 | modell-flaechen-20261206-2352 (Auftrag 027, Lehrer-2-Markierungen, v8-Einstellung, 140 min ≈ 2,1 $) | gegen Lehrer 2: .44/.71/.62/.37; Hausfotos (390) .55/.72/.65/.39 | v8 gegen Lehrer 2: .42/.71/.62/.33; Hausfotos .49/.71/.65/.33 – Vorsprung bei Dach/Tür, aber gemessen an den eigenen Lehrer-2-Markierungen (nicht fair). Sichtprüfung 60 Prüfsatz-Fotos: gleichauf, vereinzelt Dachkante an Flachdächern. Entscheidung, sobald der handkorrigierte Prüfsatz da ist (Vorhersagen beider Modelle liegen bereit) | offen |
 | 2026-12-11 | Stillstand seit 2026-12-07: keine neuen Pakete (Ziel 10.000 erreicht), kein Training, Entscheidung zu modell-flaechen-20261206-2352 wartet auf den handkorrigierten Prüfsatz. Nutzer einmal erinnert (nicht täglich wiederholen). Vercel-Fehler an 884e469 nur Bau-Ratenlimit, betrifft nur diese Textänderung, Seite läuft unverändert | – | – | – |
 | 2026-12-12 | Prüfsatz 1 von Claude korrigiert (Nutzer: „Das musst du korrigieren“), 60 Fotos, im Mittel 3,4 % der Pixel geändert (Himmel/Baum als Dach, Giebel als Dach, Schaufenster als Tür, fehlende Dächer und Häuser). Nach `daten`: `pruefsatz/korrigiert-1.zip` | Prüfsatz: modell-flaechen-20261206-2352 .65/.83/.71/.32 | v8 auf dem Prüfsatz: .65/.83/.73/.39 (gegen Lehrer-1-Vormarkierung: .59/.81/.74/.47) – Lehrer-2-Modell nicht besser, Tür schwächer. v8 liegt auf dem Prüfsatz über allen bisherigen Zielwerten; neue Prüfsatz-Ziele noch festzulegen (Nutzer) | nein |
+| 2026-12-13 | Nutzer: bisherige Zielwerte gelten auf dem Prüfsatz. v8 auf dem Prüfsatz .65/.83/.73/.39 – alle Ziele erreicht (Dach ≥ .55, Wand ≥ .75, Fenster ≥ .65, Tür ≥ .35). Sichtprüfung 4 Prüfsatz-Fotos: Dächer, Wände, Fenster sauber; Schwächen: Tür am knappsten, vereinzelt Autoscheibe als Fenster. „Erkennung ist gut“ gemeldet, Beenden der täglichen Prüfung vorgeschlagen | Prüfsatz: v8 .65/.83/.73/.39 | – | Ziel erreicht |
