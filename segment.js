@@ -358,14 +358,17 @@ function eaveToRoof(lab,prob,W,H){
   /* dep: wie weit ein Wandpunkt unter der Oberkante der Wand liegt (in seiner Spalte). Nur ein schmaler Saum
      darunter kann Dachvorsprung sein; ein Giebeldreieck darunter bleibt Wand. */
   var T=Math.max(6,Math.round(H*.06));
-  for(i=0;i<N;i++)dep[i]=lab[i]!==2?-1:(i<W||lab[i-W]!==2)?0:dep[i-W]+1;
+  /* Gemessen ab der obersten Wandzeile der Spalte: Flecken mitten in der Wand (Fenster, Fehlstellen) zählen nicht als Oberkante. */
+  var first=new Int32Array(W).fill(-1),x;
+  for(i=0;i<N;i++){x=i%W;if(lab[i]===2&&first[x]<0)first[x]=(i-x)/W;}
+  for(i=0;i<N;i++){x=i%W;dep[i]=lab[i]!==2||first[x]<0?1e9:(i-x)/W-first[x];}
   for(i=0;i<N;i++)if(lab[i]===2&&prob[N+i]>=EAVE_P&&dep[i]<T)C[i]=1;
   for(i=0;i<N;i++){
     if(!C[i]||comp[i])continue;id++;
     var top=0,q,sz=0,edge=0,list=[];st[top++]=i;comp[i]=id;
     while(top){q=st[--top];sz++;list.push(q);var qx=q%W;
-      /* Oberkante: darüber liegt nicht Wand (Himmel, Dach, Baum) */
-      if(q<W||lab[q-W]!==2)edge++;
+      /* Punkte in der obersten Wandzeile ihrer Spalte */
+      if(dep[q]===0)edge++;
       if(qx>0&&C[q-1]&&!comp[q-1]){comp[q-1]=id;st[top++]=q-1;}
       if(qx<W-1&&C[q+1]&&!comp[q+1]){comp[q+1]=id;st[top++]=q+1;}
       if(q>=W&&C[q-W]&&!comp[q-W]){comp[q-W]=id;st[top++]=q-W;}
