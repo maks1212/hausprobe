@@ -347,7 +347,33 @@ function refineClasses(p0,NC,W0,H0,canvas){
     for(k=0;k<NC;k++){var v=Math.min(1,Math.max(0,Q[k][i]));prob[k*N+i]=v;sum+=v;if(Q[k][i]>bv){bv=Q[k][i];best=k;}}
     lab[i]=best;if(sum>0)for(k=0;k<NC;k++)prob[k*N+i]/=sum;}
   shadowToWall(lab,prob,I,W,H,NC);
+  eaveToRoof(lab,prob,W,H);
   return {w:W,h:H,lab:lab,prob:prob,nc:NC};
+}
+/* Dachvorsprung (Stirnbrett und Untersicht): Das Modell zählt ihn meist zur Wand, hält aber Dach für möglich.
+   Wandpunkte mit spürbarer Dach-Wahrscheinlichkeit, die als schmaler Streifen an der Oberkante der Wand hängen, werden Dach. */
+var EAVE_P=.1;
+function eaveToRoof(lab,prob,W,H){
+  var N=W*H,i,C=new Uint8Array(N),comp=new Int32Array(N),st=new Int32Array(N),id=0,dep=new Int32Array(N);
+  /* dep: wie weit ein Wandpunkt unter der Oberkante der Wand liegt (in seiner Spalte). Nur ein schmaler Saum
+     darunter kann Dachvorsprung sein; ein Giebeldreieck darunter bleibt Wand. */
+  var T=Math.max(6,Math.round(H*.06));
+  for(i=0;i<N;i++)dep[i]=lab[i]!==2?-1:(i<W||lab[i-W]!==2)?0:dep[i-W]+1;
+  for(i=0;i<N;i++)if(lab[i]===2&&prob[N+i]>=EAVE_P&&dep[i]<T)C[i]=1;
+  for(i=0;i<N;i++){
+    if(!C[i]||comp[i])continue;id++;
+    var top=0,q,sz=0,edge=0,list=[];st[top++]=i;comp[i]=id;
+    while(top){q=st[--top];sz++;list.push(q);var qx=q%W;
+      /* Oberkante: darüber liegt nicht Wand (Himmel, Dach, Baum) */
+      if(q<W||lab[q-W]!==2)edge++;
+      if(qx>0&&C[q-1]&&!comp[q-1]){comp[q-1]=id;st[top++]=q-1;}
+      if(qx<W-1&&C[q+1]&&!comp[q+1]){comp[q+1]=id;st[top++]=q+1;}
+      if(q>=W&&C[q-W]&&!comp[q-W]){comp[q-W]=id;st[top++]=q-W;}
+      if(q<N-W&&C[q+W]&&!comp[q+W]){comp[q+W]=id;st[top++]=q+W;}}
+    /* Nur Streifen entlang der Oberkante, keine großen Wandstücke. */
+    if(sz<20||edge<6||sz>edge*Math.max(8,H*.08))continue;
+    for(var k=0;k<list.length;k++){q=list[k];lab[q]=1;var t=prob[N+q];prob[N+q]=prob[2*N+q];prob[2*N+q]=t;}
+  }
 }
 function shadowToWall(lab,prob,I,W,H,NC){
   var N=W*H,i,cw=[[],[],[]],Y=[],ch=new Float32Array(3*N),lum=new Float32Array(N);
