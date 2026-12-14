@@ -1,5 +1,3 @@
-Durchgang 29/30 Verlust 0.722 80 min
-Durchgang 30/30 Verlust 0.720 83 min IoU {'Dach': 0.279, 'Wand': 0.624, 'Fenster': 0.329, 'Tür': 0.239}
 IoU nur COCO (108 Fotos): {'Dach': 0.34, 'Wand': 0.594, 'Fenster': 0.198, 'Tür': 0.014}
 IoU nur Mapillary (38 Fotos): {'Dach': 0.142, 'Wand': 0.709, 'Fenster': 0.403, 'Tür': 0.368}
 IoU bisheriges Modell, nur COCO (108 Fotos): {'Dach': 0.346, 'Wand': 0.588, 'Fenster': 0.196, 'Tür': 0.081}
@@ -397,4 +395,6 @@ Lehrer-Pakete: 203 (beim letzten Training 203)
 == 2026-12-12 01:23:01 Autopilot
 Lehrer-Pakete: 203 (beim letzten Training 203)
 == 2026-12-13 01:23:01 Autopilot
+Lehrer-Pakete: 203 (beim letzten Training 203)
+== 2026-12-14 01:23:01 Autopilot
 Lehrer-Pakete: 203 (beim letzten Training 203)
