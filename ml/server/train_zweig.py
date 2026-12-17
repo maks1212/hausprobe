@@ -75,6 +75,8 @@ v8=Z.head_from_onnx(M+'/hausprobe_flaechen_alt.onnx')
 alt=Z.Branch(trunk,v8).to(DEV).eval()                      # = bisheriges Modell v8 (fester Weg + v8-Kopf)
 br=Z.Branch(trunk,Z.head_from_onnx(M+'/hausprobe_flaechen_alt.onnx')).to(DEV)   # Start genau bei v8
 for p in alt.parameters():p.requires_grad=False
+for p in br.parameters():p.requires_grad=True               # die Kopie übernimmt sonst das Einfrieren vom trunk (Fehler in Auftrag 026: nur der Kopf lernte)
+print('Lernende Werte: Blöcke+Hals',sum(p.numel() for n,p in br.named_parameters() if p.requires_grad and not n.startswith('head.')),'Kopf',sum(p.numel() for p in br.head.parameters()),flush=True)
 
 def iou(model,data,bs=16,labdir=None):
     model.eval();I=np.zeros(NC);U=np.zeros(NC)
