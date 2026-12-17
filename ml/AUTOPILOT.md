@@ -42,9 +42,13 @@ mehr als die Lehrer-Prüffotos; die Zielwerte werden dann auf den Prüfsatz übe
 Dachflächen aus Laub oder Himmel, ohne Kontakt zum Haus, unter dem Haus oder über die ganze Hauswand werden 255 („unbekannt“, zählt im Training nicht).
 Training damit: `LEHRER_BRANCH=lehrer2-ergebnis` (Auftrag 027). Ob Lehrer 2 besser ist, entscheidet der Prüfsatz.
 
-## Zielwerte (ab 2026-12-13 auf dem handkorrigierten Prüfsatz, Nutzer: bisherige Werte übernehmen)
-Wand ≥ 0,75 · Dach ≥ 0,55 · Fenster ≥ 0,65 · Tür ≥ 0,35, und auf den Testhäusern sichtbar sauber (Fenster: alle Fenster erfasst, gerade Kanten, keine verschmolzenen Nachbarfenster).
-Erst dann dem Nutzer melden: „Erkennung ist gut“.
+## Zielwerte (ab 2026-12-17 angehoben, Nutzer: „Ziel erhöhen, da es nicht funktioniert“)
+Auf dem handkorrigierten Prüfsatz, Berichtszeile „IoU Prüfsatz“ (in Klammern Stand v8):
+Wand ≥ 0,88 (0,83) · Dach ≥ 0,75 (0,65) · Fenster ≥ 0,80 (0,73) · Tür ≥ 0,55 (0,39).
+Zusätzlich je Foto, gemessen mit der echten App (`ml/pruefen/`), Anteil Fotos mit IoU unter 0,5:
+Dach ≤ 10 % · Fenster ≤ 5 % · Tür ≤ 30 %. Der Gesamtwert allein verdeckt Fotos, auf denen eine Tür oder ein Dach ganz fehlt.
+Und auf den Testhäusern sichtbar sauber (alle Fenster erfasst, gerade Kanten, keine verschmolzenen Nachbarfenster).
+Erst wenn alles erfüllt ist UND der Nutzer zustimmt, gilt die Erkennung als gut. Die alten Ziele (0,75/0,55/0,65/0,35) gelten nicht mehr.
 
 ## Regeln
 - Street View nie zum Training. Houses-Dataset und Nutzer-Screenshots nur zum Testen.
@@ -87,3 +91,4 @@ Erst dann dem Nutzer melden: „Erkennung ist gut“.
 | 2026-12-12 | Prüfsatz 1 von Claude korrigiert (Nutzer: „Das musst du korrigieren“), 60 Fotos, im Mittel 3,4 % der Pixel geändert (Himmel/Baum als Dach, Giebel als Dach, Schaufenster als Tür, fehlende Dächer und Häuser). Nach `daten`: `pruefsatz/korrigiert-1.zip` | Prüfsatz: modell-flaechen-20261206-2352 .65/.83/.71/.32 | v8 auf dem Prüfsatz: .65/.83/.73/.39 (gegen Lehrer-1-Vormarkierung: .59/.81/.74/.47) – Lehrer-2-Modell nicht besser, Tür schwächer. v8 liegt auf dem Prüfsatz über allen bisherigen Zielwerten; neue Prüfsatz-Ziele noch festzulegen (Nutzer) | nein |
 | 2026-12-13 | Nutzer: bisherige Zielwerte gelten auf dem Prüfsatz. v8 auf dem Prüfsatz .65/.83/.73/.39 – alle Ziele erreicht (Dach ≥ .55, Wand ≥ .75, Fenster ≥ .65, Tür ≥ .35). Sichtprüfung 4 Prüfsatz-Fotos: Dächer, Wände, Fenster sauber; Schwächen: Tür am knappsten, vereinzelt Autoscheibe als Fenster. „Erkennung ist gut“ gemeldet, Beenden der täglichen Prüfung vorgeschlagen | Prüfsatz: v8 .65/.83/.73/.39 | – | Ziel erreicht |
 | 2026-12-14 | App: Dachvorsprung (Stirnbrett/Untersicht) wurde als Fassade erkannt (Nutzer). Neu `eaveToRoof` in `segment.js`: Wandpunkte mit Dach-Wahrscheinlichkeit ≥ 0,1 in einem schmalen Saum (≤ 6 % Bildhöhe) unter der Oberkante der Wand werden Dach. Sichtprüfung 18 Testhäuser: Vorsprünge und Giebelbretter jetzt Dach, Giebeldreiecke bleiben Wand; Flachdach-Vorsprünge ohne Dach-Signal (Testhaus 20) unverändert, vereinzelt fällt ein abgetrenntes Wandstück weg (Testhaus 10) | – | – | ja |
+| 2026-12-17 | Nutzer: „Ziel erhöhen, da es nicht funktioniert“ – Ziele angehoben (siehe oben). Befund v8 je Foto (60 Prüffotos): Tür auf 62 % der Fotos mit Tür unter 0,5 (übersehen, Schaufenster oder Stromkasten als Tür), Dach auf 29 % (dunkle oder flache Dächer als Wand), Fenster oft rund oder fleckig. Die App-Regeln machten es schlechter: Dach .638 (nur Modell) → .599 (Schatten) → .571 (Schatten + Vorsprung). Schattenregel jetzt nur bei Wand-Wahrscheinlichkeit ≥ 0,4 (App-Dach jetzt 0.588). Vorsprungregel unverändert (Wunsch vom 14.12.); strenger mit EAVE_P .3 wäre Dach etwa .625, echte Vorsprünge dann teils wieder Wand – Nutzer entscheidet | – | v8 | App ja |

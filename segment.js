@@ -387,7 +387,8 @@ function shadowToWall(lab,prob,I,W,H,NC){
   var w0=med(cw[0]),w1=med(cw[1]),w2=med(cw[2]),Lw=med(Y),cand=new Uint8Array(N),nr=0,nc=0,rr=[[],[],[]];
   for(i=0;i<N;i++){if(lab[i]!==1)continue;nr++;
     var dw=Math.abs(ch[3*i]-w0)+Math.abs(ch[3*i+1]-w1)+Math.abs(ch[3*i+2]-w2);
-    if(dw<.06&&lum[i]<.85*Lw){cand[i]=1;nc++;}else{rr[0].push(ch[3*i]);rr[1].push(ch[3*i+1]);rr[2].push(ch[3*i+2]);}}
+    /* Nur wo das Modell auch Wand für gut möglich hält, sonst bekommen dunkle Dächer Löcher (Prüfsatz 2026-12-17). */
+    if(dw<.06&&lum[i]<.85*Lw&&prob[2*N+i]>=.4){cand[i]=1;nc++;}else{rr[0].push(ch[3*i]);rr[1].push(ch[3*i+1]);rr[2].push(ch[3*i+2]);}}
   /* Nur wenn das Dach selbst eine andere Farbe hat als die Wand; sonst (graues Dach über grauer Wand) nichts ändern. */
   if(!nc||nr-nc<.4*nr)return;
   if(Math.abs(med(rr[0])-w0)+Math.abs(med(rr[1])-w1)+Math.abs(med(rr[2])-w2)<.06)return;
