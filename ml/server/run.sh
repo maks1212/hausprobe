@@ -55,7 +55,7 @@ if [ "$SKRIPT" = "train_zweig.py" ] && [ ! -s "$W/models/efficient_sam_vitt.pt" 
 fi
 OMP_NUM_THREADS="$TH" THREADS="$TH" python3 "$HERE/$SKRIPT" "$W/models" "$W"
 mkdir -p "$REPO/ml/ergebnis"
-for f in hausprobe_flaechen.onnx hausprobe_zweig.onnx bericht.txt vorschau.jpg vergleich.jpg hausprobe_flaechen.train.txt hausprobe_zweig.train.txt; do
+for f in hausprobe_flaechen.onnx hausprobe_zweig.onnx bericht.txt vorschau.jpg vergleich.jpg hausprobe_flaechen.train.txt hausprobe_zweig.train.txt hausprobe_fein.onnx hausprobe_fein.train.txt; do
   [ -f "$W/out/$f" ] && cp "$W/out/$f" "$REPO/ml/ergebnis/"
 done
 cp "$W/manifest.json" "$REPO/ml/ergebnis/quellen.json"

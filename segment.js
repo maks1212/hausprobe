@@ -302,10 +302,19 @@ async function classMap(){
   if(j.cls)return j.cls;
   var t=j.clsRaw;
   if(!t){var s=await loadSurf(),ort=root.ort;
-    var out=await runOn(s,{image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)});t=out.classes;}
+    var feeds={image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)};
+    /* Feinmodell (512 × 512): sieht zusätzlich das Foto, auf 512 × 512 gestreckt wie die Bildmerkmale */
+    if(s.inputNames&&s.inputNames.indexOf("image")>=0)feeds.image=new ort.Tensor("float32",img512(j.canvas),[1,3,512,512]);
+    var out=await runOn(s,feeds);t=out.classes;}
   var NC=t.dims[1];
   j.cls=refineClasses(t.data,NC,t.dims[3],t.dims[2],j.canvas);
   return j.cls;
+}
+function img512(canvas){
+  var c=document.createElement("canvas");c.width=512;c.height=512;var g=c.getContext("2d");g.drawImage(canvas,0,0,512,512);
+  var d=g.getImageData(0,0,512,512).data,n=512*512,x=new Float32Array(3*n),i;
+  for(i=0;i<n;i++){x[i]=d[i*4]/255;x[n+i]=d[i*4+1]/255;x[2*n+i]=d[i*4+2]/255;}
+  return x;
 }
 /* Scharfe Kanten: Das Modell liefert 128 × 128 Felder. Die Wahrscheinlichkeiten werden auf bis zu 512 Bildpunkte
    vergrößert und mit einem Farb-Guided-Filter (He, Sun, Tang) an die Kanten im Foto angelegt.

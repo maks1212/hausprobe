@@ -56,6 +56,15 @@ Fenster und Tür aus 20261203-0133, Hintergrund als Mittel. Ein neues Modell mus
 Spezialisten tauschen, der verliert. `train_zweig.py` startet von v8 (`ml/start/hausprobe_flaechen_v8.onnx`) und nennt v8 im Bericht „bisheriges Modell“, nicht v9.
 Ein Zweig-Modell ersetzt in der App alle Spezialisten, darum gegen v9 mit `ml/pruefen/` vergleichen. Für den Dachvorsprung gibt es noch keinen Spezialisten (keine Markierungen).
 
+## Feinmodell 512 (Auftrag 029, ab 2026-12-31, Nutzer: „Überleg dir, wie wir zu 0,90 kommen bei allen“)
+Befund: Auf dem 128er-Raster der App erreichen selbst fehlerfreie Markierungen nur Dach .89 / Wand .93 / Fenster .83 / Tür .88 (Prüfsatz verkleinert und
+wieder vergrößert); auf 256: .94/.96/.91/.94, auf 512: .97/.98/.95/.97. 0,90 braucht also ein feineres Raster.
+`ml/server/train_fein.py`: v9 bleibt fest und liefert die groben Flächen, ein kleines Feinmodell sieht zusätzlich das Foto auf 512 × 512 und korrigiert sie
+(Start = genau v9). Ergebnis `ml/ergebnis/hausprobe_fein.onnx` = v9 + Feinmodell in einer Datei, Eingänge `image_embeddings` und `image` [1,3,512,512]
+(RGB/255, gestreckt), Ausgang `classes` [1,5,512,512]. `segment.js` erkennt den Eingang `image` von selbst.
+Übernehmen: mit `ml/pruefen/` (echte App) gegen v9 messen; nur wenn besser, Datei nach `models/hausprobe_flaechen.onnx`, `hausprobe_fein.train.txt` nach
+`models/hausprobe_flaechen.train.txt`, `SURF` ?v=N erhöhen. Nächste Schritte danach: handkorrigierte Lernfotos (Nutzer: ja), Fenster/Tür als Vierecke, Prüfsatz auf 200.
+
 ## Regeln
 - Street View nie zum Training. Houses-Dataset und Nutzer-Screenshots nur zum Testen.
 - Keine Zugangsdaten ins Repo oder in den Chat. Mapillary-Token liegt nur auf dem Server (`~/.mapillary_token`).
@@ -103,3 +112,4 @@ Ein Zweig-Modell ersetzt in der App alle Spezialisten, darum gegen v9 mit `ml/pr
 | 2026-12-20 | Server lief durchgehend, konnte seit 2026-12-16 aber nicht hochladen (GitHub-Zugang abgelaufen oder ungültig, fragt nach Benutzernamen). Auftrag 028 ist dort beendet, Ergebnis noch nicht hochgeladen | – | – | offen |
 | 2026-12-29 | Server lädt seit 2026-12-16 nichts mehr hoch (13 Tage), kein neues Modell; Lehrer-Workflows und Vercel in Ordnung. Nutzer an neuen GitHub-Zugang auf dem Server erinnert (nicht täglich wiederholen) | – | – | offen |
 | 2026-12-31 | Server-Zugang erneuert (Nutzer, neuer GitHub-Schlüssel mit Schreibrecht), Ergebnis von Auftrag 028 hochgeladen. modell-flaechen-20261217-1914 (Encoder-Zweig n=6 wirklich nachtrainiert, 25 Durchgänge, 84 min) | Prüfsatz nur Modell .675/.826/.726/.415; echte App .61/.79/.65/.41, Tür unter 0,5 auf 53 % der Fotos | v8 nur Modell .65/.834/.726/.391; v9 echte App .59/.80/.67/.51, 50 % – Dach +.02, Tür −.10 gegen v9; Zweig ersetzt alle Spezialisten, darum keine Sichtprüfung nötig | nein |
+| 2026-12-31 | Auftrag 029: Feinmodell 512 auf v9 (siehe oben), lokal mit 30 Fotos durchgetestet (Export, App-Lauf). App liest Feinmodelle jetzt mit, ändert ohne neues Modell nichts | – | – | offen |
