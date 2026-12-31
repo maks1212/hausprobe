@@ -68,3 +68,4 @@ Durchgang 2/12 Verlust 0.589 1.3 min IoU Mapillary 512 {'Dach': 0.427, 'Wand': 0
 Durchgang 3/12 Verlust 0.489 1.3 min IoU Mapillary 512 {'Dach': 0.437, 'Wand': 0.727, 'Fenster': 0.603, 'Tür': 0.362}
 Durchgang 4/12 Verlust 0.458 1.3 min IoU Mapillary 512 {'Dach': 0.428, 'Wand': 0.731, 'Fenster': 0.619, 'Tür': 0.363} (bester Stand)
 Durchgang 5/12 Verlust 0.437 1.3 min IoU Mapillary 512 {'Dach': 0.432, 'Wand': 0.729, 'Fenster': 0.611, 'Tür': 0.356}
+Durchgang 6/12 Verlust 0.424 1.3 min IoU Mapillary 512 {'Dach': 0.41, 'Wand': 0.716, 'Fenster': 0.617, 'Tür': 0.362}
