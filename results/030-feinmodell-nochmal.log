@@ -1,1 +1,9 @@
 2026-12-31 08:54:04 Runpod-Schlüssel noch ungültig, warte auf neuen Schlüssel
+2026-12-31 12:24:30 Runpod-Schlüssel gültig, Training startet
+7889acf Feinmodell 512 (Auftrag 029): Training, Export und App-Unterstützung
+== 2026-12-31 12:24:31 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod e4qp6xftfvsyhn, 0.89 $/h
+12:24:35 Status RUNNING 
+12:24:51 Status RUNNING 77.93.143.72:11679
+== 2026-12-31 12:24:52 Verbunden nach 0 min, Training startet
+Einstellungen: MAX_MIN=110 SKRIPT=train_fein.py FEIN=ep=12\,bs=16\,lr=0.001
