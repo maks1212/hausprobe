@@ -27,3 +27,13 @@ Fotos mit passender Lizenz: 32115
 Fotos mit Dach oder Haus: 1081
   Download fehlgeschlagen http://images.cocodataset.org/train2017/000000093430.jpg HTTP Error 500: Internal Server Error
 fertig: 1081 Fotos, davon mit Dach 564
+fertig: 9565 Mapillary-Fotos, davon korrigiert 0
+Prüfsatz: 60 handkorrigierte Fotos
+== 2026-12-31 12:52:12 Merkmale berechnen und trainieren
+Rechnet auf NVIDIA GeForce RTX 4090
+Einstellung {'ep': 12, 'bs': 16, 'lr': 0.001, 'max': 0, 'mly_x': 2, 'pr_x': 0}
+Training 16327 Prüfung 600 Prüfsatz 60
+[0;93m2026-12-31 12:52:15.861922728 [W:onnxruntime:, transformer_memcpy.cc:83 ApplyImpl] 4 Memcpy nodes are added to the graph spezialisten for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+Merkmale mit CUDAExecutionProvider
+Merkmale 0/9310  noch etwa 198 min
+Merkmale 500/9310  noch etwa 8 min
