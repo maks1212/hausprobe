@@ -358,11 +358,13 @@ function refineClasses(p0,NC,W0,H0,canvas){
     lab[i]=best;if(sum>0)for(k=0;k<NC;k++)prob[k*N+i]/=sum;}
   shadowToWall(lab,prob,I,W,H,NC);
   eaveToRoof(lab,prob,W,H);
+  toBoxes(lab,prob,W,H);
   return {w:W,h:H,lab:lab,prob:prob,nc:NC};
 }
 /* Dachvorsprung (Stirnbrett und Untersicht): Das Modell zählt ihn meist zur Wand, hält aber Dach für möglich.
    Wandpunkte mit spürbarer Dach-Wahrscheinlichkeit, die als schmaler Streifen an der Oberkante der Wand hängen, werden Dach. */
-var EAVE_P=.1;
+/* .3 statt .1 (2027-01-01, Nutzer: strenger): bei .1 wurden oft Wandstücke unter dem Dach zu Dach (Prüfsatz Dach .621 → .640) */
+var EAVE_P=.3;
 function eaveToRoof(lab,prob,W,H){
   var N=W*H,i,C=new Uint8Array(N),comp=new Int32Array(N),st=new Int32Array(N),id=0,dep=new Int32Array(N);
   /* dep: wie weit ein Wandpunkt unter der Oberkante der Wand liegt (in seiner Spalte). Nur ein schmaler Saum
@@ -386,6 +388,70 @@ function eaveToRoof(lab,prob,W,H){
     /* Nur Streifen entlang der Oberkante, keine großen Wandstücke. */
     if(sz<20||edge<6||sz>edge*Math.max(8,H*.08))continue;
     for(var k=0;k<list.length;k++){q=list[k];lab[q]=1;var t=prob[N+q];prob[N+q]=prob[2*N+q];prob[2*N+q]=t;}
+  }
+}
+/* Fenster und Türen als Vierecke: Jede Fenster- bzw. Türfläche wird durch ein Viereck mit geraden Kanten ersetzt
+   (perspektivisch schräg erlaubt), so groß wie die Fläche selbst. Zusammengewachsene Nachbarfenster werden vorher
+   getrennt (schmale Brücken weg). Ausgefranste oder sehr große Flächen bleiben, wie sie sind. */
+/* gemessen auf dem Prüfsatz (2027-01-01): Füllgrad .8, höchstens 1 % des Bildes, Brücken bis 2 Pixel */
+var BOX_FILL=.8,BOX_MIN=30,BOX_MAX=.01,BOX_ER=2,BOX_FIT=1;
+function compsOf(M,W,H,N){var comp=new Int32Array(N),st=new Int32Array(N),id=0,res=[],i;
+  for(i=0;i<N;i++){if(!M[i]||comp[i])continue;id++;var top=0,q,list=[];st[top++]=i;comp[i]=id;
+    while(top){q=st[--top];list.push(q);var qx=q%W;
+      if(qx>0&&M[q-1]&&!comp[q-1]){comp[q-1]=id;st[top++]=q-1;}
+      if(qx<W-1&&M[q+1]&&!comp[q+1]){comp[q+1]=id;st[top++]=q+1;}
+      if(q>=W&&M[q-W]&&!comp[q-W]){comp[q-W]=id;st[top++]=q-W;}
+      if(q<N-W&&M[q+W]&&!comp[q+W]){comp[q+W]=id;st[top++]=q+W;}}
+    res.push(list);}
+  return {comp:comp,list:res};}
+function quadOf(list,W,H,M){var pts=[],k,q;
+  for(k=0;k<list.length;k++){q=list[k];var x=q%W,y=(q-x)/W;
+    if(x===0||x===W-1||y===0||y===H-1||!M[q-1]||!M[q+1]||!M[q-W]||!M[q+W]){pts.push([x,y],[x+1,y],[x,y+1],[x+1,y+1]);}}
+  var hull=convexHull(pts);if(hull.length<3)return null;
+  var quad=hull.length>4?toQuad(hull):hull;if(!quad)return null;
+  var A=0;for(k=0;k<quad.length;k++){var a=quad[k],b=quad[(k+1)%quad.length];A+=a[0]*b[1]-b[0]*a[1];}A=Math.abs(A)/2;
+  if(list.length<BOX_FILL*A)return null;
+  /* auf die Fläche der Pixel verkleinern (um den Schwerpunkt) */
+  var cx=0,cy=0;for(k=0;k<list.length;k++){cx+=list[k]%W+.5;cy+=Math.floor(list[k]/W)+.5;}cx/=list.length;cy/=list.length;
+  var f=Math.sqrt(Math.min(1,list.length/A));quad=quad.map(function(p){return [cx+(p[0]-cx)*f,cy+(p[1]-cy)*f];});
+  if(BOX_FIT)quad=fitQuad(quad,list,W,H,M);return quad;}
+/* Kanten einzeln verschieben, bis das Viereck die Pixelfläche am besten deckt */
+function quadIoU(Q,W,H,M,cnt){var n=Q.length,y0=H,y1=0,x0=W,x1=0,k,inter=0,area=0;
+  for(k=0;k<n;k++){y0=Math.min(y0,Q[k][1]);y1=Math.max(y1,Q[k][1]);x0=Math.min(x0,Q[k][0]);x1=Math.max(x1,Q[k][0]);}
+  var sg=0;for(k=0;k<n;k++)sg+=cross(Q[k],Q[(k+1)%n],Q[(k+2)%n]);sg=sg>0?1:-1;
+  for(var yy=Math.max(0,Math.floor(y0));yy<Math.min(H,Math.ceil(y1));yy++)for(var xx=Math.max(0,Math.floor(x0));xx<Math.min(W,Math.ceil(x1));xx++){
+    var P=[xx+.5,yy+.5],ins=true;for(k=0;k<n&&ins;k++)if(sg*cross(Q[k],Q[(k+1)%n],P)<0)ins=false;
+    if(ins){area++;if(M[yy*W+xx])inter++;}}
+  return inter/(area+cnt-inter);}
+function fitQuad(Q,list,W,H,M){var n=Q.length,best=quadIoU(Q,W,H,M,list.length),it,e,d;
+  for(it=0;it<3;it++)for(e=0;e<n;e++){var a=Q[e],b=Q[(e+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,bq=null;
+    for(d=-1.5;d<=1.5;d+=.5){if(!d)continue;var Q2=Q.map(function(p){return p.slice();});
+      Q2[e]=[a[0]+nx*d,a[1]+ny*d];Q2[(e+1)%n]=[b[0]+nx*d,b[1]+ny*d];var v=quadIoU(Q2,W,H,M,list.length);if(v>best){best=v;bq=Q2;}}
+    if(bq)Q=bq;}
+  return Q;}
+function toBoxes(lab,prob,W,H){
+  var N=W*H,i,k,c,out=[];
+  for(c=3;c<=4;c++){
+    var M=new Uint8Array(N);for(i=0;i<N;i++)M[i]=lab[i]===c?1:0;
+    /* Brücken trennen: Fläche um BOX_ER Pixel schrumpfen, Teile getrennt behandeln, jeden Pixel dem nächsten Teil geben */
+    var E=M.slice(),r;for(r=0;r<BOX_ER;r++){var E2=E.slice();for(i=0;i<N;i++){if(!E[i])continue;var x=i%W;
+      if(x===0||x===W-1||i<W||i>=N-W||!E[i-1]||!E[i+1]||!E[i-W]||!E[i+W])E2[i]=0;}E=E2;}
+    var ce=compsOf(E,W,H,N),own=new Int32Array(N),st=[],q;
+    for(i=0;i<N;i++)if(ce.comp[i]&&ce.list[ce.comp[i]-1].length>=4){own[i]=ce.comp[i];st.push(i);}
+    for(var h=0;h<st.length;h++){q=st[h];var qx=q%W,nb=[qx>0?q-1:-1,qx<W-1?q+1:-1,q>=W?q-W:-1,q<N-W?q+W:-1];
+      for(k=0;k<4;k++){var p=nb[k];if(p>=0&&M[p]&&!own[p]){own[p]=own[q];st.push(p);}}}
+    var parts={};for(i=0;i<N;i++)if(own[i])(parts[own[i]]=parts[own[i]]||[]).push(i);
+    for(var key in parts){var L=parts[key];if(L.length<BOX_MIN||L.length>BOX_MAX*N)continue;
+      var PM=new Uint8Array(N);for(k=0;k<L.length;k++)PM[L[k]]=1;
+      var Q=quadOf(L,W,H,PM);if(Q)out.push({c:c,quad:Q,list:L});}
+  }
+  for(var o=0;o<out.length;o++){var L2=out[o].list;for(k=0;k<L2.length;k++){q=L2[k];lab[q]=prob[N+q]>prob[2*N+q]?1:2;}}
+  for(o=0;o<out.length;o++){var Qd=out[o].quad,n=Qd.length,y0=H,y1=0,x0=W,x1=0;
+    for(k=0;k<n;k++){y0=Math.min(y0,Qd[k][1]);y1=Math.max(y1,Qd[k][1]);x0=Math.min(x0,Qd[k][0]);x1=Math.max(x1,Qd[k][0]);}
+    var sg=0;for(k=0;k<n;k++)sg+=cross(Qd[k],Qd[(k+1)%n],Qd[(k+2)%n]);sg=sg>0?1:-1;
+    for(var yy=Math.max(0,Math.floor(y0));yy<Math.min(H,Math.ceil(y1));yy++)for(var xx=Math.max(0,Math.floor(x0));xx<Math.min(W,Math.ceil(x1));xx++){
+      var P=[xx+.5,yy+.5],inside=true;for(k=0;k<n&&inside;k++)if(sg*cross(Qd[k],Qd[(k+1)%n],P)<0)inside=false;
+      if(!inside)continue;q=yy*W+xx;if(lab[q]===1||lab[q]===2)lab[q]=out[o].c;}
   }
 }
 function shadowToWall(lab,prob,I,W,H,NC){
