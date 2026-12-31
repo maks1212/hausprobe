@@ -286,7 +286,7 @@ function candidate(F,W,H,minCnt){
 
 /* Eigenes Flächenmodell: ordnet jedem Bildpunkt Dach, Wand, Fenster, Tür oder Sonstiges zu (128 × 128, auf das
    Bild gestreckt). Trainiert auf COCO-Stuff, läuft auf denselben Bildmerkmalen wie die übrige Erkennung. */
-var SURF="models/hausprobe_flaechen.onnx?v=9",surfSess=null;
+var SURF="models/hausprobe_flaechen.onnx?v=10",surfSess=null;
 function loadSurf(){
   if(surfSess)return surfSess;
   surfSess=(async function(){
@@ -345,7 +345,8 @@ function refineClasses(p0,NC,W0,H0,canvas){
     var c00=s11*s22-s12*s12,c01=s02*s12-s01*s22,c02=s01*s12-s02*s11,c11=s00*s22-s02*s02,c12=s01*s02-s00*s12,c22=s00*s11-s01*s01,det=s00*c00+s01*c01+s02*c02;
     inv[0][i]=c00/det;inv[1][i]=c01/det;inv[2][i]=c02/det;inv[3][i]=c11/det;inv[4][i]=c12/det;inv[5][i]=c22/det;}
   var Q=[];
-  for(k=0;k<NC;k++){var pk=P[k],mp=box(pk),cv0=box(mul(I[0],pk)),cv1=box(mul(I[1],pk)),cv2=box(mul(I[2],pk)),A0=new Float32Array(N),A1=new Float32Array(N),A2=new Float32Array(N),B=new Float32Array(N);
+  /* Feinmodell (512 × 512) setzt die Kanten schon selbst nach dem Foto; der Filter würde sie wieder verwischen (gemessen: Fenster .733 statt .672) */
+  if(W0>=512)Q=P;else for(k=0;k<NC;k++){var pk=P[k],mp=box(pk),cv0=box(mul(I[0],pk)),cv1=box(mul(I[1],pk)),cv2=box(mul(I[2],pk)),A0=new Float32Array(N),A1=new Float32Array(N),A2=new Float32Array(N),B=new Float32Array(N);
     for(i=0;i<N;i++){var e0=cv0[i]-m[0][i]*mp[i],e1=cv1[i]-m[1][i]*mp[i],e2=cv2[i]-m[2][i]*mp[i];
       A0[i]=inv[0][i]*e0+inv[1][i]*e1+inv[2][i]*e2;A1[i]=inv[1][i]*e0+inv[3][i]*e1+inv[4][i]*e2;A2[i]=inv[2][i]*e0+inv[4][i]*e1+inv[5][i]*e2;
       B[i]=mp[i]-A0[i]*m[0][i]-A1[i]*m[1][i]-A2[i]*m[2][i];}
