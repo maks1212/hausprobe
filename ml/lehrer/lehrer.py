@@ -8,7 +8,10 @@
 import sys,os,io,json,time,zipfile,numpy as np,torch
 from PIL import Image,ImageDraw
 torch.set_num_threads(os.cpu_count() or 2)
-A=json.load(open(sys.argv[1]));IN=sys.argv[2];OUT=sys.argv[3];os.makedirs(OUT,exist_ok=True)
+# Auch als Modul nutzbar (ml/dienst/handler.py): dann ohne Aufrufargumente, nur label().
+MAIN=__name__=='__main__'
+A=json.load(open(sys.argv[1])) if MAIN else {}
+if MAIN:IN=sys.argv[2];OUT=sys.argv[3];os.makedirs(OUT,exist_ok=True)
 DINO=A.get('dino','IDEA-Research/grounding-dino-base');SAM=A.get('sam','facebook/sam-vit-large')
 MAXN=int(A.get('max',100000));MAXS=int(A.get('max_sekunden',5*3600))
 PROMPT='house. building. facade. roof. window. door. garage door.'
@@ -22,6 +25,7 @@ from transformers import AutoProcessor,AutoModelForZeroShotObjectDetection,SamMo
 t0=time.time()
 dp=AutoProcessor.from_pretrained(DINO);dm=AutoModelForZeroShotObjectDetection.from_pretrained(DINO).eval()
 sp=SamProcessor.from_pretrained(SAM);sm=SamModel.from_pretrained(SAM).eval()
+DEV='cuda' if torch.cuda.is_available() else 'cpu';dm.to(DEV);sm.to(DEV)   # Grafikkarte, wenn vorhanden (Dienst), sonst Prozessor (GitHub)
 print(f'Modelle geladen in {time.time()-t0:.0f} s',flush=True)
 
 def cls_of(t):
@@ -37,7 +41,7 @@ def label(im):
     W,H=im.size
     dets=[]
     for P in (PROMPTS if V2 else [PROMPT]):
-        inp=dp(images=im,text=P,return_tensors='pt');out=dm(**inp)
+        inp=dp(images=im,text=P,return_tensors='pt').to(DEV);out=dm(**inp)
         try:r=dp.post_process_grounded_object_detection(out,inp.input_ids,threshold=.2 if V2 else .22,text_threshold=.2,target_sizes=[(H,W)])[0]
         except TypeError:r=dp.post_process_grounded_object_detection(out,inp.input_ids,box_threshold=.2 if V2 else .22,text_threshold=.2,target_sizes=[(H,W)])[0]
         dets+=list(zip(r['boxes'].tolist(),r['scores'].tolist(),r.get('text_labels',r['labels'])))
@@ -55,12 +59,12 @@ def label(im):
     keep=[not(c in(3,4) and sum(1 for b2,c2 in zip(boxes,cl) if c2==3 and b2 is not b and inside(b2,b))>=3) for b,c in zip(boxes,cl)]
     boxes=[b for b,k in zip(boxes,keep) if k];cl=[c for c,k in zip(cl,keep) if k];sc=[x for x,k in zip(sc,keep) if k]
     if not any(c==2 for c in cl):return None,{}
-    si=sp(im,return_tensors='pt');emb=sm.get_image_embeddings(si['pixel_values'])
+    si=sp(im,return_tensors='pt');emb=sm.get_image_embeddings(si['pixel_values'].to(DEV))
     masks=[]
     for k in range(0,len(boxes),32):
         bi=sp(im,input_boxes=[boxes[k:k+32]],return_tensors='pt');bi.pop('pixel_values',None)
-        o=sm(image_embeddings=emb,input_boxes=bi['input_boxes'],multimask_output=False)
-        m=sp.image_processor.post_process_masks(o.pred_masks,bi['original_sizes'],bi['reshaped_input_sizes'])[0][:,0].numpy()
+        o=sm(image_embeddings=emb,input_boxes=bi['input_boxes'].to(DEV),multimask_output=False)
+        m=sp.image_processor.post_process_masks(o.pred_masks.cpu(),bi['original_sizes'],bi['reshaped_input_sizes'])[0][:,0].numpy()
         masks.extend(list(m))
     lab=np.zeros((H,W),np.uint8)
     if V2:
@@ -105,43 +109,46 @@ def over(im,lab,w=320):
     h=int(im.height*w/im.width);a=im.resize((w,h));m=Image.fromarray(COL[np.where(lab>4,0,lab)]).resize((w,h),Image.NEAREST)
     return Image.blend(a,m,.5)
 
-pk=sorted(f for f in os.listdir(IN) if f.endswith('.zip'))
-if A.get('pakete'):pk=[f for f in pk if f in A['pakete']]
-# Ohne feste Liste: nur Pakete, die noch nicht markiert sind (Liste FERTIG aus dem Branch "lehrer-ergebnis").
-elif os.environ.get('FERTIG') and os.path.exists(os.environ['FERTIG']):
-    done=set(open(os.environ['FERTIG']).read().split());pk=[f for f in pk if f not in done]
-# Mehrere GitHub-Rechner teilen sich die Pakete: TEIL von TEILE.
-TE=int(os.environ.get('TEILE','1'));TI=int(os.environ.get('TEIL','0'))
-FOTOS=os.environ.get('TEIL_FOTOS','0')=='1'   # Probe: jeder Rechner nimmt jedes TE-te Foto statt ganzer Pakete
-if not FOTOS:pk=pk[TI::TE]
-print('Pakete:',pk,flush=True)
-n=0;prev=[];summary=[]
-for f in pk:
-    z=zipfile.ZipFile(f'{IN}/{f}');man=json.loads(z.read('manifest.json'))
-    items=[];outp=f'{OUT}/lehrer-{f}'
-    with zipfile.ZipFile(outp,'w',zipfile.ZIP_STORED) as oz:
-        for it in (man['items'][TI::TE] if FOTOS else man['items']):
-            if n>=MAXN or time.time()-t0>MAXS:break
-            iid=it['id'];jb=z.read(f'images/{iid}.jpg');im=Image.open(io.BytesIO(jb)).convert('RGB')
-            t1=time.time();lab,st=label(im);n+=1
-            print(f'{n} {iid} {time.time()-t1:.1f} s',st if lab is not None else 'kein Haus',flush=True)
-            if lab is None:continue
-            oz.writestr(f'images/{iid}.jpg',jb);b=io.BytesIO();Image.fromarray(lab).save(b,'PNG');oz.writestr(f'labels/{iid}.png',b.getvalue())
-            it=dict(it,prelabel='Lehrer: Grounding DINO + SAM (Apache 2.0)',anteile=st);items.append(it)
-            if len(prev)<16:
-                old=np.array(Image.open(io.BytesIO(z.read(f'labels/{iid}.png'))).resize(im.size,Image.NEAREST)) if f'labels/{iid}.png' in z.namelist() else np.zeros_like(lab)
-                prev.append((im,old,lab))
-        oz.writestr('manifest.json',json.dumps(dict(man,items=items),ensure_ascii=False,indent=1))
-    summary.append({'paket':f,'fotos':len(items)})
-    if not items:os.remove(outp)
-if prev:
-    rows=[]
-    for im,old,lab in prev:
-        a,b,c=im.resize((320,int(im.height*320/im.width))),over(im,old),over(im,lab);r=Image.new('RGB',(980,a.height),'white')
-        for k,x in enumerate((a,b,c)):r.paste(x,(k*330,0))
-        rows.append(r)
-    G=Image.new('RGB',(980,sum(r.height+8 for r in rows)+26),'white');ImageDraw.Draw(G).text((4,6),'Foto | bisher (App-Modell) | Lehrer (Grounding DINO + SAM)   rot Dach, gelb Wand, blau Fenster, gruen Tuer',fill='black');y=26
-    for r in rows:G.paste(r,(0,y));y+=r.height+8
-    G.save(f'{OUT}/vorschau.jpg',quality=85)
-json.dump({'fotos':n,'pakete':summary,'minuten':round((time.time()-t0)/60,1),'dino':DINO,'sam':SAM},open(f'{OUT}/zusammenfassung.json','w'),indent=1)
-print('FERTIG',n,'Fotos in',round((time.time()-t0)/60,1),'min',flush=True)
+def main():
+    global IN,OUT
+    pk=sorted(f for f in os.listdir(IN) if f.endswith('.zip'))
+    if A.get('pakete'):pk=[f for f in pk if f in A['pakete']]
+    # Ohne feste Liste: nur Pakete, die noch nicht markiert sind (Liste FERTIG aus dem Branch "lehrer-ergebnis").
+    elif os.environ.get('FERTIG') and os.path.exists(os.environ['FERTIG']):
+        done=set(open(os.environ['FERTIG']).read().split());pk=[f for f in pk if f not in done]
+    # Mehrere GitHub-Rechner teilen sich die Pakete: TEIL von TEILE.
+    TE=int(os.environ.get('TEILE','1'));TI=int(os.environ.get('TEIL','0'))
+    FOTOS=os.environ.get('TEIL_FOTOS','0')=='1'   # Probe: jeder Rechner nimmt jedes TE-te Foto statt ganzer Pakete
+    if not FOTOS:pk=pk[TI::TE]
+    print('Pakete:',pk,flush=True)
+    n=0;prev=[];summary=[]
+    for f in pk:
+        z=zipfile.ZipFile(f'{IN}/{f}');man=json.loads(z.read('manifest.json'))
+        items=[];outp=f'{OUT}/lehrer-{f}'
+        with zipfile.ZipFile(outp,'w',zipfile.ZIP_STORED) as oz:
+            for it in (man['items'][TI::TE] if FOTOS else man['items']):
+                if n>=MAXN or time.time()-t0>MAXS:break
+                iid=it['id'];jb=z.read(f'images/{iid}.jpg');im=Image.open(io.BytesIO(jb)).convert('RGB')
+                t1=time.time();lab,st=label(im);n+=1
+                print(f'{n} {iid} {time.time()-t1:.1f} s',st if lab is not None else 'kein Haus',flush=True)
+                if lab is None:continue
+                oz.writestr(f'images/{iid}.jpg',jb);b=io.BytesIO();Image.fromarray(lab).save(b,'PNG');oz.writestr(f'labels/{iid}.png',b.getvalue())
+                it=dict(it,prelabel='Lehrer: Grounding DINO + SAM (Apache 2.0)',anteile=st);items.append(it)
+                if len(prev)<16:
+                    old=np.array(Image.open(io.BytesIO(z.read(f'labels/{iid}.png'))).resize(im.size,Image.NEAREST)) if f'labels/{iid}.png' in z.namelist() else np.zeros_like(lab)
+                    prev.append((im,old,lab))
+            oz.writestr('manifest.json',json.dumps(dict(man,items=items),ensure_ascii=False,indent=1))
+        summary.append({'paket':f,'fotos':len(items)})
+        if not items:os.remove(outp)
+    if prev:
+        rows=[]
+        for im,old,lab in prev:
+            a,b,c=im.resize((320,int(im.height*320/im.width))),over(im,old),over(im,lab);r=Image.new('RGB',(980,a.height),'white')
+            for k,x in enumerate((a,b,c)):r.paste(x,(k*330,0))
+            rows.append(r)
+        G=Image.new('RGB',(980,sum(r.height+8 for r in rows)+26),'white');ImageDraw.Draw(G).text((4,6),'Foto | bisher (App-Modell) | Lehrer (Grounding DINO + SAM)   rot Dach, gelb Wand, blau Fenster, gruen Tuer',fill='black');y=26
+        for r in rows:G.paste(r,(0,y));y+=r.height+8
+        G.save(f'{OUT}/vorschau.jpg',quality=85)
+    json.dump({'fotos':n,'pakete':summary,'minuten':round((time.time()-t0)/60,1),'dino':DINO,'sam':SAM},open(f'{OUT}/zusammenfassung.json','w'),indent=1)
+    print('FERTIG',n,'Fotos in',round((time.time()-t0)/60,1),'min',flush=True)
+if MAIN:main()
