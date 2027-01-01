@@ -1,0 +1,15 @@
+f7cd219 Lernfotos von Hand ins Training (lehrer_prep split hand, train_fein hand_x)
+== 2027-01-01 00:23:06 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod hrxqydn0bp4ecf, 0.89 $/h
+00:23:11 Status RUNNING 
+00:23:27 Status RUNNING 149.36.0.179:23089
+== 2027-01-01 00:23:28 Verbunden nach 0 min, Training startet
+Einstellungen: MAX_MIN=110 SKRIPT=train_fein.py FEIN=ep=12\,bs=16\,lr=0.001\,hand_x=4
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 120   Arbeitsspeicher: 694 GB
+== 2027-01-01 00:23:34 Start, Arbeitsordner /root/w
+CPU-Kerne: 120   Arbeitsspeicher: 694 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2027-01-01 00:23:37 Python-Pakete
+== 2027-01-01 00:23:50 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
