@@ -23,5 +23,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/flaechen.js": {
+      "maxDuration": 60
+    }
+  }
 }

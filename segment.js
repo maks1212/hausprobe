@@ -1,6 +1,7 @@
 /* Flächenerkennung mit einem Segmentierungsmodell (EfficientSAM ViT-Tiny), das komplett im Browser läuft.
    Ablauf: das Foto wird einmal analysiert (Encoder, einige Sekunden), danach liefert jeder Tipp sofort Masken (Decoder).
-   Das Foto verlässt das Gerät nicht. */
+   Die automatische Flächenerkennung (Dach, Wand, Fenster, Tür) fragt zusätzlich den Flächen-Dienst (/api/flaechen, großes Modell
+   auf einer Grafikkarte); dafür wird das Foto verkleinert an den Server geschickt. Ohne Netz oder Dienst rechnet das Gerät selbst. */
 (function(root){
 "use strict";
 var ENC="models/efficient_sam_vitt_encoder.onnx",DEC="models/efficient_sam_vitt_decoder.onnx";
@@ -49,6 +50,7 @@ function load(){
 function prepare(canvas){
   if(job&&job.canvas===canvas&&!job.failed)return job;
   var j={canvas:canvas,emb:null,failed:false,promise:null};job=j;
+  j.srv=serverMap(canvas).catch(function(){return null;});   /* parallel zur Analyse im Gerät */
   j.promise=(async function(){
     if(crashed())throw new Error("crashed");
     set("laden",0);
@@ -300,6 +302,7 @@ async function classMap(){
   var j=job;if(!j)throw new Error("kein Foto");
   await j.promise;
   if(j.cls)return j.cls;
+  if(j.srv){var sm=await j.srv;j.srv=null;if(sm&&job===j){j.cls=sm;return sm;}}
   var t=j.clsRaw;
   if(!t){var s=await loadSurf(),ort=root.ort;
     var feeds={image_embeddings:new ort.Tensor("float32",new Float32Array(j.emb.data),j.emb.dims)};
@@ -309,6 +312,28 @@ async function classMap(){
   var NC=t.dims[1];
   j.cls=refineClasses(t.data,NC,t.dims[3],t.dims[2],j.canvas);
   return j.cls;
+}
+/* Flächen-Dienst: großes Modell (Grounding DINO + SAM) auf dem Server. Liefert null, wenn er nicht erreichbar ist,
+   nicht eingerichtet ist oder kein Haus findet; dann rechnet das Gerät selbst. */
+var SERVER="api/flaechen",SERVER_MS=120000;
+async function serverMap(canvas){
+  if(root.navigator&&root.navigator.onLine===false)return null;
+  var sc=Math.min(1,1024/Math.max(canvas.width,canvas.height)),w=Math.max(8,Math.round(canvas.width*sc)),h=Math.max(8,Math.round(canvas.height*sc));
+  var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(canvas,0,0,w,h);
+  var t0=Date.now(),r=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:c.toDataURL("image/jpeg",.9).split(",")[1]})});
+  if(!r.ok)return null;var o=await r.json();
+  while(o&&o.pending&&Date.now()-t0<SERVER_MS){
+    await new Promise(function(res){setTimeout(res,2000);});
+    r=await fetch(SERVER+"?id="+encodeURIComponent(o.pending));if(!r.ok)return null;o=await r.json();
+  }
+  if(!o||!o.haus||!o.png)return null;
+  var im=new Image();im.src="data:image/png;base64,"+o.png;await im.decode();
+  var s2=Math.min(1,512/Math.max(canvas.width,canvas.height)),W=Math.max(8,Math.round(canvas.width*s2)),H=Math.max(8,Math.round(canvas.height*s2)),N=W*H,NC=5;
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(im,0,0,W,H);
+  var d=g.getImageData(0,0,W,H).data,lab=new Uint8Array(N),prob=new Float32Array(NC*N),i;
+  for(i=0;i<N;i++){var k=d[i*4];if(k>4)k=0;lab[i]=k;prob[k*N+i]=1;}
+  toBoxes(lab,prob,W,H);
+  return {w:W,h:H,lab:lab,prob:prob,nc:NC,server:true};
 }
 function img512(canvas){
   var c=document.createElement("canvas");c.width=512;c.height=512;var g=c.getContext("2d");g.drawImage(canvas,0,0,512,512);
