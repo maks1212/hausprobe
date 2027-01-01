@@ -34,3 +34,6 @@ Training 17227 Prüfung 600 Prüfsatz 199
 [0;93m2027-01-01 07:34:47.751326133 [W:onnxruntime:, transformer_memcpy.cc:83 ApplyImpl] 4 Memcpy nodes are added to the graph spezialisten for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
 Merkmale mit CUDAExecutionProvider
 Merkmale 0/9449  noch etwa 126 min
+Merkmale 500/9449  noch etwa 6 min
+Merkmale 1000/9449  noch etwa 6 min
+Merkmale 1500/9449  noch etwa 5 min
