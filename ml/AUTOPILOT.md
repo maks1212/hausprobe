@@ -71,6 +71,13 @@ Prüfsatz 1 sind es 199 Prüffotos (`pruefsatz_prep.py` liest alle `korrigiert-*
 korrigierter Lehrer-Markierung; `lehrer_prep.py` ersetzt damit den Lehrer (split `hand`), `train_fein.py` nimmt sie mit `hand_x=N` zusätzlich N-mal.
 Stand v10+Vierecke auf allen 199 Prüffotos (echte App) siehe Protokoll. Ein fünfter Satz von 75 Lernfotos (l1) blieb unkorrigiert.
 
+## Flächen-Dienst (ab 2027-01-01, Nutzer: Weg 1 „großes Modell auf dem Server“)
+Der Lehrer (Version 2, Grounding DINO + SAM) rechnet als Runpod-Serverless-Arbeiter (`ml/dienst/handler.py`, Container
+`ghcr.io/maks1212/hausprobe-dienst`, gebaut von `.github/workflows/dienst.yml`; Endpunkt `1nmks4wazcx3iy`, höchstens 1 Arbeiter, 0 wenn unbenutzt).
+Die App schickt das Foto (längste Seite 1024) an `/api/flaechen` (Vercel-Funktion, `RUNPOD_API_KEY` nur als Vercel-Umgebungsvariable,
+`RUNPOD_ENDPOINT`); Antwort = Flächenkarte, danach Vierecke für Fenster/Tür. Ohne Netz, ohne Dienst oder ohne erkanntes Haus rechnet das Gerät wie bisher.
+Erwartung laut Prüfsatz: etwa Lehrer-Niveau (Dach ~.74, Wand ~.93, Fenster ~.92, Tür ~.69, geschönt, siehe Protokoll).
+
 ## Regeln
 - Street View nie zum Training. Houses-Dataset und Nutzer-Screenshots nur zum Testen.
 - Keine Zugangsdaten ins Repo oder in den Chat. Mapillary-Token liegt nur auf dem Server (`~/.mapillary_token`).
