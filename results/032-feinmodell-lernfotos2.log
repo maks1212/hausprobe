@@ -63,3 +63,4 @@ Start (= v9 vergrößert) {'Dach': 0.413, 'Wand': 0.722, 'Fenster': 0.596, 'Tür
   Schritt 1000/1076 nach 73 s
 Durchgang 1/12 Verlust 0.685 1.3 min IoU Mapillary 512 {'Dach': 0.407, 'Wand': 0.718, 'Fenster': 0.595, 'Tür': 0.362} (bester Stand)
 Durchgang 2/12 Verlust 0.581 1.4 min IoU Mapillary 512 {'Dach': 0.393, 'Wand': 0.717, 'Fenster': 0.597, 'Tür': 0.361}
+Durchgang 3/12 Verlust 0.492 1.4 min IoU Mapillary 512 {'Dach': 0.417, 'Wand': 0.719, 'Fenster': 0.599, 'Tür': 0.363} (bester Stand)
