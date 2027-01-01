@@ -31,7 +31,7 @@ jobs:
           key: hf-m2f-swinl-coco-1
       - name: Python-Pakete
         run: |
-          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           pip install -q transformers==4.57.1 pillow numpy scipy
       - name: Markieren
         run: |
