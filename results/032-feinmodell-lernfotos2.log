@@ -24,3 +24,13 @@ Fotos mit passender Lizenz: 32115
   geprüft 30000 von 32115 Treffer 1024
 Fotos mit Dach oder Haus: 1081
 fertig: 1081 Fotos, davon mit Dach 564
+fertig: 9565 Mapillary-Fotos, davon korrigiert 0 Lernfotos von Hand 225
+Prüfsatz: 199 handkorrigierte Fotos
+== 2027-01-01 07:34:45 Merkmale berechnen und trainieren
+Rechnet auf NVIDIA GeForce RTX 4090
+Einstellung {'ep': 12, 'bs': 16, 'lr': 0.001, 'max': 0, 'mly_x': 2, 'pr_x': 0, 'hand_x': 4}
+Lernfotos von Hand 225 x 4
+Training 17227 Prüfung 600 Prüfsatz 199
+[0;93m2027-01-01 07:34:47.751326133 [W:onnxruntime:, transformer_memcpy.cc:83 ApplyImpl] 4 Memcpy nodes are added to the graph spezialisten for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+Merkmale mit CUDAExecutionProvider
+Merkmale 0/9449  noch etwa 126 min
