@@ -1,0 +1,7 @@
+Feinmodell 512 auf v9: ep=12,bs=16,lr=0.001, 16 min
+IoU Mapillary 512 (600 Fotos, Lehrer-Markierung): neu {'Dach': 0.423, 'Wand': 0.727, 'Fenster': 0.619, 'Tür': 0.362}  v9 vergrößert {'Dach': 0.411, 'Wand': 0.719, 'Fenster': 0.59, 'Tür': 0.365}
+IoU Prüfsatz 512 (handkorrigiert, 199 Fotos): neu {'Dach': 0.601, 'Wand': 0.78, 'Fenster': 0.674, 'Tür': 0.442}  v9 vergrößert {'Dach': 0.601, 'Wand': 0.773, 'Fenster': 0.634, 'Tür': 0.439}
+Export geprüft: Abweichung 1.3e-05, classes [1, 5, 512, 512], Datei 13.8 MB
+Fotos Training 8650 Prüfung 600
+COCO-Stuff 2017 (Caesar, Uijlings, Ferrari), annotations CC BY 4.0, github.com/nightrome/cocostuff | Mapillary (CC BY-SA), markiert mit Grounding DINO + SAM (Apache 2.0)
+Trainiert auf Runpod 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404) in 35 min (0.89 $/h)
