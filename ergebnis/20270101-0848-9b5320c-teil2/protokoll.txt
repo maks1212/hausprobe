@@ -1,0 +1,36 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/image_processing_base.py:417: UserWarning: The following named arguments are not valid for `Mask2FormerImageProcessor.__init__` and were ignored: '_max_size', 'reduce_labels'
+  image_processor = cls(**image_processor_dict)
+Modell geladen 8 s 133 Klassen
+Gruppen: {1: ['roof'], 2: ['house', 'wall-brick', 'wall-stone', 'wall-tile', 'wall-wood', 'building-other-merged', 'wall-other-merged'], 3: ['window-blind', 'window-other'], 4: ['door-stuff']}
+1 mly169415098438880 3.7 s [0.4929924  0.00511169 0.49321874 0.00867716 0.        ]
+2 mly149329937135463 2.8 s [5.51622179e-01 2.52617730e-04 4.48125203e-01 0.00000000e+00
+ 0.00000000e+00]
+3 mly312827067031848 2.7 s [0.57376226 0.03844198 0.37838618 0.00940959 0.        ]
+4 mly1221276114993478 2.7 s [6.09184265e-01 6.85933431e-02 3.22212219e-01 1.01725260e-05
+ 0.00000000e+00]
+5 mly286515476456006 2.7 s [0.61096446 0.01394908 0.37508647 0.         0.        ]
+6 mly1203635645274135 2.9 s [0.67943287 0.0023098  0.29725456 0.01581573 0.00518703]
+7 mly589969184190770 2.7 s [0.6831665 0.        0.3168335 0.        0.       ]
+8 mly1124549318066181 2.8 s [0.54823895 0.00227412 0.44948693 0.         0.        ]
+9 mly1041932780265489 2.6 s [0.7624499 0.        0.2375501 0.        0.       ]
+10 mly1134105977092560 2.8 s [0.7376887 0.        0.2623113 0.        0.       ]
+11 mly136674691823050 2.6 s [0.74458822 0.00877508 0.24663671 0.         0.        ]
+12 mly149080950554974 2.6 s [0.74479802 0.         0.25520198 0.         0.        ]
+13 mly1612064596184817 2.8 s [0.59307734 0.         0.39021428 0.01670837 0.        ]
+14 mly179201337417031 2.7 s [8.17573547e-01 8.26517741e-05 1.82343801e-01 0.00000000e+00
+ 0.00000000e+00]
+15 mly1997086710441422 2.6 s [0.59705777 0.         0.39941576 0.00352648 0.        ]
+16 mly2408092255989497 2.6 s [0.74266052 0.         0.25733948 0.         0.        ]
+17 mly272880707620527 2.7 s [0.52057139 0.         0.47003682 0.00939178 0.        ]
+18 mly2932141740392789 2.7 s [0.62468974 0.         0.37531026 0.         0.        ]
+19 mly324873562408470 2.7 s [0.73277664 0.         0.26722336 0.         0.        ]
+20 mly390448627436794 2.7 s [0.60516866 0.         0.39483134 0.         0.        ]
+21 mly448327000288173 2.7 s [0.47118886 0.         0.44654846 0.08226267 0.        ]
+22 mly514655492900652 2.7 s [0.36038717 0.03335063 0.45600255 0.15025965 0.        ]
+23 mly588809938985598 2.6 s [0.59309896 0.         0.38919957 0.01770147 0.        ]
+24 mly781100694609324 2.8 s [7.21831399e-01 1.40237435e-05 2.78154577e-01 0.00000000e+00
+ 0.00000000e+00]
+25 mly851545659757382 2.6 s [0.80823482 0.00620367 0.18556151 0.         0.        ]
+26 mly988993541907599 2.8 s [0.65115992 0.         0.34654999 0.00229009 0.        ]
+FERTIG 26 Fotos in 1.3 min
