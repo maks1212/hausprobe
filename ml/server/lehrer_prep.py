@@ -11,9 +11,10 @@ man['items']=[it for it in man['items'] if not it['id'].startswith('mly')]
 got={}
 # LEHRER_BRANCH=lehrer2-ergebnis: Markierungen vom Lehrer Version 2 (255 = unbekannt bleibt erhalten).
 LB=os.environ.get('LEHRER_BRANCH','lehrer-ergebnis')
-for br,split in((LB,'lehrer'),('daten','korrigiert')):
+# Lernfotos (Branch "daten", Ordner lernfotos/): von Claude Foto für Foto korrigierte Lehrer-Markierungen, ersetzen den Lehrer (split hand).
+for br,split in((LB,'lehrer'),('daten','korrigiert'),('daten','hand')):
     if git('fetch','-q','origin',f'+refs/heads/{br}:refs/remotes/origin/{br}').returncode:print('kein Branch',br,flush=True);continue
-    files=[f for f in git('ls-tree','-r','--name-only',f'refs/remotes/origin/{br}').stdout.decode().split() if f.endswith('.zip') and (split=='lehrer' or f.startswith('korrigiert/'))]
+    files=[f for f in git('ls-tree','-r','--name-only',f'refs/remotes/origin/{br}').stdout.decode().split() if f.endswith('.zip') and (split=='lehrer' or (split=='korrigiert' and f.startswith('korrigiert/')) or (split=='hand' and f.startswith('lernfotos/')))]
     for f in sorted(files):
         z=zipfile.ZipFile(io.BytesIO(git('show',f'refs/remotes/origin/{br}:{f}').stdout))
         for it in json.loads(z.read('manifest.json'))['items']:
@@ -27,4 +28,4 @@ man['items']+=list(got.values())
 src='Mapillary (CC BY-SA), markiert mit Grounding DINO + SAM (Apache 2.0)'+(' – Lehrer Version 2' if LB!='lehrer-ergebnis' else '')
 if src not in man['source']:man['source']=(man['source']+' | ' if man['source'] else '')+src
 json.dump(man,open(W+'/manifest.json','w'),indent=1)
-print('fertig:',len(got),'Mapillary-Fotos, davon korrigiert',sum(1 for v in got.values() if v['split']=='korrigiert'),flush=True)
+print('fertig:',len(got),'Mapillary-Fotos, davon korrigiert',sum(1 for v in got.values() if v['split']=='korrigiert'),'Lernfotos von Hand',sum(1 for v in got.values() if v['split']=='hand'),flush=True)

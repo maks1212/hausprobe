@@ -65,6 +65,12 @@ wieder vergrößert); auf 256: .94/.96/.91/.94, auf 512: .97/.98/.95/.97. 0,90 b
 Übernehmen: mit `ml/pruefen/` (echte App) gegen v9 messen; nur wenn besser, Datei nach `models/hausprobe_flaechen.onnx`, `hausprobe_fein.train.txt` nach
 `models/hausprobe_flaechen.train.txt`, `SURF` ?v=N erhöhen. Nächste Schritte danach: handkorrigierte Lernfotos (Nutzer: ja), Fenster/Tür als Vierecke, Prüfsatz auf 200.
 
+## Lernfotos von Hand und Prüfsatz 2 (ab 2027-01-01, Nutzer: „mach alles“)
+`daten`: `pruefsatz/korrigiert-2.zip` = 139 weitere feste Prüffotos (aus crc%5==0, nie im Training), von Claude Foto für Foto korrigiert; zusammen mit
+Prüfsatz 1 sind es 199 Prüffotos (`pruefsatz_prep.py` liest alle `korrigiert-*.zip`). `lernfotos/lernfotos-1.zip` = 225 Trainingsfotos mit von Claude
+korrigierter Lehrer-Markierung; `lehrer_prep.py` ersetzt damit den Lehrer (split `hand`), `train_fein.py` nimmt sie mit `hand_x=N` zusätzlich N-mal.
+Stand v10+Vierecke auf allen 199 Prüffotos (echte App) siehe Protokoll. Ein fünfter Satz von 75 Lernfotos (l1) blieb unkorrigiert.
+
 ## Regeln
 - Street View nie zum Training. Houses-Dataset und Nutzer-Screenshots nur zum Testen.
 - Keine Zugangsdaten ins Repo oder in den Chat. Mapillary-Token liegt nur auf dem Server (`~/.mapillary_token`).

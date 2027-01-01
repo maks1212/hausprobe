@@ -22,7 +22,7 @@ print('Rechnet auf',torch.cuda.get_device_name(0) if DEV.type=='cuda' else 'Proz
 M,W=sys.argv[1],sys.argv[2];OUT=W+'/out';FEAT=W+'/feat';GROB=W+'/grob';os.makedirs(OUT,exist_ok=True);os.makedirs(FEAT,exist_ok=True);os.makedirs(GROB,exist_ok=True)
 NC=5;R=128;S=512;NAMES=['sonstiges','Dach','Wand','Fenster','Tür']
 def parse(v):
-    d=dict(ep=12,bs=16,lr=1e-3,max=0,mly_x=2,pr_x=0)
+    d=dict(ep=12,bs=16,lr=1e-3,max=0,mly_x=2,pr_x=0,hand_x=0)
     for kv in v.split(','):
         if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip()=='lr' else int(x)
     return d
@@ -37,6 +37,8 @@ SPLIT={it['id']:it.get('split','') for it in man['items']}
 def pruef(i):return SPLIT.get(i)=='korrigiert' or zlib.crc32(i.encode())%5==0
 mly=[i for i in ids if quelle(i)=='Mapillary'];rest=[i for i in ids if quelle(i)!='Mapillary'];nv=max(20,len(rest)//10)
 va=[i for i in mly if pruef(i)]+rest[:nv];tr=rest[nv:]+[i for i in mly if not pruef(i)]*V['mly_x']
+# hand_x: von Hand korrigierte Lernfotos (split hand) zusätzlich so oft
+tr+=[i for i in mly if SPLIT.get(i)=='hand' and not pruef(i)]*V['hand_x'];print('Lernfotos von Hand',sum(1 for i in mly if SPLIT.get(i)=='hand' and not pruef(i)),'x',V['hand_x'],flush=True)
 PR=sorted(f[:-4] for f in os.listdir(W+'/pruef/labels')) if os.path.isdir(W+'/pruef/labels') else [];PR=[i for i in PR if os.path.exists(f'{W}/images/{i}.jpg')];PRS=set(PR)
 tr=[i for i in tr if i not in PRS];va=[i for i in va if i not in PRS]
 vam=([i for i in va if quelle(i)=='Mapillary'] or va)[:600]
