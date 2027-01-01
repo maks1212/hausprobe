@@ -82,3 +82,58 @@ IoU Prüfsatz 512 (handkorrigiert, 199 Fotos): neu {'Dach': 0.601, 'Wand': 0.78,
 [W101 07:58:00.136917615 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
 [W101 07:58:00.271961472 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
 [W101 07:58:00.442172542 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.817313325 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.909750283 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.988344752 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.107252569 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+Export geprüft: Abweichung 1.3e-05, classes [1, 5, 512, 512], Datei 13.8 MB
+[W101 07:58:06.204201776 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.282295211 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.358938523 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.476519288 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.605702394 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:06.686573372 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.770358596 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.883484513 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.011016854 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.094427865 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.174168794 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.290751980 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.423681549 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.502607640 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.581446451 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:07.696835568 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.827163112 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.906274186 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.985506230 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.100692595 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.226476721 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.306346531 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.386377252 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.501567097 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.628987348 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:08.707715568 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:09.788480305 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:09.902798433 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:09.030586566 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:09.114847444 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:09.187283870 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W101 07:58:09.301404225 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+FERTIG /root/w/out/hausprobe_fein.onnx
+== 2027-01-01 07:58:11 FERTIG
+✓ terminated pod b2ut1yrlab2m0w
+Grafikkarte gelöscht
+== 2027-01-01 07:58:15 Ergebnis ins Repo hochladen
+Switched to a new branch 'modell-flaechen-20270101-0758'
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/maks1212/hausprobe.git        
+remote: 
+remote: Create a pull request for 'modell-flaechen-20270101-0758' on GitHub by visiting:        
+remote:      https://github.com/maks1212/hausprobe/pull/new/modell-flaechen-20270101-0758        
+remote: 
+To https://github.com/Maks1212/hausprobe.git
+ * [new branch]      modell-flaechen-20270101-0758 -> modell-flaechen-20270101-0758
+branch 'modell-flaechen-20270101-0758' set up to track 'origin/modell-flaechen-20270101-0758'.
+Hochgeladen auf Branch modell-flaechen-20270101-0758
+== 2027-01-01 07:58:20 FERTIG
+Exitcode 0
