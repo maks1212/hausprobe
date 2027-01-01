@@ -1,0 +1,15 @@
+e35326a Feinmodell-Training: v9 aus ml/start (models/ enthält seit v10 das Feinmodell), Abbruch bei vielen übersprungenen Fotos
+== 2027-01-01 07:22:04 Grafikkarte mieten
+Gemietet: 4090 (secure, runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404), Pod b2ut1yrlab2m0w, 0.89 $/h
+07:22:09 Status RUNNING 
+07:22:25 Status RUNNING 149.36.0.179:12764
+== 2027-01-01 07:22:26 Verbunden nach 0 min, Training startet
+Einstellungen: MAX_MIN=110 SKRIPT=train_fein.py FEIN=ep=12\,bs=16\,lr=0.001\,hand_x=4
+NVIDIA GeForce RTX 4090, 24564 MiB
+Prozessoren: 120   Arbeitsspeicher: 694 GB
+== 2027-01-01 07:22:31 Start, Arbeitsordner /root/w
+CPU-Kerne: 120   Arbeitsspeicher: 694 GB   frei auf Platte: 120 GB
+Auslagerung: 0 MB
+== 2027-01-01 07:22:34 Python-Pakete
+== 2027-01-01 07:22:51 Daten laden und auswählen
+lade stuffthingmaps_trainval2017.zip
