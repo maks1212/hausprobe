@@ -26,7 +26,7 @@ def parse(v):
     for kv in v.split(','):
         if '=' in kv:k,x=kv.split('=');d[k.strip()]=float(x) if k.strip()=='lr' else int(x)
     return d
-V=parse(os.environ.get('FEIN',''));print('Einstellung',V,flush=True)
+NSKIP=[0];V=parse(os.environ.get('FEIN',''));print('Einstellung',V,flush=True)
 
 man=json.load(open(W+'/manifest.json'));ids=[it['id'] for it in man['items'] if os.path.exists(f"{W}/images/{it['id']}.jpg") and os.path.exists(f"{W}/labels/{it['id']}.png")]
 def quelle(i):return 'CMP' if i.startswith('cmp_') else 'Mapillary' if i.startswith('mly') else 'COCO'
@@ -61,7 +61,9 @@ for k,i in enumerate(todo):
         if os.path.exists(fp):e=np.load(fp).astype(np.float32)[None]
         else:e=enc.run(None,{'batched_images':img1024(i)})[0];np.save(fp,e[0].astype(np.float16))
         np.save(f'{GROB}/{i}.npy',alt.run(None,{'image_embeddings':e})[0][0].astype(np.float16))
-    except Exception as ex:print('übersprungen',i,ex,flush=True)
+    except Exception as ex:
+        print('übersprungen',i,ex,flush=True);NSKIP[0]+=1
+        if NSKIP[0]>=50:sys.exit('FEHLER: 50 Fotos übersprungen, Abbruch (falsches Ausgangsmodell?)')
     if k%500==0:print(f'Merkmale {k}/{len(todo)}  noch etwa {round((time.time()-t0)/max(1,k)*(len(todo)-k)/60)} min',flush=True)
 enc=None;alt=None
 ok=lambda i:os.path.exists(f'{GROB}/{i}.npy') and os.path.exists(f'{FEAT}/{i}.npy')
