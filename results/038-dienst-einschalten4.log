@@ -3,3 +3,7 @@ Zustand {'jobs': {'completed': 0, 'failed': 0, 'inProgress': 0, 'inQueue': 0, 'r
 Auftrag {'id': '873b85b0-cfa7-4a91-9119-35068d13b32b-e1', 'status': 'IN_QUEUE'}
 15 s IN_QUEUE
 31 s IN_QUEUE
+46 s IN_QUEUE
+61 s IN_QUEUE
+76 s IN_QUEUE
+91 s IN_QUEUE
