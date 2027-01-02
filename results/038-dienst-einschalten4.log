@@ -1,1 +1,5 @@
 nachher {'saveEndpoint': {'id': '1nmks4wazcx3iy', 'workersMin': 0, 'workersMax': 1}} None
+Zustand {'jobs': {'completed': 0, 'failed': 0, 'inProgress': 0, 'inQueue': 0, 'retried': 0}, 'workers': {'idle': 0, 'initializing': 0, 'ready': 0, 'running': 0, 'throttled': 0, 'unhealthy': 1}}
+Auftrag {'id': '873b85b0-cfa7-4a91-9119-35068d13b32b-e1', 'status': 'IN_QUEUE'}
+15 s IN_QUEUE
+31 s IN_QUEUE
