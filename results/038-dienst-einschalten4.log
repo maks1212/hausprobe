@@ -39,3 +39,8 @@ Auftrag {'id': '873b85b0-cfa7-4a91-9119-35068d13b32b-e1', 'status': 'IN_QUEUE'}
 545 s IN_QUEUE
 560 s IN_QUEUE
 575 s IN_QUEUE
+590 s IN_QUEUE
+605 s IN_QUEUE
+Ergebnis IN_QUEUE {} Fehler 
+Zustand danach {'jobs': {'completed': 0, 'failed': 0, 'inProgress': 0, 'inQueue': 1, 'retried': 0}, 'workers': {'idle': 0, 'initializing': 0, 'ready': 0, 'running': 0, 'throttled': 0, 'unhealthy': 1}}
+Exitcode 0

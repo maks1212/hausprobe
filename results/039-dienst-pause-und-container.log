@@ -1,0 +1,4 @@
+pausiert {'saveEndpoint': {'id': '1nmks4wazcx3iy', 'workersMin': 0, 'workersMax': 0}}
+purge-queue {'removed': 1, 'status': 'completed'}
+health {'jobs': {'completed': 0, 'failed': 0, 'inProgress': 0, 'inQueue': 0, 'retried': 0}, 'workers': {'idle': 0, 'initializing': 0, 'ready': 0, 'running': 0, 'throttled': 0, 'unhealthy': 0}}
+== Container öffentlich?
