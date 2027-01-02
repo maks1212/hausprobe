@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/root/runpod-venv/lib/python3.14/site-packages/runpod/api/graphql.py", line 81, in run_graphql_query
+    return _check_response(response.json(), query)
+  File "/root/runpod-venv/lib/python3.14/site-packages/runpod/api/graphql.py", line 50, in _check_response
+    raise error.QueryError(response_json["errors"][0]["message"], query)
+runpod.error.QueryError: Cannot query field "flashboot" on type "Endpoint".
